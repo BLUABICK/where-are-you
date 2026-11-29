@@ -1,0 +1,11 @@
+{
+  "id": "coastal_village_path",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nREFERENCE ROLE: same fictional site and environment rendering; derive the requested companion camera view, preserving its anchor objects.\nSCENE: Companion pedestrian view down the SAME modest coastal village from reference, continuing the path to the RIGHT of the bus shelter and grocery. Cream plaster houses with simple dark/terracotta pitched roofs, wooden fences, pines, sunlit sand and grass. At far LEFT background keep a recognizable glimpse of the SAME cream grocery, turquoise door, ochre awning and adjacent grey-blue shelter, not a different shop. Foreground broad pedestrian lane; it leads gently toward a pine-wood opening in distance rather than directly to a beach. Ordinary sunny summer, no people/vehicles blocking view, no postcard fantasy palace or branding.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-25d4cc27-ec4e-4113-be76-3c99cbbd7823.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/coastal_village_path.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

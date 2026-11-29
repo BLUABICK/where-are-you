@@ -1,0 +1,11 @@
+{
+  "id": "old_coastal_pavilion",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nREFERENCE ROLE: same fictional site and environment rendering; derive the requested companion camera view, preserving its anchor objects.\nSCENE: Closer exterior companion view of the EXACT small old coastal wooden pavilion shown at upper LEFT in reference. Preserve its polygonal/near-octagonal structure, grey-green weathered vertical timber, faded turquoise rectangular window trim and modest dull rusty-red hipped roof. The same forked Scots pine stands next to it. Camera still on upper landing, building to LEFT and CENTER midground, open sandy foreground; to RIGHT glimpse sea and the SAME pale blue metal stair railing leading down out of frame. Closed ordinary unoccupied pavilion, mild neglect and ivy, no boarded horror house, graffiti, symbols, candles, secret hatch or interior view. Bright natural afternoon, fine believable materials.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-451dc35c-c6cc-4ccb-a871-3d4c530bade0.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/old_coastal_pavilion.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

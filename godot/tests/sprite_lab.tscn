@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ch53aa666jeay"]
 
-[ext_resource type="Script" path="res://tests/sprite_lab.gd" id="1"]
+[ext_resource type="Script" uid="uid://c7tuww2jheuya" path="res://tests/sprite_lab.gd" id="1"]
 
-[node name="SpriteLab" type="Control"]
+[node name="SpriteLab" type="Control" unique_id=1874920217]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

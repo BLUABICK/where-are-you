@@ -1,0 +1,17 @@
+{
+  "provider": "built-in imagegen",
+  "assets": [
+    {
+      "id": "saves",
+      "prompt": "Use case: stylized-concept. Asset: dedicated 16:9 background for the SAVE SLOT SELECTION screen of original Russian summer-friendship mystery visual novel «Вы где?». No typography and no UI drawn into the art. Painterly pixel art with crisp restrained pixel clusters, subtle ordered dithering, very fine worn-photograph grain; match a nostalgic late-1990s adventure-game interface, deep muted navy-teal and warm amber. Non-diegetic desktop viewed slightly from above: warm wooden edge along the bottom and lower corners, an old closed dark cloth photo album at the far lower left, a small blank cream postcard and a soft desk-lamp glow confined to the far right edge. The central 85 percent of the frame is a calm, low-contrast inky blue-green paper/desk surface, ready to hold a centered 2x2 grid of four real save cards. No people, no readable photos, no faces, no game locations, no plot clues, no screens, no buttons, no text, no watermarks. Quiet, inviting, tactile, polished high-resolution widescreen composition.",
+      "path": "godot/assets/ui/menu/saves_desk.png",
+      "source_edits": "none"
+    },
+    {
+      "id": "characters",
+      "prompt": "Use case: stylized-concept. Asset: dedicated 16:9 CHARACTER SELECTION background for an original summer-friendship mystery visual novel. No people or silhouettes and absolutely no text or UI. Painterly pixel art, crisp detailed pixel clusters, restrained dithering and light aged photographic grain matching a nostalgic adventure-game menu. A non-diegetic photographic studio backdrop made from a large softly textured midnight-blue cloth; subtle vertical folds at the far left and right, restrained warm amber rim glow from offscreen, a faint muted teal oval pool of light on an unobtrusive floor near center. Dark but welcoming, elegant summer nostalgia. Keep the entire middle and lower center clean and low contrast so actual full-body character sprites and a short description remain readable. Distinct from an outdoor city game scene and distinct from a photo-album save screen. No props in the central area, no stage curtains, no scary elements, no plot clues, no writing, no logos, no watermark. Full bleed, high quality, widescreen landscape.",
+      "path": "godot/assets/ui/menu/character_studio.png",
+      "source_edits": "none"
+    }
+  ]
+}

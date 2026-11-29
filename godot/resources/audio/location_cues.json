@@ -1,0 +1,9 @@
+{
+ "lower_lake":"city", "lake_bridge":"city", "embankment":"city", "cathedral_square":"city",
+ "victory_square":"city", "leonardo_square":"city", "europa_mall_fountain":"city",
+ "plaza_interior":"", "vkusno_i_tochka_interior":"", "brick_gate":"city",
+ "sea":"shore", "sea_muted":"shore", "coastal_stairs":"shore", "rural_bus_stop":"city",
+ "bus_interior":"", "bedroom_night":"", "apartment_stairwell":"", "sea_evening":"shore",
+ "embankment_evening":"city", "coastal_pine_path":"city", "old_coastal_pavilion":"shore",
+ "secluded_coast":"shore", "coastal_village_path":"city", "convenience_store":"", "quiet_courtyard_evening":"city"
+}

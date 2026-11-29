@@ -1,0 +1,11 @@
+{
+  "id": "rural_bus_stop",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nSCENE: Small ordinary roadside bus shelter in a fictional Baltic coastal village. Eye-level view across a broad pedestrian foreground. Simple grey-blue metal shelter with a wooden bench sits on the LEFT; just to its RIGHT stands a one-story warm CREAM village grocery with a muted TURQUOISE door and faded OCHRE small fabric awning, low dark grey pitched roof, two rectangular windows. Quiet asphalt road, pine trees and modest fenced houses in distance. The same cream grocery will be used in later views. Shelter and shop occupy midground; readable road and footpath leading off right toward village and coast. No readable timetables, no advertising, no vehicles in close foreground. Sunny afternoon.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-f55f6d97-1681-4c78-a562-acac29a5d159.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/rural_bus_stop.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

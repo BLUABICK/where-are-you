@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "source": "Сведения автора, 28 ноября 2026",
+  "scope": "ambient_mentions",
+  "appearance_policy": "Упоминания и необязательные бытовые эпизоды; спрайты сейчас не требуются",
+  "people": [
+    {
+      "id": "dasha_sister_liza",
+      "name": "Лиза",
+      "age_years": 8,
+      "school_grade": 2,
+      "sibling_of": "dasha",
+      "behavior_with_dasha": "Очень наглая, её поведение проходит без последствий",
+      "behavior_with_others": "Милая и максимально тихая",
+      "sprite_required": false
+    },
+    {
+      "id": "gleb_brother_roma",
+      "name": "Рома",
+      "age_years": 12,
+      "school_grade": 5,
+      "sibling_of": "gleb",
+      "sprite_required": false
+    },
+    {
+      "id": "gleb_brother_seryozha",
+      "name": "Серёжа",
+      "age_years": 7,
+      "school_grade": 1,
+      "sibling_of": "gleb",
+      "sprite_required": false
+    },
+    {
+      "id": "artem_protagonist_sister",
+      "name": null,
+      "age_years": null,
+      "older_by_years": [
+        14,
+        15
+      ],
+      "lives_in": "Америка",
+      "sibling_of": "artem",
+      "sprite_required": false
+    },
+    {
+      "id": "vadim_brother_andrey",
+      "name": "Андрей",
+      "age_years": 8,
+      "school_grade": 2,
+      "sibling_of": "vadim",
+      "sprite_required": false
+    },
+    {
+      "id": "vanya_junior_brother_makar",
+      "name": "Макар",
+      "age_years": 12,
+      "school_grade": 7,
+      "sibling_of": "vanya_junior",
+      "character": "Забавный обычный пацан; дерётся с Ваней при встречах",
+      "sprite_required": false
+    },
+    {
+      "id": "artem_classmate",
+      "name": "Артём",
+      "age_years": null,
+      "role": "Одноклассник Даши и Глеба; отдельный второстепенный персонаж",
+      "sprite_required": false,
+      "awaiting_author_description": true
+    },
+    {
+      "id": "artem_classmate_sister",
+      "name": null,
+      "age_years": null,
+      "school_grade": 1,
+      "sibling_of": "artem_classmate",
+      "sprite_required": false
+    },
+    {
+      "id": "alisa_t",
+      "name": "Алиса Т.",
+      "age_years": null,
+      "role": "Второстепенный персонаж; автор названия «зверьки»",
+      "sprite_required": false,
+      "awaiting_author_description": true
+    }
+  ],
+  "pets": [
+    {
+      "id": "dasha_cat_kokos",
+      "owner": "dasha",
+      "name": "Кокос",
+      "kind": "кот",
+      "appearance": "Белый, милый",
+      "aliases": [
+        "Кокс",
+        "Коксик",
+        "Кокосик",
+        "Костя"
+      ],
+      "aliases_extendable": true,
+      "sprite_required": false
+    },
+    {
+      "id": "matvey_cats",
+      "owner": "matvey",
+      "kind": "кошки",
+      "count": 2,
+      "names": [
+        null,
+        null
+      ],
+      "characteristic": "Обе очень фотогеничные",
+      "appearance": null,
+      "illness_arc": {
+        "affected_member": null,
+        "recurring": true,
+        "severity": "Иногда сильно болеет",
+        "resolution": "Благополучное выздоровление"
+      },
+      "sprite_required": false
+    },
+    {
+      "id": "gleb_dog_rufi",
+      "owner": "gleb",
+      "name": "Руфи",
+      "kind": "собака",
+      "sex": null,
+      "appearance": null,
+      "aliases": [
+        "дура",
+        "пёс",
+        "собака"
+      ],
+      "sprite_required": false
+    },
+    {
+      "id": "gleb_cat_myata",
+      "owner": "gleb",
+      "name": "Мята",
+      "kind": "кошка",
+      "characteristic": "Любимая кошка Глеба",
+      "appearance": null,
+      "aliases": [
+        "кошка"
+      ],
+      "sprite_required": false
+    }
+  ],
+  "school_links": [
+    {
+      "a": "dasha_sister_liza",
+      "b": "vadim_brother_andrey",
+      "relation": "same_class",
+      "school_grade": 2
+    },
+    {
+      "a": "gleb_brother_seryozha",
+      "b": "artem_classmate_sister",
+      "relation": "same_class",
+      "school_grade": 1
+    },
+    {
+      "a": "artem_classmate",
+      "b": "dasha",
+      "relation": "same_class"
+    },
+    {
+      "a": "artem_classmate",
+      "b": "gleb",
+      "relation": "same_class"
+    }
+  ],
+  "groups": [
+    {
+      "id": "zverki",
+      "name": "зверьки",
+      "members": [
+        "gleb",
+        "matvey",
+        "vanya_junior",
+        "dasha"
+      ],
+      "nickname_author": "alisa_t"
+    }
+  ],
+  "draft_private_threads": {
+    "dasha": {
+      "id": "dasha_liza",
+      "title": "Лиза",
+      "messages": [
+        {
+          "sender": "Лиза",
+          "body": "Я Кокосика к себе забрала. Потом отдам."
+        },
+        {
+          "sender": "Даша",
+          "body": "Сначала спроси. И Костя сам решит, у кого сидеть."
+        }
+      ]
+    },
+    "matvey": {
+      "id": "matvey_cat_photos",
+      "title": "С Глебом · кошки",
+      "messages": [
+        {
+          "sender": "Матвей",
+          "body": "Обе опять хорошо получились. Даже выбирать нечего."
+        },
+        {
+          "sender": "Глеб",
+          "body": "У твоих кошек вообще бывают неудачные фотографии?"
+        },
+        {
+          "sender": "Матвей",
+          "body": "Нет."
+        }
+      ]
+    },
+    "gleb": {
+      "id": "gleb_roma",
+      "title": "Рома",
+      "messages": [
+        {
+          "sender": "Рома",
+          "body": "Серёжа спрашивает, ты скоро?"
+        },
+        {
+          "sender": "Глеб",
+          "body": "Скоро. С Руфи ещё погуляю."
+        },
+        {
+          "sender": "Глеб",
+          "body": "А Мяту не будите. Пусть кошка спит."
+        }
+      ]
+    },
+    "artem": {
+      "id": "artem_older_sister",
+      "title": "Старшая сестра",
+      "messages": [
+        {
+          "sender": "Сестра Артёма",
+          "body": "Привет! Как ты там? Давно нормально не болтали"
+        }
+      ]
+    },
+    "vadim": {
+      "id": "vadim_andrey",
+      "title": "Андрей",
+      "messages": [
+        {
+          "sender": "Андрей",
+          "body": "Лиза из моего класса — это же Дашина сестра?"
+        },
+        {
+          "sender": "Вадим",
+          "body": "Да. Мир тесен даже во втором классе."
+        }
+      ]
+    },
+    "vanya_junior": {
+      "id": "vanya_makar",
+      "title": "Макар",
+      "messages": [
+        {
+          "sender": "Макар",
+          "body": "Увидимся — всё, держись."
+        },
+        {
+          "sender": "Ваня",
+          "body": "Ты сначала поздороваться нормально попробуй."
+        }
+      ]
+    }
+  },
+  "draft_notice": "Сведения о семьях подтверждены автором; реплики и конкретные ситуации переписок — новый демонстрационный набросок, не утверждённая постановка актов."
+}

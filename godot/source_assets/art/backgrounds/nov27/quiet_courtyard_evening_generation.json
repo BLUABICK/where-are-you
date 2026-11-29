@@ -1,0 +1,11 @@
+{
+  "id": "quiet_courtyard_evening",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nREFERENCE ROLE: same fictional site and environment rendering; derive the requested companion camera view, preserving its anchor objects.\nSCENE: Exterior companion view of a quiet fictional residential courtyard at early summer evening, belonging to the same ordinary apartment entrance as reference. Ground-floor entrance on RIGHT has the SAME dark grey-blue framed glass double door, warm soft light from the cream/sage stairwell, small concrete steps. Modest cream apartment facade, plain windows with no visible people, simple wooden bench on LEFT under a leafy tree, open pedestrian foreground and restrained planters, soft warm outdoor lamp. Quiet blue-lavender dusk, familiar and comfortable, no creepy silhouettes or abandoned-world decay. No apartment numbers, readable notices or identifying address.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-676a3427-21c4-477c-94e5-865ebd27331e.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/quiet_courtyard_evening.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

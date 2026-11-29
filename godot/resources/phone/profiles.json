@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "artem",
+      "name": "Артём",
+      "case_color": "223247",
+      "accent": "8ed7c1",
+      "wallpaper": "res://assets/backgrounds/embankment_evening.png",
+      "case_sprite": "res://assets/ui/phone/cases/artem.png",
+      "minigame": {
+        "title": "На сковородке",
+        "concept": "Короткая игра на время: переворачивать тосты и собирать простые тарелки.",
+        "implemented": true
+      }
+    },
+    {
+      "id": "alyona",
+      "name": "Алёна",
+      "case_color": "b8a1c0",
+      "accent": "c5a7ef",
+      "wallpaper": "res://assets/backgrounds/lower_lake.png",
+      "case_sprite": "res://assets/ui/phone/cases/alyona.png",
+      "minigame": {
+        "title": "В одном кадре",
+        "concept": "Поймать свет, выбрать момент и собрать композицию небольшого снимка.",
+        "implemented": true
+      }
+    },
+    {
+      "id": "vadim",
+      "name": "Вадим",
+      "case_color": "693743",
+      "accent": "edaf8b",
+      "wallpaper": "res://assets/backgrounds/sea_evening.png",
+      "case_sprite": "res://assets/ui/phone/cases/vadim.png",
+      "minigame": {
+        "title": "До берега",
+        "concept": "Небольшие маршрутные головоломки: соединить остановки ограниченным числом ходов.",
+        "implemented": false
+      }
+    },
+    {
+      "id": "vanya_senior",
+      "name": "Ваня старший",
+      "case_color": "3d4e5c",
+      "accent": "a5bdd5",
+      "wallpaper": "res://assets/backgrounds/quiet_courtyard_evening.png",
+      "case_sprite": "res://assets/ui/phone/cases/vanya_senior.png",
+      "minigame": {
+        "title": "Свободный вечер",
+        "concept": "Спокойная головоломка: укладывать блоки занятий в свободные промежутки времени.",
+        "implemented": false
+      }
+    },
+    {
+      "id": "alisa",
+      "name": "Алиса",
+      "case_color": "8c9c7b",
+      "accent": "b9d5a0",
+      "wallpaper": "res://assets/backgrounds/coastal_village_path.png",
+      "case_sprite": "res://assets/ui/phone/cases/alisa.png",
+      "minigame": {
+        "title": "Стежок за стежком",
+        "concept": "Соединять точки рисунка последовательностью стежков и получать небольшой узор.",
+        "implemented": false
+      }
+    },
+    {
+      "id": "gleb",
+      "name": "Глеб",
+      "case_color": "173a65",
+      "accent": "74c9f3",
+      "wallpaper": "res://assets/backgrounds/lake_bridge.png",
+      "case_sprite": "res://assets/ui/phone/cases/gleb.png",
+      "minigame": {
+        "title": "Замкни цепь",
+        "concept": "Поворачивать условные элементы схемы и соединять игровые узлы в цепь.",
+        "implemented": false
+      }
+    },
+    {
+      "id": "dasha",
+      "name": "Даша",
+      "case_color": "cb8e87",
+      "accent": "f1b6b8",
+      "wallpaper": "res://assets/backgrounds/cathedral_square.png",
+      "case_sprite": "res://assets/ui/phone/cases/dasha.png",
+      "minigame": {
+        "title": "Цветной лист",
+        "concept": "Подбирать сочетания красок и дополнять маленькую открытку. Свободное рисование без оценки правильности.",
+        "implemented": false
+      }
+    },
+    {
+      "id": "matvey",
+      "name": "Матвей",
+      "case_color": "5c8e8b",
+      "accent": "8fd1c7",
+      "wallpaper": "res://assets/backgrounds/sea_muted.png",
+      "case_sprite": "res://assets/ui/phone/cases/matvey.png",
+      "minigame": {
+        "title": "Кошачий кадр",
+        "concept": "Спокойная игра на поиск пар и деталей на будущих фотографиях кошек.",
+        "implemented": false
+      }
+    },
+    {
+      "id": "vanya_junior",
+      "name": "Ваня маленький",
+      "case_color": "bb6c25",
+      "accent": "f3b45f",
+      "wallpaper": "res://assets/backgrounds/brick_gate.png",
+      "case_sprite": "res://assets/ui/phone/cases/vanya_junior.png",
+      "minigame": {
+        "title": "Монтажная",
+        "concept": "Расположить короткие вымышленные кадры в понятную последовательность и собрать смешной эпизод.",
+        "implemented": false
+      }
+    }
+  ],
+  "wallpaper_source": "Existing generated project artwork; portrait crop at runtime",
+  "fictional_demo": true
+}

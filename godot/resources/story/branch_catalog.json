@@ -1,0 +1,3263 @@
+{
+  "schema_version": 1,
+  "characters": [
+    {
+      "id": "artem",
+      "name": "Артём",
+      "playable": true,
+      "prefix": "AR"
+    },
+    {
+      "id": "alyona",
+      "name": "Алёна",
+      "playable": true,
+      "prefix": "AL"
+    },
+    {
+      "id": "vadim",
+      "name": "Вадим",
+      "playable": true,
+      "prefix": "VD"
+    },
+    {
+      "id": "vanya_senior",
+      "name": "Ваня старший",
+      "playable": true,
+      "prefix": "VS"
+    },
+    {
+      "id": "alisa",
+      "name": "Алиса",
+      "playable": true,
+      "prefix": "AS"
+    },
+    {
+      "id": "gleb",
+      "name": "Глеб",
+      "playable": true,
+      "prefix": "GL"
+    },
+    {
+      "id": "dasha",
+      "name": "Даша",
+      "playable": true,
+      "prefix": "DS"
+    },
+    {
+      "id": "matvey",
+      "name": "Матвей",
+      "playable": true,
+      "prefix": "MT"
+    },
+    {
+      "id": "vanya_junior",
+      "name": "Ваня маленький",
+      "playable": true,
+      "prefix": "VM"
+    },
+    {
+      "id": "yana",
+      "name": "Яна",
+      "playable": false,
+      "prefix": "YN"
+    },
+    {
+      "id": "ira",
+      "name": "Ира",
+      "playable": false,
+      "prefix": "IR"
+    },
+    {
+      "id": "varya",
+      "name": "Варя",
+      "playable": false,
+      "prefix": "VR"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "G-01",
+      "act": 1,
+      "latest_act": 1,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-01.1",
+          "label": "Спросить о реальном участии",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "proposal.participation",
+              "value": "ask"
+            }
+          ]
+        },
+        {
+          "id": "G-01.2",
+          "label": "объявить всех участниками",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "proposal.participation",
+              "value": "assume"
+            }
+          ]
+        },
+        {
+          "id": "G-01.3",
+          "label": "оставить встречу открытой без обещания",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "proposal.participation",
+              "value": "open"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-02",
+      "act": 1,
+      "latest_act": 1,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-02.1",
+          "label": "Проверить у автора частно",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "disclosure_requested",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-02.2",
+          "label": "публично обвинить",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "public_accusation",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-02.3",
+          "label": "пока не проверять",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "checking_deferred",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-03",
+      "act": 1,
+      "latest_act": 1,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-03.1",
+          "label": "Общее занятие",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "activity",
+              "value": "group"
+            }
+          ]
+        },
+        {
+          "id": "G-03.2",
+          "label": "личная встреча",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "activity",
+              "value": "personal"
+            }
+          ]
+        },
+        {
+          "id": "G-03.3",
+          "label": "собственное дело",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "activity",
+              "value": "own"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-04",
+      "act": 1,
+      "latest_act": 1,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-04.1",
+          "label": "Согласовать публикацию",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "publication",
+              "value": "agreed"
+            }
+          ]
+        },
+        {
+          "id": "G-04.2",
+          "label": "сохранить только для участников",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "publication",
+              "value": "private"
+            }
+          ]
+        },
+        {
+          "id": "G-04.3",
+          "label": "выложить без согласования",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "publication",
+              "value": "unagreed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-05",
+      "act": 2,
+      "latest_act": 2,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-05.1",
+          "label": "Поехать в согласованном составе",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "location_plan",
+              "value": "coast"
+            }
+          ]
+        },
+        {
+          "id": "G-05.2",
+          "label": "остаться в городе",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "location_plan",
+              "value": "city"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-06",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "gleb"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-06.1",
+          "label": "Сообщить ошибку и принять ответственность",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "date_explained",
+              "value": true
+            },
+            {
+              "op": "actor_flag",
+              "key": "responsibility",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-06.2",
+          "label": "предметно проверить и объяснить",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "date_explained",
+              "value": true
+            },
+            {
+              "op": "actor_flag",
+              "key": "checking_done",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-06.3",
+          "label": "сообщив факт, защищать авторитет и переводить ответственность",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "date_explained",
+              "value": true
+            },
+            {
+              "op": "actor_flag",
+              "key": "blame_shift",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-07",
+      "act": 2,
+      "latest_act": 2,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-07.1",
+          "label": "Запросить нужный временной факт",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "time_fact_requested",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-07.2",
+          "label": "требовать всю переписку",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "private_chat_demanded",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-07.3",
+          "label": "отказаться от источника",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "time_fact_declined",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-08",
+      "act": 2,
+      "latest_act": 2,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-08.1",
+          "label": "Выслушать версии по отдельности",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "listening",
+              "value": "private"
+            }
+          ]
+        },
+        {
+          "id": "G-08.2",
+          "label": "сравнить их добровольно вместе",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "listening",
+              "value": "joint"
+            }
+          ]
+        },
+        {
+          "id": "G-08.3",
+          "label": "заранее назначить виноватого",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "blame_assumed",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-09",
+      "act": 3,
+      "latest_act": 3,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-09.1",
+          "label": "Сравнить независимые первичные основания",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "evidence_review",
+              "value": "independent"
+            }
+          ]
+        },
+        {
+          "id": "G-09.2",
+          "label": "опереться на повтор одной копии",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "evidence_review",
+              "value": "copies"
+            }
+          ]
+        },
+        {
+          "id": "G-09.3",
+          "label": "прекратить проверку",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "evidence_review",
+              "value": "declined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-10",
+      "act": 3,
+      "latest_act": 3,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-10.1",
+          "label": "Исправить свой публичный пересказ",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "correction",
+              "value": "public"
+            }
+          ]
+        },
+        {
+          "id": "G-10.2",
+          "label": "признать ошибку частно и обсудить дальнейшее",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "correction",
+              "value": "private"
+            }
+          ]
+        },
+        {
+          "id": "G-10.3",
+          "label": "продолжить обвинение",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "accusation_continues",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-11",
+      "act": 3,
+      "latest_act": 3,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-11.1",
+          "label": "Предложить конкретную помощь и спросить согласие",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "help",
+              "value": "agreed"
+            }
+          ]
+        },
+        {
+          "id": "G-11.2",
+          "label": "взять чужую задачу без вопроса",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "help",
+              "value": "unsolicited"
+            }
+          ]
+        },
+        {
+          "id": "G-11.3",
+          "label": "честно отказаться",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "help",
+              "value": "declined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-12",
+      "act": 3,
+      "latest_act": 3,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-12.1",
+          "label": "Провести время с близким",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "time_choice",
+              "value": "close"
+            }
+          ]
+        },
+        {
+          "id": "G-12.2",
+          "label": "заняться своим",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "time_choice",
+              "value": "own"
+            }
+          ]
+        },
+        {
+          "id": "G-12.3",
+          "label": "продолжить исследование",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "time_choice",
+              "value": "research"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-13",
+      "act": 4,
+      "latest_act": 4,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-13.1",
+          "label": "Согласовать формат общей встречи",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "meeting",
+              "value": "agreed"
+            }
+          ]
+        },
+        {
+          "id": "G-13.2",
+          "label": "потребовать явку",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "meeting",
+              "value": "mandatory"
+            }
+          ]
+        },
+        {
+          "id": "G-13.3",
+          "label": "ограничиться доступными малыми встречами",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "meeting",
+              "value": "small_groups"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-14",
+      "act": 4,
+      "latest_act": 4,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-14.1",
+          "label": "Сохранить исходники с согласия владельцев",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "archive",
+              "value": "originals"
+            }
+          ]
+        },
+        {
+          "id": "G-14.2",
+          "label": "оставить лишь итоговую подборку",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "archive",
+              "value": "compilation"
+            }
+          ]
+        },
+        {
+          "id": "G-14.3",
+          "label": "согласованно доверить хранение другому",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "archive",
+              "value": "delegated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-15",
+      "act": 4,
+      "latest_act": 4,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-15.1",
+          "label": "Исправить поступком то, что можешь",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "repair_requested",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-15.2",
+          "label": "ограничиться словами",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "apology_only",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "G-15.3",
+          "label": "отказаться признать свой вклад",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "responsibility_refused",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-16",
+      "act": 4,
+      "latest_act": 4,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-16.1",
+          "label": "Выбрать согласованный безопасный план",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "safety_plan",
+              "value": "safe"
+            }
+          ]
+        },
+        {
+          "id": "G-16.2",
+          "label": "не участвовать",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "safety_plan",
+              "value": "absent"
+            }
+          ]
+        },
+        {
+          "id": "G-16.3",
+          "label": "поддержать ранее обозначенный риск",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "safety_plan",
+              "value": "risk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-17",
+      "act": 5,
+      "latest_act": 5,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-17.1",
+          "label": "Лично отказаться от повторов",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "repeat_position",
+              "value": "stop"
+            }
+          ]
+        },
+        {
+          "id": "G-17.2",
+          "label": "лично выбрать продолжение",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "repeat_position",
+              "value": "continue"
+            }
+          ]
+        },
+        {
+          "id": "G-17.3",
+          "label": "пытаться навязать единую версию",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "coercion_active",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-18",
+      "act": 5,
+      "latest_act": 5,
+      "actors": [
+        "artem",
+        "alyona",
+        "vadim",
+        "vanya_senior",
+        "alisa",
+        "gleb",
+        "dasha",
+        "matvey",
+        "vanya_junior",
+        "yana",
+        "ira",
+        "varya"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "G-18.1",
+          "label": "Предложить общий дальнейший проект",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "future_project",
+              "value": "common"
+            }
+          ]
+        },
+        {
+          "id": "G-18.2",
+          "label": "сохранить дружбу без общего альбома",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "future_project",
+              "value": "friends_without_album"
+            }
+          ]
+        },
+        {
+          "id": "G-18.3",
+          "label": "предпочесть общение отдельными кругами или дистанцию",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "future_project",
+              "value": "separate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "artem"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AR-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "AR-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "artem"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AR-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "AR-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "artem"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AR-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "AR-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "AR-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AL-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "alyona"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AL-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "AL-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AL-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "alyona"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AL-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "AL-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AL-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "alyona"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AL-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "AL-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "AL-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VD-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "vadim"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VD-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VD-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VD-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "vadim"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VD-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VD-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VD-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "vadim"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VD-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "VD-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "VD-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VS-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "vanya_senior"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VS-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VS-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VS-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "vanya_senior"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VS-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VS-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VS-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "vanya_senior"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VS-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "VS-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "VS-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AS-01",
+      "act": 2,
+      "latest_act": 2,
+      "actors": [
+        "alisa"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AS-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "AS-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AS-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "alisa"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AS-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "AS-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AS-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "alisa"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "AS-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "AS-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "AS-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "gleb"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "GL-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            },
+            {
+              "op": "actor_flag",
+              "key": "date_explained",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "GL-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            },
+            {
+              "op": "actor_flag",
+              "key": "date_explained",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "gleb"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "GL-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "GL-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "gleb"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "GL-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "GL-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "GL-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "dasha"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "DS-01.1",
+          "label": "Самостоятельный разговор",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "previous_relationship_ended",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "DS-01.2",
+          "label": "Принять предложенную поддержку",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "previous_relationship_ended",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "dasha"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "DS-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "DS-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "dasha"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "DS-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "DS-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "DS-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MT-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "matvey"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "MT-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "MT-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MT-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "matvey"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "MT-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "MT-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MT-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "matvey"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "MT-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "MT-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "MT-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VM-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "vanya_junior"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VM-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VM-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VM-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "vanya_junior"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VM-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VM-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VM-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "vanya_junior"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "VM-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "VM-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "VM-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "YN-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "yana"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "YN-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "YN-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "YN-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "yana"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "YN-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "YN-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "YN-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "yana"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "YN-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "YN-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "YN-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IR-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "ira"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "IR-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "IR-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IR-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "ira"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "IR-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "IR-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IR-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "ira"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "IR-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "IR-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "IR-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VR-01",
+      "act": 2,
+      "latest_act": 3,
+      "actors": [
+        "varya"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "VR-01.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VR-01.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 0,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VR-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "varya"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "VR-02.1",
+          "label": "Первое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "VR-02.2",
+          "label": "Другое направление линии",
+          "effects": [
+            {
+              "op": "personal",
+              "axis": 1,
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VR-03",
+      "act": 4,
+      "latest_act": 5,
+      "actors": [
+        "varya"
+      ],
+      "mode": "autonomous",
+      "options": [
+        {
+          "id": "VR-03.1",
+          "label": "Подтвердить прожитое",
+          "effects": []
+        },
+        {
+          "id": "VR-03.2",
+          "label": "Попытаться изменить первый аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 0
+            }
+          ]
+        },
+        {
+          "id": "VR-03.3",
+          "label": "Попытаться изменить второй аспект действием",
+          "effects": [
+            {
+              "op": "repair_request",
+              "axis": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RA-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "artem",
+        "alyona"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RA-01.1",
+          "label": "Согласовать инициативу совместного занятия",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "AA.agreed_1",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RA-01.2",
+          "label": "угадать желание вместо вопроса",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "AA.agreed_1",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "RA-01.3",
+          "label": "отказаться, предложив другое время",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "AA.agreed_1",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RA-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "artem",
+        "alyona"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RA-02.1",
+          "label": "Договориться о личном времени и общих кадрах",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "AA.agreed_2",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RA-02.2",
+          "label": "жить разными планами с уважением",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "AA.agreed_2",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RA-02.3",
+          "label": "замалчивать несовпадение",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "AA.agreed_2",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RA-03",
+      "act": 5,
+      "latest_act": 5,
+      "actors": [
+        "artem",
+        "alyona"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RA-03.1",
+          "label": "continue",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "AA",
+              "value": "continue"
+            }
+          ]
+        },
+        {
+          "id": "RA-03.2",
+          "label": "pause",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "AA",
+              "value": "pause"
+            }
+          ]
+        },
+        {
+          "id": "RA-03.3",
+          "label": "end",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "AA",
+              "value": "end"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RV-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "vanya_senior",
+        "alisa"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RV-01.1",
+          "label": "Назвать доступное время",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "VA.agreed_1",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RV-01.2",
+          "label": "обещать спонтанность при известных ограничениях",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "VA.agreed_1",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": "RV-01.3",
+          "label": "согласовать другое занятие",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "VA.agreed_1",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RV-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "vanya_senior",
+        "alisa"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RV-02.1",
+          "label": "Сделать реальное совместное дело",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "VA.agreed_2",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RV-02.2",
+          "label": "договориться о самостоятельном времени",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "VA.agreed_2",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RV-02.3",
+          "label": "заменять встречи обещаниями",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "VA.agreed_2",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RV-03",
+      "act": 5,
+      "latest_act": 5,
+      "actors": [
+        "vanya_senior",
+        "alisa"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RV-03.1",
+          "label": "continue",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "VA",
+              "value": "continue"
+            }
+          ]
+        },
+        {
+          "id": "RV-03.2",
+          "label": "pause",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "VA",
+              "value": "pause"
+            }
+          ]
+        },
+        {
+          "id": "RV-03.3",
+          "label": "end",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "VA",
+              "value": "end"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RD-01",
+      "act": 1,
+      "latest_act": 2,
+      "actors": [
+        "dasha",
+        "gleb"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RD-01.1",
+          "label": "Поддержать так, как просит Даша",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "DG.agreed_1",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RD-01.2",
+          "label": "предложить помощь и принять отказ",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "DG.agreed_1",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RD-01.3",
+          "label": "решать за неё под видом заботы",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "DG.agreed_1",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RD-02",
+      "act": 3,
+      "latest_act": 4,
+      "actors": [
+        "dasha",
+        "gleb"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RD-02.1",
+          "label": "Разделить занятие и проявить взаимную инициативу",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "DG.agreed_2",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RD-02.2",
+          "label": "сохранить дружеский формат",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "DG.agreed_2",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "RD-02.3",
+          "label": "попросить больше времени",
+          "effects": [
+            {
+              "op": "actor_flag",
+              "key": "DG.agreed_2",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RD-03",
+      "act": 5,
+      "latest_act": 5,
+      "actors": [
+        "dasha",
+        "gleb"
+      ],
+      "mode": "choice",
+      "options": [
+        {
+          "id": "RD-03.1",
+          "label": "first_step",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "DG",
+              "value": "first_step"
+            }
+          ]
+        },
+        {
+          "id": "RD-03.2",
+          "label": "friend",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "DG",
+              "value": "friend"
+            }
+          ]
+        },
+        {
+          "id": "RD-03.3",
+          "label": "later",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "DG",
+              "value": "later"
+            }
+          ]
+        },
+        {
+          "id": "RD-03.4",
+          "label": "distance",
+          "effects": [
+            {
+              "op": "relationship_wish",
+              "pair": "DG",
+              "value": "distance"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "E01": {
+      "id": "E01",
+      "title": "Открытый альбом",
+      "layer": "primary"
+    },
+    "E02": {
+      "id": "E02",
+      "title": "Разные дороги",
+      "layer": "primary"
+    },
+    "E04": {
+      "id": "E04",
+      "title": "Всё как на снимке",
+      "layer": "primary"
+    },
+    "E05": {
+      "id": "E05",
+      "title": "Каждый сам",
+      "layer": "primary"
+    },
+    "E06": {
+      "id": "E06",
+      "title": "Правильная версия",
+      "layer": "primary"
+    },
+    "E07": {
+      "id": "E07",
+      "title": "Не дождались",
+      "layer": "primary"
+    },
+    "E08": {
+      "id": "E08",
+      "title": "Тихий август",
+      "layer": "primary"
+    },
+    "E10": {
+      "id": "E10",
+      "title": "Оригинал",
+      "layer": "primary"
+    },
+    "E11": {
+      "id": "E11",
+      "title": "Свои круги",
+      "layer": "primary"
+    },
+    "E12": {
+      "id": "E12",
+      "title": "Без общего кадра",
+      "layer": "primary"
+    },
+    "E13": {
+      "id": "E13",
+      "title": "Недосказанное",
+      "layer": "primary"
+    },
+    "E14": {
+      "id": "E14",
+      "title": "Вопрос на потом",
+      "layer": "primary"
+    },
+    "AA-01": {
+      "id": "AA-01",
+      "title": "Артём—Алёна: В одном кадре",
+      "layer": "pair"
+    },
+    "AA-02": {
+      "id": "AA-02",
+      "title": "Артём—Алёна: Своё пространство",
+      "layer": "pair"
+    },
+    "AA-03": {
+      "id": "AA-03",
+      "title": "Артём—Алёна: Расстояние",
+      "layer": "pair"
+    },
+    "AA-04": {
+      "id": "AA-04",
+      "title": "Артём—Алёна: Отдельно",
+      "layer": "pair"
+    },
+    "AA-05": {
+      "id": "AA-05",
+      "title": "Артём—Алёна: Красивая подпись",
+      "layer": "pair"
+    },
+    "VA-01": {
+      "id": "VA-01",
+      "title": "Ваня старший—Алиса: Наш ритм",
+      "layer": "pair"
+    },
+    "VA-02": {
+      "id": "VA-02",
+      "title": "Ваня старший—Алиса: Свой вечер",
+      "layer": "pair"
+    },
+    "VA-03": {
+      "id": "VA-03",
+      "title": "Ваня старший—Алиса: Время подумать",
+      "layer": "pair"
+    },
+    "VA-04": {
+      "id": "VA-04",
+      "title": "Ваня старший—Алиса: Разные расписания",
+      "layer": "pair"
+    },
+    "VA-05": {
+      "id": "VA-05",
+      "title": "Ваня старший—Алиса: Обещания вместо встреч",
+      "layer": "pair"
+    },
+    "DG-01": {
+      "id": "DG-01",
+      "title": "Даша—Глеб: Первый шаг",
+      "layer": "pair"
+    },
+    "DG-02": {
+      "id": "DG-02",
+      "title": "Даша—Глеб: Просто рядом",
+      "layer": "pair"
+    },
+    "DG-03": {
+      "id": "DG-03",
+      "title": "Даша—Глеб: Не сейчас",
+      "layer": "pair"
+    },
+    "DG-04": {
+      "id": "DG-04",
+      "title": "Даша—Глеб: Своя дорога",
+      "layer": "pair"
+    },
+    "DG-05": {
+      "id": "DG-05",
+      "title": "Даша—Глеб: За тебя решат",
+      "layer": "pair"
+    },
+    "F-VM-1": {
+      "id": "F-VM-1",
+      "title": "Можно отказать",
+      "layer": "friendship"
+    },
+    "F-VM-2": {
+      "id": "F-VM-2",
+      "title": "Реже вместе",
+      "layer": "friendship"
+    },
+    "F-VM-3": {
+      "id": "F-VM-3",
+      "title": "Всё ещё обещал",
+      "layer": "friendship"
+    },
+    "F-AI-1": {
+      "id": "F-AI-1",
+      "title": "Две инициативы",
+      "layer": "friendship"
+    },
+    "F-AI-2": {
+      "id": "F-AI-2",
+      "title": "Каждая своим вечером",
+      "layer": "friendship"
+    },
+    "F-AI-3": {
+      "id": "F-AI-3",
+      "title": "Забота вместо разговора",
+      "layer": "friendship"
+    },
+    "F-AY-1": {
+      "id": "F-AY-1",
+      "title": "Коротко и понятно",
+      "layer": "friendship"
+    },
+    "F-AY-2": {
+      "id": "F-AY-2",
+      "title": "Своим темпом",
+      "layer": "friendship"
+    },
+    "F-AY-3": {
+      "id": "F-AY-3",
+      "title": "Разговор поперёк",
+      "layer": "friendship"
+    },
+    "F-AV-1": {
+      "id": "F-AV-1",
+      "title": "Шутки на своих местах",
+      "layer": "friendship"
+    },
+    "F-AV-2": {
+      "id": "F-AV-2",
+      "title": "Каждый снимает своё",
+      "layer": "friendship"
+    },
+    "F-AV-3": {
+      "id": "F-AV-3",
+      "title": "Кто взрослее",
+      "layer": "friendship"
+    },
+    "F-AG-1": {
+      "id": "F-AG-1",
+      "title": "Исходник и версия",
+      "layer": "friendship"
+    },
+    "F-AG-2": {
+      "id": "F-AG-2",
+      "title": "Разделённая работа",
+      "layer": "friendship"
+    },
+    "F-AG-3": {
+      "id": "F-AG-3",
+      "title": "Спор об авторстве",
+      "layer": "friendship"
+    },
+    "P-AR-1": {
+      "id": "P-AR-1",
+      "title": "Рядом с друзьями",
+      "layer": "personal"
+    },
+    "P-AR-2": {
+      "id": "P-AR-2",
+      "title": "Всё ещё на себе",
+      "layer": "personal"
+    },
+    "P-AR-3": {
+      "id": "P-AR-3",
+      "title": "Не обо всём шутят",
+      "layer": "personal"
+    },
+    "P-AR-4": {
+      "id": "P-AR-4",
+      "title": "Вечно старший",
+      "layer": "personal"
+    },
+    "P-AL-1": {
+      "id": "P-AL-1",
+      "title": "По обе стороны кадра",
+      "layer": "personal"
+    },
+    "P-AL-2": {
+      "id": "P-AL-2",
+      "title": "Мой лучший кадр",
+      "layer": "personal"
+    },
+    "P-AL-3": {
+      "id": "P-AL-3",
+      "title": "За камерой",
+      "layer": "personal"
+    },
+    "P-AL-4": {
+      "id": "P-AL-4",
+      "title": "Общая витрина",
+      "layer": "personal"
+    },
+    "P-VD-1": {
+      "id": "P-VD-1",
+      "title": "Нужное дело",
+      "layer": "personal"
+    },
+    "P-VD-2": {
+      "id": "P-VD-2",
+      "title": "Отпустить план",
+      "layer": "personal"
+    },
+    "P-VD-3": {
+      "id": "P-VD-3",
+      "title": "Спасибо по расписанию",
+      "layer": "personal"
+    },
+    "P-VD-4": {
+      "id": "P-VD-4",
+      "title": "Несостоявшийся выезд",
+      "layer": "personal"
+    },
+    "P-VS-1": {
+      "id": "P-VS-1",
+      "title": "Договорились",
+      "layer": "personal"
+    },
+    "P-VS-2": {
+      "id": "P-VS-2",
+      "title": "Удобный для всех",
+      "layer": "personal"
+    },
+    "P-VS-3": {
+      "id": "P-VS-3",
+      "title": "Мой вечер",
+      "layer": "personal"
+    },
+    "P-VS-4": {
+      "id": "P-VS-4",
+      "title": "Потом решим",
+      "layer": "personal"
+    },
+    "P-AS-1": {
+      "id": "P-AS-1",
+      "title": "Сделано своими руками",
+      "layer": "personal"
+    },
+    "P-AS-2": {
+      "id": "P-AS-2",
+      "title": "Меня услышали",
+      "layer": "personal"
+    },
+    "P-AS-3": {
+      "id": "P-AS-3",
+      "title": "Маленькое своё",
+      "layer": "personal"
+    },
+    "P-AS-4": {
+      "id": "P-AS-4",
+      "title": "Тихо уступить",
+      "layer": "personal"
+    },
+    "P-GL-1": {
+      "id": "P-GL-1",
+      "title": "Рабочая версия",
+      "layer": "personal"
+    },
+    "P-GL-2": {
+      "id": "P-GL-2",
+      "title": "Правота любой ценой",
+      "layer": "personal"
+    },
+    "P-GL-3": {
+      "id": "P-GL-3",
+      "title": "Остановиться вовремя",
+      "layer": "personal"
+    },
+    "P-GL-4": {
+      "id": "P-GL-4",
+      "title": "Последний спор",
+      "layer": "personal"
+    },
+    "P-DS-1": {
+      "id": "P-DS-1",
+      "title": "Своя линия",
+      "layer": "personal"
+    },
+    "P-DS-2": {
+      "id": "P-DS-2",
+      "title": "Сказать за себя",
+      "layer": "personal"
+    },
+    "P-DS-3": {
+      "id": "P-DS-3",
+      "title": "Рисунок без подписи",
+      "layer": "personal"
+    },
+    "P-DS-4": {
+      "id": "P-DS-4",
+      "title": "Как скажете",
+      "layer": "personal"
+    },
+    "P-MT-1": {
+      "id": "P-MT-1",
+      "title": "Вместе по-своему",
+      "layer": "personal"
+    },
+    "P-MT-2": {
+      "id": "P-MT-2",
+      "title": "Отдельное лето",
+      "layer": "personal"
+    },
+    "P-MT-3": {
+      "id": "P-MT-3",
+      "title": "Рядом молча",
+      "layer": "personal"
+    },
+    "P-MT-4": {
+      "id": "P-MT-4",
+      "title": "Не договорили",
+      "layer": "personal"
+    },
+    "P-VM-1": {
+      "id": "P-VM-1",
+      "title": "Наш маленький фильм",
+      "layer": "personal"
+    },
+    "P-VM-2": {
+      "id": "P-VM-2",
+      "title": "Передумать не стыдно",
+      "layer": "personal"
+    },
+    "P-VM-3": {
+      "id": "P-VM-3",
+      "title": "Красивый дубль",
+      "layer": "personal"
+    },
+    "P-VM-4": {
+      "id": "P-VM-4",
+      "title": "Слишком эффектно",
+      "layer": "personal"
+    },
+    "P-YN-1": {
+      "id": "P-YN-1",
+      "title": "По существу",
+      "layer": "personal"
+    },
+    "P-YN-2": {
+      "id": "P-YN-2",
+      "title": "Своё пространство",
+      "layer": "personal"
+    },
+    "P-YN-3": {
+      "id": "P-YN-3",
+      "title": "Сказано жёстко",
+      "layer": "personal"
+    },
+    "P-YN-4": {
+      "id": "P-YN-4",
+      "title": "Мимо разговора",
+      "layer": "personal"
+    },
+    "P-IR-1": {
+      "id": "P-IR-1",
+      "title": "И для себя тоже",
+      "layer": "personal"
+    },
+    "P-IR-2": {
+      "id": "P-IR-2",
+      "title": "Нужна всем",
+      "layer": "personal"
+    },
+    "P-IR-3": {
+      "id": "P-IR-3",
+      "title": "Я же хотела помочь",
+      "layer": "personal"
+    },
+    "P-IR-4": {
+      "id": "P-IR-4",
+      "title": "За всех сразу",
+      "layer": "personal"
+    },
+    "P-VR-1": {
+      "id": "P-VR-1",
+      "title": "От души и по делу",
+      "layer": "personal"
+    },
+    "P-VR-2": {
+      "id": "P-VR-2",
+      "title": "Поговорили",
+      "layer": "personal"
+    },
+    "P-VR-3": {
+      "id": "P-VR-3",
+      "title": "Дело сделано",
+      "layer": "personal"
+    },
+    "P-VR-4": {
+      "id": "P-VR-4",
+      "title": "Шумный вечер",
+      "layer": "personal"
+    }
+  },
+  "evidence": {
+    "original_photo": {
+      "owner": "alyona",
+      "group": "photo",
+      "kind": "original",
+      "shareable": true
+    },
+    "work_time": {
+      "owner": "vanya_senior",
+      "group": "external_time",
+      "kind": "time",
+      "shareable": true
+    },
+    "dasha_notes": {
+      "owner": "dasha",
+      "group": "dasha",
+      "kind": "ending",
+      "shareable": true
+    },
+    "matvey_account": {
+      "owner": "matvey",
+      "group": "matvey",
+      "kind": "ending",
+      "shareable": true
+    },
+    "matvey_message": {
+      "owner": "matvey",
+      "group": "matvey",
+      "kind": "ending",
+      "shareable": true
+    },
+    "yana_report": {
+      "owner": "yana",
+      "group": "matvey",
+      "kind": "ending",
+      "shareable": true
+    },
+    "vadim_account": {
+      "owner": "vadim",
+      "group": "vadim",
+      "kind": "ending",
+      "shareable": true
+    },
+    "private_work_chat": {
+      "owner": "vanya_senior",
+      "group": "external_time",
+      "kind": "private",
+      "shareable": false
+    },
+    "demo_note": {
+      "owner": "",
+      "group": "demo",
+      "kind": "demo",
+      "shareable": true
+    }
+  },
+  "pairs": {
+    "AA": [
+      "artem",
+      "alyona"
+    ],
+    "VA": [
+      "vanya_senior",
+      "alisa"
+    ],
+    "DG": [
+      "dasha",
+      "gleb"
+    ]
+  },
+  "friendships": {
+    "VM": [
+      "vadim",
+      "matvey"
+    ],
+    "AI": [
+      "alyona",
+      "ira"
+    ],
+    "AY": [
+      "alyona",
+      "yana"
+    ],
+    "AV": [
+      "artem",
+      "vanya_junior"
+    ],
+    "AG": [
+      "alyona",
+      "gleb"
+    ]
+  },
+  "base_endings": {
+    "E11": "E02",
+    "E12": "E01",
+    "E13": "E08",
+    "E14": "E10"
+  },
+  "authoring_level": "high_level_only"
+}

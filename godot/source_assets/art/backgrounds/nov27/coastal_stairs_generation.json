@@ -1,0 +1,11 @@
+{
+  "id": "coastal_stairs",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nSCENE: Anchor view of a fictional Baltic coastal access. Camera on a broad safe upper sandy landing, looking diagonally down toward a small sandy beach and blue sea. A sturdy short stairway descends on the RIGHT with faded pale BLUE metal handrails, visibly separate from low dark rocks at the water to the LEFT. On upper LEFT a tiny old grey-green wooden pavilion with one faded TURQUOISE window frame and low dull rusty RED roof; nearby one mature Scots pine whose trunk visibly forks into two. Pavilion and forked pine are on the upper terrace and remain above the beach. Fine grasses and pines, no dramatic cliffs; modest coastal dune elevation. Establish coherent geography and believable easy pedestrian access. Bright summer afternoon.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-4a5e716d-4578-4f9f-b842-0ab20536a07b.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/coastal_stairs.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

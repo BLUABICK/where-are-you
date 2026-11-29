@@ -1,0 +1,1335 @@
+{
+  "schema_version": 1,
+  "contacts": [
+    {
+      "id": "noticeboard",
+      "name": "Объявления двора",
+      "accent": "99b6a4",
+      "callable": false
+    },
+    {
+      "id": "yana",
+      "name": "Яна",
+      "accent": "b6865b"
+    },
+    {
+      "id": "ira",
+      "name": "Ира",
+      "accent": "83bce1"
+    },
+    {
+      "id": "varya",
+      "name": "Варя",
+      "accent": "da93bc"
+    }
+  ],
+  "threads": [
+    {
+      "id": "read_only_demo",
+      "owners": [
+        "*"
+      ],
+      "contact": "noticeboard",
+      "title": "Объявления двора",
+      "subtitle": "Только объявления",
+      "messages": [
+        {
+          "sender": "contact",
+          "author": "Объявления двора",
+          "body": "Вечером во дворе будет небольшая уборка. Кто захочет — подходите."
+        },
+        {
+          "sender": "contact",
+          "author": "Объявления двора",
+          "body": "Пакеты и перчатки принесём. Без обязательной записи."
+        }
+      ]
+    }
+  ],
+  "conversations": {
+    "meetup": {
+      "title": "Прогулка",
+      "entry": "greeting",
+      "nodes": {
+        "greeting": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Привет! Есть минутка решить, как проведём вечер?"
+            }
+          ],
+          "next": "plan"
+        },
+        "plan": {
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Давай немного пройдёмся",
+              "reply": "Давай немного пройдёмся.",
+              "next": "walk_reply",
+              "effects": {
+                "evening_plan": "walk"
+              }
+            },
+            {
+              "id": "rest",
+              "text": "Сегодня хочу отдохнуть дома",
+              "reply": "Сегодня хочу отдохнуть дома.",
+              "next": "rest_reply",
+              "effects": {
+                "evening_plan": "rest"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Напишу чуть позже",
+              "reply": "Напишу чуть позже.",
+              "next": "later_reply",
+              "effects": {
+                "evening_plan": "later"
+              }
+            }
+          ]
+        },
+        "walk_reply": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Хорошо. Можем спокойно пройтись у воды."
+            }
+          ],
+          "next": "walk_time"
+        },
+        "walk_time": {
+          "choices": [
+            {
+              "id": "now",
+              "text": "Я скоро буду",
+              "reply": "Я скоро буду.",
+              "next": "done",
+              "effects": {
+                "meeting_time": "soon"
+              }
+            },
+            {
+              "id": "after",
+              "text": "Давай немного позднее",
+              "reply": "Давай немного позднее.",
+              "next": "done",
+              "effects": {
+                "meeting_time": "later"
+              }
+            }
+          ]
+        },
+        "rest_reply": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Конечно. Отдыхай, ещё спишемся."
+            }
+          ],
+          "next": "done"
+        },
+        "later_reply": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Без проблем. Напиши, когда будет удобно."
+            }
+          ],
+          "next": "done"
+        },
+        "done": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Договорились."
+            }
+          ]
+        },
+        "prep_artem": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Я уже поела) Во сколько встречаемся и куда идём?"
+            }
+          ],
+          "next": "prep_places"
+        },
+        "prep_alyona": {
+          "choices": [
+            {
+              "id": "ask",
+              "text": "Так, а во сколько и где встречаемся?",
+              "reply": "Так, а во сколько и где встречаемся?",
+              "next": "prep_where_reply",
+              "effects": {}
+            }
+          ]
+        },
+        "prep_where_reply": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Точно) Можно у воды, а можно у меня во дворе. Тебе как удобнее?"
+            }
+          ],
+          "next": "prep_places"
+        },
+        "prep_places": {
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Давай у перил на набережной, в шесть",
+              "reply": "Давай у перил на набережной, в шесть",
+              "next": "prep_agreed",
+              "effects": {
+                "walk_route": "walk",
+                "walk_ready": true
+              }
+            },
+            {
+              "id": "rest",
+              "text": "Давай сначала во дворе, в шесть",
+              "reply": "Давай сначала во дворе, в шесть",
+              "next": "prep_agreed",
+              "effects": {
+                "walk_route": "rest",
+                "walk_ready": true
+              }
+            }
+          ]
+        },
+        "prep_agreed": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "В шесть, договорились. Если задержусь — напишу"
+            }
+          ]
+        },
+        "post_plain": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Я уже дома. Спасибо за прогулку :)"
+            }
+          ],
+          "choices": [
+            {
+              "id": "thanks",
+              "text": "И тебе спасибо. Хорошо выбрались",
+              "reply": "И тебе спасибо. Хорошо выбрались",
+              "next": "post_done",
+              "effects": {}
+            },
+            {
+              "id": "again",
+              "text": "Надо ещё как-нибудь выбраться",
+              "reply": "Надо ещё как-нибудь выбраться",
+              "next": "post_again",
+              "effects": {}
+            }
+          ]
+        },
+        "post_photo": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Я дома. Фотографии чуть позже скину, сейчас телефон заряжу"
+            }
+          ],
+          "choices": [
+            {
+              "id": "photos",
+              "text": "Давай) Только тот смазанный тоже оставь",
+              "reply": "Давай) Только тот смазанный тоже оставь",
+              "next": "post_photos_reply",
+              "effects": {}
+            },
+            {
+              "id": "thanks",
+              "text": "Спасибо за вечер. Фотки завтра посмотрим",
+              "reply": "Спасибо за вечер. Фотки завтра посмотрим",
+              "next": "post_done",
+              "effects": {}
+            }
+          ]
+        },
+        "post_photos_reply": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Он, кстати, самый смешной. Ладно, оставлю)"
+            }
+          ]
+        },
+        "post_again": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Давай. Только в следующий раз пораньше, а то опять до темноты гуляем"
+            }
+          ]
+        },
+        "post_done": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Спишемся завтра)"
+            }
+          ]
+        },
+        "send_offer": {
+          "choices": [
+            {
+              "id": "offer",
+              "text": "Фотки тебе скинуть?",
+              "reply": "Фотки тебе скинуть?",
+              "next": "send_yes"
+            }
+          ]
+        },
+        "send_yes": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Да, давай! Хочу посмотреть, что там получилось"
+            }
+          ],
+          "choices": [
+            {
+              "id": "send",
+              "text": "Отправить фотографии",
+              "reply": "Сейчас пришлю)",
+              "next": "send_done",
+              "effects": {
+                "send_photos": true
+              }
+            }
+          ]
+        },
+        "send_done": {
+          "messages": []
+        }
+      },
+      "scenario_entries": [
+        "prep_artem",
+        "prep_alyona",
+        "post_plain",
+        "post_photo",
+        "send_offer"
+      ]
+    },
+    "sister_artem": {
+      "title": "Сестра",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Привет! Как ты там? Давно нормально не болтали"
+            }
+          ],
+          "choices": [
+            {
+              "id": "day",
+              "text": "Да всё нормально, вечером гулять собираюсь. А ты как?",
+              "reply": "Да всё нормально, вечером гулять собираюсь. А ты как?",
+              "next": "day",
+              "effects": {}
+            },
+            {
+              "id": "america",
+              "text": "Нормально. А у тебя как там в Америке, уже привыкла?",
+              "reply": "Нормально. А у тебя как там в Америке, уже привыкла?",
+              "next": "america",
+              "effects": {}
+            }
+          ]
+        },
+        "day": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Тоже нормально. Сегодня дел много, но вечером могу созвониться. Напиши, когда вернёшься"
+            }
+          ]
+        },
+        "america": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Потихоньку) К разнице во времени ещё привыкаю. Хочу тебе нормально рассказать, давай на выходных созвонимся?"
+            }
+          ],
+          "choices": [
+            {
+              "id": "yes",
+              "text": "Давай! Только время заранее напиши",
+              "reply": "Давай! Только время заранее напиши",
+              "next": "done",
+              "effects": {}
+            }
+          ]
+        },
+        "done": {
+          "messages": [
+            {
+              "sender": "contact",
+              "text": "Хорошо. И ты не пропадай)"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "calls": {
+    "evening_call": {
+      "title": "Вечерний звонок",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "contact",
+          "text": "Привет. Я ненадолго. У тебя всё нормально?",
+          "next": "answer"
+        },
+        "answer": {
+          "choices": [
+            {
+              "id": "fine",
+              "text": "Да, просто отдыхаю",
+              "next": "fine",
+              "effects": {
+                "call_answer": "fine"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Давай созвонимся позже",
+              "next": "later",
+              "effects": {
+                "call_answer": "later"
+              }
+            }
+          ]
+        },
+        "fine": {
+          "speaker": "contact",
+          "text": "Тогда не отвлекаю. Хорошего вечера!"
+        },
+        "later": {
+          "speaker": "contact",
+          "text": "Хорошо. Напишу перед звонком."
+        }
+      }
+    },
+    "dialogic_call": {
+      "title": "Звонок с диалогом",
+      "kind": "dialogic",
+      "timeline": "res://dialogue/timelines/phone/demo_call.dtl"
+    },
+    "free_call": {
+      "title": "Обычный звонок",
+      "kind": "free"
+    },
+    "outgoing_checkin": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет! Можешь сейчас говорить?",
+          "next": "reply"
+        },
+        "reply": {
+          "speaker": "contact",
+          "text": "Привет. Да, что у тебя?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "self",
+          "text": "Да ничего срочного, хотел узнать, как дела.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Всё хорошо. Потом ещё спишемся?"
+        }
+      }
+    },
+    "morning_artem": {
+      "title": "Утренняя прогулка",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "contact",
+          "text": "Привет! Не разбудила?",
+          "next": "awake"
+        },
+        "awake": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "woke",
+              "text": "Да, разбудила. Я ещё лежу",
+              "next": "woke_self"
+            },
+            {
+              "id": "fine",
+              "text": "Не, всё нормально. Я уже встал",
+              "next": "fine_self"
+            }
+          ]
+        },
+        "invite": {
+          "speaker": "contact",
+          "text": "Давай вечером погуляем? Я сегодня наконец свободна.",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "self",
+          "text": "Да, давай. Часов в шесть нормально?",
+          "next": "agree"
+        },
+        "agree": {
+          "speaker": "contact",
+          "text": "Мне подходит. Тогда попозже напишу, решим где.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "self",
+          "text": "Хорошо. До вечера!"
+        },
+        "woke_self": {
+          "speaker": "self",
+          "text": "Да, разбудила. Я ещё лежу.",
+          "next": "sorry"
+        },
+        "sorry": {
+          "speaker": "contact",
+          "text": "Ой, извини. Я думала, ты уже встал. Если хочешь, попозже наберу?",
+          "next": "invite"
+        },
+        "fine_self": {
+          "speaker": "self",
+          "text": "Не, всё нормально. Я уже встал.",
+          "next": "okay"
+        },
+        "okay": {
+          "speaker": "contact",
+          "text": "А, хорошо. Тогда слушай, что я придумала.",
+          "next": "invite"
+        }
+      }
+    },
+    "morning_alyona": {
+      "title": "Утренняя прогулка",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет! Не разбудила?",
+          "next": "awake"
+        },
+        "awake": {
+          "speaker": "contact",
+          "text": "Не, я уже встал. Что такое?",
+          "next": "invite"
+        },
+        "invite": {
+          "speaker": "self",
+          "text": "Давай вечером погуляем? Я сегодня наконец свободна.",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Да, давай. Часов в шесть нормально?",
+          "next": "agree"
+        },
+        "agree": {
+          "speaker": "self",
+          "text": "Мне подходит. Тогда попозже напишу, решим где.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Хорошо. До вечера!"
+        }
+      }
+    },
+    "contact_alyona": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет! Ты фотографии со вчера уже посмотрела?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Да, там половина смазанные) Но несколько хороших оставила.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Скинь потом, интересно посмотреть",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Скинь потом, интересно посмотреть",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Скину, как разберу. Только не торопи меня)",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_artem": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет. Ты сейчас дома?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Ага, собирался что-нибудь приготовить. А что?",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Да ничего срочного. Что готовишь?",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Да ничего срочного. Что готовишь?",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Пока выбираю между нормальной едой и тем, что быстрее. Кажется, второе победит.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_vadim": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Здорово. Есть минутка?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Да, только Андрей рядом шумит. Если что — это не я.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Чего он там устроил?",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Чего он там устроил?",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Показывает, как надо правильно играть. Конечно, всё лучше меня знает.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_gleb": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет. Чем занят?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "С Руфи гуляю. Она решила, что нам надо ещё круг сделать.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Передавай ей, что я на её стороне",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Передавай ей, что я на её стороне",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Не, я этого не скажу. Она и так слишком уверенная.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_dasha": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет! Как ты?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Нормально. Кокос лёг на мои вещи, теперь ничего не могу найти.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Это он помогает, получается",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Это он помогает, получается",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Очень. Особенно когда делает вид, что не слышит.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_matvey": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет. Не занят?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Да нет. Кошек снимаю. Они опять удачно лежат.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Ну скинь хоть одну фотку",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Ну скинь хоть одну фотку",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Сейчас выберу. Их уже много.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_yana": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет. Можешь говорить?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Могу. Только недолго, я собираюсь выходить.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Тогда не задерживаю. Вечером спишемся?",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Тогда не задерживаю. Вечером спишемся?",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Да, напиши.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_ira": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет! Как день?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Неплохо! Я только что домой добралась. А у тебя как?",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Тоже нормально. Хотелось просто поболтать",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Тоже нормально. Хотелось просто поболтать",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Ну рассказывай, я чай пока поставлю.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_varya": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет. Ты где сейчас?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Дома! Представляешь, решила никуда сегодня не идти.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "И как, получается?",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "И как, получается?",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Пока да. Но день ещё не закончился)",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_alisa": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет! Есть минутка?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Есть. Только я параллельно пытаюсь нитку распутать.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Не мешаю твоему серьёзному делу?",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Не мешаю твоему серьёзному делу?",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Уже можешь мешать. Я её всё равно отложила.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_vanya_senior": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет. Как вечер?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Да вот думал выйти проветриться. Ты гуляешь?",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Ага, можешь тоже выбраться",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Ага, можешь тоже выбраться",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Посмотрю, как закончу тут. Напишу.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "contact_vanya_junior": {
+      "title": "Разговор",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Здорово. Что делаешь?",
+          "next": "answer"
+        },
+        "answer": {
+          "speaker": "contact",
+          "text": "Кино выбираю. Пока выбирал, уже мог одно посмотреть.",
+          "next": "topic"
+        },
+        "topic": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "walk",
+              "text": "Бери первое, которое понравилось",
+              "next": "self_reply",
+              "effects": {
+                "outgoing_topic": "walk"
+              }
+            },
+            {
+              "id": "later",
+              "text": "Ладно, не отвлекаю. Ещё спишемся",
+              "next": "bye"
+            }
+          ]
+        },
+        "self_reply": {
+          "speaker": "self",
+          "text": "Бери первое, которое понравилось",
+          "next": "response"
+        },
+        "response": {
+          "speaker": "contact",
+          "text": "Вот я примерно к этому же и пришёл.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "contact",
+          "text": "Ладно, до связи!"
+        }
+      }
+    },
+    "morning_artem_return": {
+      "title": "Перезвонить Алёне",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет! Я твой звонок пропустил. Что хотела?",
+          "next": "invite"
+        },
+        "invite": {
+          "speaker": "contact",
+          "text": "Да хотела вечером погулять предложить. Ты свободен?",
+          "next": "time"
+        },
+        "time": {
+          "speaker": "self",
+          "text": "Да, давай. Часов в шесть?",
+          "next": "agree"
+        },
+        "agree": {
+          "speaker": "contact",
+          "text": "Давай. Потом напишу, решим где встретиться.",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "self",
+          "text": "Хорошо. До вечера!"
+        }
+      }
+    },
+    "line_busy": {
+      "title": "Занято",
+      "kind": "embedded",
+      "entry": "busy",
+      "nodes": {
+        "busy": {
+          "text": "Занято. Попробуйте позже."
+        }
+      }
+    },
+    "ask_photos": {
+      "title": "Фотографии",
+      "kind": "embedded",
+      "entry": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "self",
+          "text": "Привет ещё раз. Ты уже дома?",
+          "next": "reply"
+        },
+        "reply": {
+          "speaker": "contact",
+          "text": "Ага, только пришла. Ты тоже добрался?",
+          "next": "ask"
+        },
+        "ask": {
+          "speaker": "self",
+          "text": "Что ответить?",
+          "choices": [
+            {
+              "id": "photos",
+              "text": "Да. Скинешь фотки с прогулки?",
+              "next": "self",
+              "effects": {
+                "photos_requested": true
+              }
+            }
+          ]
+        },
+        "self": {
+          "speaker": "self",
+          "text": "Да. Скинешь фотки с прогулки?",
+          "next": "send"
+        },
+        "send": {
+          "speaker": "contact",
+          "text": "Конечно. Сейчас в чат отправлю. И тот смешной тоже)",
+          "next": "bye"
+        },
+        "bye": {
+          "speaker": "self",
+          "text": "Давай, спасибо!"
+        }
+      }
+    }
+  },
+  "events": {
+    "news_story": {
+      "kind": "news",
+      "title": "Вечерний маршрут изменён",
+      "body": "В тестовом районе временно изменён путь к остановке. Уточните план перед выходом.",
+      "source": "Город рядом",
+      "category": "Город",
+      "story": true
+    },
+    "news_filler": {
+      "kind": "news",
+      "title": "Открытая встреча у воды",
+      "body": "В субботу обещают небольшую выставку любительских фотографий. Вход свободный.",
+      "source": "Афиша района",
+      "category": "Афиша",
+      "story": false
+    },
+    "self_message": {
+      "kind": "message",
+      "thread": "meetup",
+      "sender": "self",
+      "text": "Ты уже здесь?",
+      "provenance": "scripted_unconfirmed"
+    },
+    "denied_message": {
+      "kind": "message",
+      "thread": "meetup",
+      "sender": "contact",
+      "text": "Это сообщение не от меня. Давай лучше созвонимся.",
+      "provenance": "scripted_claim"
+    },
+    "battery_drop": {
+      "kind": "battery",
+      "value": 2
+    },
+    "blackout": {
+      "kind": "power",
+      "value": false
+    },
+    "incoming_call": {
+      "kind": "call",
+      "call": "evening_call"
+    },
+    "dialogic_call": {
+      "kind": "call",
+      "call": "dialogic_call"
+    }
+  },
+  "news_seed": [
+    {
+      "id": "summer",
+      "title": "Лето в городе",
+      "body": "Идеи для спокойной прогулки: набережная, двор и знакомая дорожка к воде.",
+      "source": "Город рядом",
+      "category": "Город",
+      "story": false
+    },
+    {
+      "id": "photos",
+      "title": "Сохраняйте хорошие моменты",
+      "body": "Небольшая подборка любительских снимков нашего города.",
+      "source": "Афиша района",
+      "category": "Фото",
+      "story": false
+    }
+  ],
+  "calls_by_contact": {
+    "alyona": "contact_alyona",
+    "artem": "contact_artem",
+    "vadim": "contact_vadim",
+    "gleb": "contact_gleb",
+    "dasha": "contact_dasha",
+    "matvey": "contact_matvey",
+    "yana": "contact_yana",
+    "ira": "contact_ira",
+    "varya": "contact_varya",
+    "alisa": "contact_alisa",
+    "vanya_senior": "contact_vanya_senior",
+    "vanya_junior": "contact_vanya_junior"
+  }
+}

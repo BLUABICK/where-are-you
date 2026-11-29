@@ -1,0 +1,86 @@
+{
+  "created": "2026-11-28",
+  "assets": [
+    {
+      "id": "artem",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Deep midnight navy soft silicone, slightly worn edges, understated warm ivory curved line near lower edge and tiny simple sun symbol. Calm practical everyday case, no aggressive or tactical features.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-1a20629c-6f7d-4345-a165-f836eb08d564.png",
+      "path": "godot/assets/ui/phone/cases/artem.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "alyona",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Warm creamy lavender case with tasteful small pressed daisy flowers under a translucent protective surface, subtle peach and pale lilac details, elegant soft photographic sensibility.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-926eada4-ea07-4c17-8e16-d96fe53e9e5e.png",
+      "path": "godot/assets/ui/phone/cases/alyona.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "vadim",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Rich muted burgundy protective case with tactile woven-fabric center and darker rubber edge, two restrained diagonal warm rust lines near bottom, practical sturdy warm design.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-b64d0dce-2935-4171-a784-7d60f425399a.png",
+      "path": "godot/assets/ui/phone/cases/vadim.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "vanya_senior",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Smoky graphite blue minimal brushed matte case with a quiet thin silver vertical accent. Restrained everyday practical design, no stickers, subtle realistic wear.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-680b7e7c-c1f0-44c4-b475-845201b917ef.png",
+      "path": "godot/assets/ui/phone/cases/vanya_senior.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "alisa",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Soft sage green and warm ivory case, small delicate stitched embroidery-like botanical pattern concentrated in lower half, handcrafted cozy aesthetic, decorative stitching printed onto a smooth silicone case.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-6f9137c3-c52d-48c3-b462-76d11f58eca4.png",
+      "path": "godot/assets/ui/phone/cases/alisa.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "gleb",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Deep cobalt blue and dark charcoal matte case with a tasteful geometric circuit-board line pattern, thin electric cyan traces, modern clever understated engineering aesthetic, no neon glow or text.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-2719e22e-f5cb-4fa4-9afc-acbc8a0c7eb3.png",
+      "path": "godot/assets/ui/phone/cases/gleb.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "dasha",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Warm peach and dusty rose matte silicone case with a few delicate hand-drawn small white flowers and colored-pencil curved lines. Loose charming sketchbook doodle aesthetic, tasteful and uncluttered.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-bdfb903c-fd18-49cb-927c-547978a528fe.png",
+      "path": "godot/assets/ui/phone/cases/dasha.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "matvey",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Muted sea-glass teal soft matte case, very minimal decoration: two tiny abstract cat silhouettes nestled side by side near lower middle, simple quiet design with a subtle fine horizontal wave line near base.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-fa2c2878-6df6-4b7e-a95e-a4b2e1b43814.png",
+      "path": "godot/assets/ui/phone/cases/matvey.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    },
+    {
+      "id": "vanya_junior",
+      "prompt": "Use case: product-mockup. Asset: a single game sprite, the BACK of one generic modern smartphone wearing a personalized protective case. Exactly one phone, fully visible, tall 1:2 shape with smoothly rounded corners, perfectly orthographic flat back view, centered, no tilt, no perspective. Small rounded-rectangle camera island at top left with two round dark lenses and one small flash. High quality semi-realistic illustrated product rendering, fine material texture, soft restrained studio highlights, clean silhouette, no pixel art. Truly transparent alpha outside the phone, no background, no ground shadow, no hands, no extra objects, no lettering, no numbers, no trademarks. Phone fills about 85 percent of image height. Case design: Warm amber orange and charcoal black case with a clean graphic filmstrip pattern along lower edge, a few simple cinematic frame rectangles, sporty playful design. No actual movie characters, no numbers or writing.",
+      "provider": "built-in imagegen",
+      "original": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-428ec406-79f8-456d-af10-428777ca6002.png",
+      "path": "godot/assets/ui/phone/cases/vanya_junior.png",
+      "transparent_requested": true,
+      "source_edits": "none"
+    }
+  ]
+}

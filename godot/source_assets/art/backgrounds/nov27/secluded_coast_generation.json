@@ -1,0 +1,11 @@
+{
+  "id": "secluded_coast",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nREFERENCE ROLE: same fictional site and environment rendering; derive the requested companion camera view, preserving its anchor objects.\nSCENE: A lower-beach reverse-angle companion view of the SAME access site in reference. Camera standing on sand below the upper landing, looking obliquely along shore and up toward the low dune. Same pale blue metal-railed concrete stairs rise from beach at RIGHT toward upper landing; at their top the SAME tiny grey-green timber pavilion with turquoise window trim and dull rusty-red roof, beside the forked Scots pine. Keep upper landing above beach, ordinary modest dune height. A patch of smooth darker sea-wet rocks lies to the side, clearly separate from the accessible sandy route. Open sandy foreground with water edge along LEFT side, distant pine coastline, no new pier or lighthouse. Peaceful ordinary afternoon.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-d1f29084-5a4c-465f-bb6a-3a8594bc453d.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/secluded_coast.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

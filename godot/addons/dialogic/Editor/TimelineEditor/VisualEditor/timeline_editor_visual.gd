@@ -216,7 +216,7 @@ func load_event_buttons() -> void:
 		child.queue_free()
 
 	# Event buttons
-	var button_scene := load("uid://depcrpeh3f4rv")
+	var button_scene := load("res://addons/dialogic/Editor/TimelineEditor/VisualEditor/add_event_button.tscn")
 
 	var scripts := DialogicResourceUtil.get_event_cache()
 	var hidden_buttons: Array = DialogicUtil.get_editor_setting("hidden_event_buttons", DialogicUtil.SETTING_HIDDEN_BUTTONS_DEFAULT)

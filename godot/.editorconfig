@@ -2,3 +2,8 @@ root = true
 
 [*]
 charset = utf-8
+
+[scripts/ui/app.gd]
+indent_style = tab
+indent_size = tab
+tab_width = 4

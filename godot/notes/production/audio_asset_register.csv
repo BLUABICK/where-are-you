@@ -1,0 +1,15 @@
+id,title,artist,path,source,license,changes
+menu,Midsummer Sky,Kevin MacLeod,res://assets/audio/music/menu.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100158,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+selection,Meditation Impromptu 02,Kevin MacLeod,res://assets/audio/music/selection.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100162,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+summer,Easy Lemon,Kevin MacLeod,res://assets/audio/music/summer.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200076,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+company,Montauk Point,Kevin MacLeod,res://assets/audio/music/company.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400013,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+intimate,Meditation Impromptu 01,Kevin MacLeod,res://assets/audio/music/intimate.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100163,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+sea,Dream Culture,Kevin MacLeod,res://assets/audio/music/sea.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+road,Dreamer,Kevin MacLeod,res://assets/audio/music/road.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600043,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+night,Evening Fall (Harp),Kevin MacLeod,res://assets/audio/music/night.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100236,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+uncanny,Comfortable Mystery,Kevin MacLeod,res://assets/audio/music/uncanny.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100287,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+exploration,Floating Cities,Kevin MacLeod,res://assets/audio/music/exploration.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600018,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+tension,Measured Paces,Kevin MacLeod,res://assets/audio/music/tension.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100164,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+aftermath,Clean Soul,Kevin MacLeod,res://assets/audio/music/aftermath.mp3,https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033,CC BY 4.0,Original MP3 retained; gain and fades applied at playback
+water,Sea and river wave sounds,RandomMind,res://assets/audio/ambience/water.mp3,https://opengameart.org/content/sea-and-river-wave-sounds,CC0 1.0,Unmodified short MP3; quiet gain and loop crossfades at playback
+birds,Forest bird sounds,pauliuw,res://assets/audio/ambience/birds.wav,https://opengameart.org/content/forest-bird-sounds,CC0 1.0,Selected original Forest Birds/Raw/Forest 2.wav unchanged; quiet gain and crossfades at playback

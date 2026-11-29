@@ -1,0 +1,54 @@
+[
+  {
+    "id": "coastal_stairs",
+    "title": "Спуск к морю"
+  },
+  {
+    "id": "rural_bus_stop",
+    "title": "Загородная остановка"
+  },
+  {
+    "id": "bus_interior",
+    "title": "Пригородный автобус"
+  },
+  {
+    "id": "bedroom_night",
+    "title": "Комната ночью"
+  },
+  {
+    "id": "apartment_stairwell",
+    "title": "Подъезд"
+  },
+  {
+    "id": "sea_evening",
+    "title": "Море · вечер"
+  },
+  {
+    "id": "embankment_evening",
+    "title": "Набережная · вечер"
+  },
+  {
+    "id": "coastal_pine_path",
+    "title": "Сосновая тропа"
+  },
+  {
+    "id": "old_coastal_pavilion",
+    "title": "Старый павильон"
+  },
+  {
+    "id": "secluded_coast",
+    "title": "Тихий участок берега"
+  },
+  {
+    "id": "coastal_village_path",
+    "title": "Дорожка через посёлок"
+  },
+  {
+    "id": "convenience_store",
+    "title": "Магазин у остановки"
+  },
+  {
+    "id": "quiet_courtyard_evening",
+    "title": "Тихий двор вечером"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "sea_evening",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Edit the reference Baltic beach background into an EARLY SUMMER EVENING version of the EXACT SAME SCENE. Preserve coastline shape, horizon height, sand, dune vegetation, far trees, tiny distant figures if present, perspective and every spatial landmark. Change ONLY light, sky and water reflections: warm low evening sun from off-frame left, pale peach/lavender sky, subtle blue-gold water, long soft shadows. Peaceful, ordinary, slightly reflective mood, not sinister and not pitch-black. Same detailed hand-painted 2D VN environment art, no coarse pixel filter. Full opaque landscape, same aspect ratio. No additional buildings, objects, characters, symbols, text or watermark.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-915dfdf7-612b-41ee-9aa9-8fc8fc269139.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/sea_evening.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

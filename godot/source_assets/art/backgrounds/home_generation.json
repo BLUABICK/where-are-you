@@ -1,0 +1,15 @@
+{
+  "provider": "built-in imagegen",
+  "date": "2026-11-29",
+  "assets": [
+    {
+      "path": "res://assets/backgrounds/artem_home_morning.png",
+      "prompt": "Game background for Russian visual novel. A young man's modest Soviet apartment bedroom: foldout sofa with plain blue blanket, walnut Soviet wall unit with books, radiator below window, patterned rug, pale wallpaper. No luxury, lived in and warm. Sunny late summer morning, daylight through thin curtains. Wide 16:9 composition, detailed hand-painted restrained pixel art matching a 1990s adventure novel, fine pixel texture, natural proportions, muted colors, inviting domestic atmosphere. Empty room, no people, no text, no letters, no interface, no logos. Camera at eye level from doorway, full room establishing shot. This is a ready-to-use environmental illustration."
+    },
+    {
+      "path": "res://source_assets/art/backgrounds/alyona_home_unused.png",
+      "status": "Unused after author correction; game reuses existing bedroom_night.png",
+      "prompt": "Game background for Russian visual novel. A young woman's modest Soviet apartment bedroom: narrow bed with cream bedspread, faded floral wallpaper, Soviet wooden wardrobe, small desk with a camera and a few photographs, windowsill plants. Warm peach morning tones, lived in and cozy. Sunny late summer morning, daylight through thin curtains. Wide 16:9 composition, detailed hand-painted restrained pixel art matching a 1990s adventure novel, fine pixel texture, natural proportions, muted colors, inviting domestic atmosphere. Empty room, no people, no text, no letters, no interface, no logos. Camera at eye level from doorway, full room establishing shot. This is a ready-to-use environmental illustration."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "screens": {
+    "menu": {"music": "menu", "ambience": ""},
+    "saves": {"music": "menu", "ambience": ""},
+    "heroes": {"music": "selection", "ambience": ""},
+    "settings": {"music": "menu", "ambience": ""},
+    "gallery": {"music": "menu", "ambience": ""},
+    "pause": {"music": "menu", "ambience": ""},
+    "play": {"music": "summer", "ambience": ""},
+    "result": {"music": "aftermath", "ambience": ""},
+    "journal": {"music": "intimate", "ambience": ""}
+  },
+  "locations": {
+    "lower_lake": "summer", "lake_bridge": "summer", "embankment": "summer",
+    "cathedral_square": "summer", "victory_square": "company", "leonardo_square": "company",
+    "europa_mall_fountain": "company", "plaza_interior": "intimate", "vkusno_i_tochka_interior": "company",
+    "brick_gate": "summer", "sea": "sea", "sea_muted": "sea", "coastal_stairs": "sea",
+    "rural_bus_stop": "road", "bus_interior": "road", "bedroom_night": "night",
+    "apartment_stairwell": "intimate", "sea_evening": "sea", "embankment_evening": "summer",
+    "coastal_pine_path": "summer", "old_coastal_pavilion": "sea", "secluded_coast": "sea",
+    "coastal_village_path": "road", "convenience_store": "summer", "quiet_courtyard_evening": "night"
+  },
+  "authored_moods": ["company", "intimate", "sea", "road", "night", "uncanny", "exploration", "tension", "aftermath"],
+  "note": "Mysterious/tension moods are explicit scene commands, never clues inferred from a location name. Natural silence replaces retired synthetic noise."
+}

@@ -1,0 +1,543 @@
+{
+  "version": 1,
+  "note": "Нейтральный тест интерфейса; не сюжетный акт.",
+  "nodes": {
+    "intro": {
+      "speaker": "narrator",
+      "text": {
+        "artem": "Вы с Алёной договорились встретиться вечером и немного пройтись перед тем, как разойтись по домам. Она предложила встретиться у воды или во дворе рядом. Куда пойдёшь?",
+        "alyona": "Вы с Артёмом договорились встретиться вечером и немного пройтись перед тем, как разойтись по домам. Можно встретиться у воды или во дворе рядом. Куда пойдёшь?"
+      },
+      "background": "embankment_evening",
+      "poses": {},
+      "choices": [
+        {
+          "id": "walk",
+          "text": "Выйти к набережной",
+          "next": "meet_walk",
+          "kind": "action"
+        },
+        {
+          "id": "rest",
+          "text": "Заглянуть в тихий двор",
+          "next": "meet_rest",
+          "kind": "action"
+        }
+      ]
+    },
+    "meet_walk": {
+      "speaker": "narrator",
+      "text": {
+        "artem": "Ты приходишь к перилам чуть раньше шести. Алёна уже здесь: убирает телефон и машет тебе рукой.",
+        "alyona": "У перил ты видишь Артёма. Он замечает тебя и идёт навстречу."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 8
+      },
+      "next": "hello"
+    },
+    "meet_rest": {
+      "speaker": "narrator",
+      "text": {
+        "artem": "Алёна сидит на краю лавочки. Рядом лежит сумка; она сразу сдвигает её, освобождая место.",
+        "alyona": "Во дворе Артём пытается устроиться на скамейке так, чтобы солнце не светило в глаза. Получается не очень."
+      },
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 5,
+        "alyona": 6
+      },
+      "next": "hello_rest",
+      "transition": true
+    },
+    "hello_rest": {
+      "speaker": "partner",
+      "text": {
+        "artem": "Привет! Я на той скамейке, как и написала.",
+        "alyona": "Привет! Садись, я тут минут пять всего."
+      },
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 12,
+        "alyona": 7
+      },
+      "next": "greeting_rest"
+    },
+    "hello": {
+      "speaker": "partner",
+      "text": {
+        "artem": "Привет! Ну что, до вечера мы всё-таки дожили.",
+        "alyona": "Привет! Вовремя пришла. Я как раз только подошёл."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 7,
+        "alyona": 3
+      },
+      "next": "greeting"
+    },
+    "greeting": {
+      "speaker": "self",
+      "text": "Привет) Хорошо здесь сегодня. Пойдём?",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "plan"
+    },
+    "plan": {
+      "speaker": "partner",
+      "text": {
+        "artem": "Я бы сначала воды купила. Хотя тут свет хороший… Можно ещё пару фоток сделать. Ты как?",
+        "alyona": "Ну что, куда теперь? Можно воды купить, а можно тут ещё посидеть."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 7,
+        "alyona": 12
+      },
+      "choices": [
+        {
+          "id": "photo",
+          "text": "Давай сделаем пару фотографий.",
+          "next": "photo_offer",
+          "kind": "speech"
+        },
+        {
+          "id": "quiet",
+          "text": "Давай сначала немного посидим.",
+          "next": "bench_offer",
+          "kind": "speech"
+        },
+        {
+          "id": "wander",
+          "text": "Давай пройдёмся до магазина.",
+          "next": "wander_offer",
+          "kind": "speech"
+        }
+      ]
+    },
+    "photo_offer": {
+      "speaker": "self",
+      "text": {
+        "artem": "Давай сделаем пару фотографий. Покажешь, куда встать?",
+        "alyona": "Давай сделаем пару фотографий. Встань у перил, я тебя сниму."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 12,
+        "alyona": 7
+      },
+      "next": "photo_reply"
+    },
+    "photo_reply": {
+      "speaker": "partner",
+      "text": {
+        "artem": "Тогда встань у перил. Я сниму тебя на фоне воды. Только не двигайся, пока я не скажу.",
+        "alyona": "Хорошо. Встану у перил, а ты скажешь, когда можно двигаться."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 3,
+        "alyona": 3
+      },
+      "next": "photo_action"
+    },
+    "photo_action": {
+      "speaker": "narrator",
+      "text": "Вы выбираете место у перил, чтобы вода и фонари попали в кадр.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 8,
+        "alyona": 5
+      },
+      "choices": [
+        {
+          "id": "pose",
+          "text": "Остановиться у перил",
+          "next": "photo_pose",
+          "kind": "action"
+        },
+        {
+          "id": "joke",
+          "text": "Только один кадр. Потом моя очередь снимать.",
+          "next": "photo_joke",
+          "kind": "speech"
+        }
+      ]
+    },
+    "photo_pose": {
+      "speaker": "narrator",
+      "text": {
+        "artem": "Ты замираешь у перил. Алёна делает снимок и сразу улыбается результату.",
+        "alyona": "Артём послушно останавливается у перил. Ты успеваешь снять кадр до того, как он начинает смеяться."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 8,
+        "alyona": 2
+      },
+      "next": "photo_end"
+    },
+    "photo_joke": {
+      "speaker": "self",
+      "text": "Только один кадр. Потом моя очередь снимать.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 12,
+        "alyona": 12
+      },
+      "next": "photo_laugh"
+    },
+    "photo_laugh": {
+      "speaker": "partner",
+      "text": "Договорились. Сейчас сниму — и поменяемся.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 3
+      },
+      "next": "photo_pose"
+    },
+    "photo_end": {
+      "speaker": "partner",
+      "text": {
+        "artem": "Готово. Смотри, лицо хорошо видно и вода красиво получилась. Дома скину тебе снимок.",
+        "alyona": "Мне нравится! Теперь давай я тебя сниму, а потом уберём телефон и просто погуляем."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 2
+      },
+      "next": "photo_done"
+    },
+    "bench_offer": {
+      "speaker": "self",
+      "text": {
+        "artem": "Давай сначала присядем. Я пока сюда шёл, уже находился.",
+        "alyona": "Давай сначала присядем. Я пока сюда шла, уже находилась."
+      },
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 5,
+        "alyona": 5
+      },
+      "next": "bench_reply"
+    },
+    "bench_reply": {
+      "speaker": "partner",
+      "text": "Давай. В соседнем дворе есть свободная скамейка. Там потише.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "bench_arrival"
+    },
+    "bench_action": {
+      "speaker": "narrator",
+      "text": "На скамейке удобно. Можно немного помолчать или спросить, как прошёл день.",
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "choices": [
+        {
+          "id": "listen",
+          "text": "Помолчать и послушать двор",
+          "next": "bench_silence",
+          "kind": "action"
+        },
+        {
+          "id": "ask",
+          "text": "Что у тебя сегодня было хорошего?",
+          "next": "bench_question",
+          "kind": "speech"
+        }
+      ]
+    },
+    "bench_silence": {
+      "speaker": "narrator",
+      "text": "Пару минут никто не пытается заполнить тишину. Где-то наверху открывают окно; за оградой звякает велосипедный звонок.",
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 8,
+        "alyona": 8
+      },
+      "next": "bench_end"
+    },
+    "bench_question": {
+      "speaker": "self",
+      "text": "Что у тебя сегодня было хорошего?",
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 5,
+        "alyona": 5
+      },
+      "next": "bench_answer"
+    },
+    "bench_answer": {
+      "speaker": "partner",
+      "text": {
+        "artem": "Я утром хотела фотографии разобрать. Потом застряла на одной и час куда-то делся. Так что спасибо, что вытащил меня из дома.",
+        "alyona": "Да ничего особенного. Только весь день собирался выйти. Хорошо, что позвонила, а то так бы и просидел."
+      },
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 2,
+        "alyona": 2
+      },
+      "next": "bench_end"
+    },
+    "bench_end": {
+      "speaker": "partner",
+      "text": "Отдохнули? Давай вернёмся к воде и пройдёмся ещё немного.",
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 12,
+        "alyona": 12
+      },
+      "next": "return_from_bench"
+    },
+    "wander_offer": {
+      "speaker": "self",
+      "text": "Давай пройдёмся до магазина. Можно взять воды и что-нибудь перекусить.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 12,
+        "alyona": 12
+      },
+      "next": "wander_reply"
+    },
+    "wander_reply": {
+      "speaker": "partner",
+      "text": "Пойдём. Он рядом, за поворотом. А потом вернёмся к набережной.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 7,
+        "alyona": 7
+      },
+      "next": "wander_choice"
+    },
+    "wander_choice": {
+      "speaker": "narrator",
+      "text": "У развилки пахнет свежим хлебом. Справа тянется дорожка вдоль воды, слева светятся окна небольшого магазина.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "choices": [
+        {
+          "id": "shop",
+          "text": "Заглянуть за чем-нибудь перекусить",
+          "next": "shop",
+          "kind": "action"
+        },
+        {
+          "id": "water",
+          "text": "Пойти дальше вдоль воды",
+          "next": "water",
+          "kind": "action"
+        }
+      ]
+    },
+    "shop": {
+      "speaker": "narrator",
+      "text": "Вы сворачиваете к магазину и заходите внутрь. Берёте бутылку воды и печенье к прогулке.",
+      "background": "convenience_store",
+      "poses": {
+        "artem": 5,
+        "alyona": 3
+      },
+      "next": "shop_reply",
+      "transition": true
+    },
+    "shop_reply": {
+      "speaker": "partner",
+      "text": "Всё взяли? Тогда обратно к воде. Там и откроем печенье.",
+      "background": "convenience_store",
+      "poses": {
+        "artem": 4,
+        "alyona": 4
+      },
+      "next": "shop_exit"
+    },
+    "water": {
+      "speaker": "narrator",
+      "text": "Вы решаете не сворачивать в магазин и идёте дальше по набережной.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "settle"
+    },
+    "settle": {
+      "speaker": "narrator",
+      "text": "Вы останавливаетесь у воды. Алёна делает ещё пару снимков — теперь фотографии с вечера точно останутся. Уже темнеет: пора решать, задержаться или идти домой.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 8,
+        "alyona": 8
+      },
+      "next": "last_plan"
+    },
+    "last_plan": {
+      "speaker": "partner",
+      "text": "Ещё пять минут здесь побудем или уже до двора дойдём?",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 5,
+        "alyona": 5
+      },
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Давай ещё немного побудем здесь.",
+          "next": "stay_reply",
+          "kind": "speech"
+        },
+        {
+          "id": "home",
+          "text": "Пойдём. Я пока не тороплюсь.",
+          "next": "home_reply",
+          "kind": "speech"
+        }
+      ]
+    },
+    "stay_reply": {
+      "speaker": "self",
+      "text": "Давай ещё немного побудем здесь.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 2,
+        "alyona": 2
+      },
+      "next": "stay_end"
+    },
+    "stay_end": {
+      "speaker": "partner",
+      "text": "Хорошо, пять минут посидим у воды. А потом вместе до двора.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "finish"
+    },
+    "home_reply": {
+      "speaker": "self",
+      "text": "Пойдём до двора. На сегодня, думаю, хватит.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "home_end"
+    },
+    "home_end": {
+      "speaker": "partner",
+      "text": "Хорошо, идём. В следующий раз можно встретиться пораньше.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 2,
+        "alyona": 2
+      },
+      "next": "walk_home"
+    },
+    "finish": {
+      "speaker": "narrator",
+      "text": "Вы ещё пять минут сидите у воды, затем идёте обратно во двор. Там прощаетесь и расходитесь по домам. Прогулка закончилась.",
+      "background": "quiet_courtyard_evening",
+      "poses": {},
+      "transition": true
+    },
+    "finish_home": {
+      "speaker": "narrator",
+      "text": "Вы прощаетесь и расходитесь по домам. Прогулка закончилась.",
+      "background": "quiet_courtyard_evening",
+      "poses": {}
+    },
+    "greeting_rest": {
+      "speaker": "self",
+      "text": "Привет! Давай сначала дойдём до набережной, а там решим.",
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "courtyard_depart"
+    },
+    "courtyard_depart": {
+      "speaker": "narrator",
+      "text": "Вы выходите из двора и идёте к воде. Через несколько минут дорожка выводит вас на набережную. Здесь ещё светло и почти нет ветра.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 8,
+        "alyona": 8
+      },
+      "next": "plan",
+      "transition": true
+    },
+    "photo_done": {
+      "speaker": "narrator",
+      "text": "Вы меняетесь местами и делаете ещё один снимок. Затем убираете телефон и продолжаете прогулку.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "settle"
+    },
+    "bench_arrival": {
+      "speaker": "narrator",
+      "text": "Вы сворачиваете с набережной в соседний двор и садитесь на свободную скамейку. Здесь можно спокойно поговорить.",
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "bench_action",
+      "transition": true
+    },
+    "return_from_bench": {
+      "speaker": "narrator",
+      "text": "Вы встаёте со скамейки и возвращаетесь той же дорожкой к набережной. У воды уже зажглись фонари.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 8,
+        "alyona": 8
+      },
+      "next": "settle",
+      "transition": true
+    },
+    "shop_exit": {
+      "speaker": "narrator",
+      "text": "Вы расплачиваетесь, выходите из магазина и возвращаетесь к воде. Покупки несёте с собой.",
+      "background": "embankment_evening",
+      "poses": {
+        "artem": 6,
+        "alyona": 6
+      },
+      "next": "settle",
+      "transition": true
+    },
+    "walk_home": {
+      "speaker": "narrator",
+      "text": "Вы уходите с набережной и вместе возвращаетесь во двор. У знакомой дорожки останавливаетесь попрощаться.",
+      "background": "quiet_courtyard_evening",
+      "poses": {
+        "artem": 8,
+        "alyona": 8
+      },
+      "next": "finish_home",
+      "transition": true
+    }
+  }
+}

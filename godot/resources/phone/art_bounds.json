@@ -1,0 +1,101 @@
+{
+  "alisa": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      53,
+      60,
+      781,
+      1664
+    ],
+    "width": 887
+  },
+  "alyona": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      49,
+      70,
+      784,
+      1633
+    ],
+    "width": 887
+  },
+  "artem": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      59,
+      87,
+      769,
+      1600
+    ],
+    "width": 887
+  },
+  "dasha": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      66,
+      103,
+      754,
+      1576
+    ],
+    "width": 887
+  },
+  "gleb": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      47,
+      73,
+      791,
+      1632
+    ],
+    "width": 887
+  },
+  "matvey": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      69,
+      115,
+      749,
+      1568
+    ],
+    "width": 887
+  },
+  "vadim": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      52,
+      89,
+      780,
+      1595
+    ],
+    "width": 887
+  },
+  "vanya_junior": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      56,
+      81,
+      774,
+      1623
+    ],
+    "width": 887
+  },
+  "vanya_senior": {
+    "alpha": true,
+    "height": 1774,
+    "rect": [
+      56,
+      96,
+      775,
+      1587
+    ],
+    "width": 887
+  }
+}

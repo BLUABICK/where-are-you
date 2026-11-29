@@ -1,0 +1,11 @@
+{
+  "id": "apartment_stairwell",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nSCENE: Ordinary well-used apartment building stairwell, small ground-floor vestibule leading to a short flight of stairs rising to the RIGHT. Pale warm cream upper walls, muted sage lower painted walls, dark grey-blue metal entrance door with narrow glass panes to the LEFT letting in warm summer daylight. Simple brown handrail, plain floor tiles and a small high window. Believable modest domestic architecture, clean enough but with gentle wear, no decay horror. Generic neutral entrance, no apartment numbers or readable notices. Open central landing for a character sprite.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-6a73c004-5814-4ea6-98f1-e60e4d05fc0d.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/apartment_stairwell.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

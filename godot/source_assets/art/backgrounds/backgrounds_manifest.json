@@ -82,5 +82,174 @@
     "source": "Provided by user in project chat",
     "rights": "Not specified",
     "sha256": "5916778BEB99E9B41572003138D73546F43663D1395015A6E049C09540E4ECBB"
+  },
+  {
+    "file": "coastal_stairs.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/coastal_stairs.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "c672da1a91e43264bb3fa43f0d89e1250e145e57aa24d248e127cd632ca01440",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/coastal_stairs_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "rural_bus_stop.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/rural_bus_stop.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "4f5baf1d929fcc71e7ed43e55c14be23efbd6e058bba6315cc1a24185f1eae04",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/rural_bus_stop_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "bus_interior.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/bus_interior.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "76fa7a6e5f53a9dd2cc9ba45812b055f53a251eb28c444d5ef62193ede19ed93",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/bus_interior_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "bedroom_night.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/bedroom_night.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "dd4d2030568c20a1428b26ba499a65770d866fc0d0c250cc39bf1c4ba9caf54e",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/bedroom_night_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "apartment_stairwell.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/apartment_stairwell.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "954ad27b346499a83c45fdc822f317fb2f5ac4c58b5349501997acbdb827903a",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/apartment_stairwell_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "sea_evening.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/sea_evening.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "f38b66a31b5c1648fea02aace6644ce076d0f242af80fa377289c7236ecf4b5e",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/sea_evening_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "embankment_evening.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/embankment_evening.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "57bad5fc22782778f7ac2a5471954cee223c89b3fbaa44a0b9be6508c8173a21",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/embankment_evening_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "coastal_pine_path.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/coastal_pine_path.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "0befc746b7e34eecae233a7ff2e553d45f63f08eb21b5bca519e8bd80a815dfc",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/coastal_pine_path_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "old_coastal_pavilion.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/old_coastal_pavilion.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "a7e369d31a2e3acb77c2eddab50b3f5cffbe1aa1504a2d3c72d606395597cec3",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/old_coastal_pavilion_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "secluded_coast.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/secluded_coast.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "53e117f8c68544b5ebd4fb23e2221a9b053694ccd9020f023b84c32572e473a8",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/secluded_coast_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "coastal_village_path.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/coastal_village_path.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "e97106d567a6bb75e26eb9714251b9e8e372791312b6d7c6f13f78fc97f9b0db",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/coastal_village_path_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "convenience_store.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/convenience_store.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "7b28ac53fe4cb0822c8f940c8ac45edb372c0ccce63d63bbb9da32a6afcf2eaa",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/convenience_store_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
+  },
+  {
+    "file": "quiet_courtyard_evening.png",
+    "original": "godot/source_assets/art/backgrounds/nov27/quiet_courtyard_evening.png",
+    "source": "Generated for this project using built-in image_gen, 2026-11-27",
+    "rights": "Original AI-generated project asset; no third-party stock license asserted",
+    "sha256": "99667638afdf21b13bca7015fac034b3712036c8746ca47335239ceeb132a536",
+    "native_size": [
+      1672,
+      941
+    ],
+    "prompt_file": "godot/source_assets/art/backgrounds/nov27/quiet_courtyard_evening_generation.json",
+    "visual_review": "Full series contact sheet inspected; related location anchors compared; all imported and loaded in Godot; representative game renders inspected"
   }
 ]

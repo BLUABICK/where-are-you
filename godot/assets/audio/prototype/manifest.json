@@ -1,0 +1,32 @@
+[
+  {
+    "path": "res://assets/audio/prototype/menu.wav",
+    "source": "Original procedural synthesis: tools/make_placeholder_audio.py",
+    "purpose": "Temporary technical bed",
+    "loop": true
+  },
+  {
+    "path": "res://assets/audio/prototype/quiet.wav",
+    "source": "Original procedural synthesis: tools/make_placeholder_audio.py",
+    "purpose": "Temporary technical bed",
+    "loop": true
+  },
+  {
+    "path": "res://assets/audio/prototype/city.wav",
+    "source": "Original procedural synthesis: tools/make_placeholder_audio.py",
+    "purpose": "Temporary technical bed",
+    "loop": true
+  },
+  {
+    "path": "res://assets/audio/prototype/shore.wav",
+    "source": "Original procedural synthesis: tools/make_placeholder_audio.py",
+    "purpose": "Temporary technical bed",
+    "loop": true
+  },
+  {
+    "path": "res://assets/audio/prototype/tap.wav",
+    "source": "Original procedural synthesis: tools/make_placeholder_audio.py",
+    "purpose": "Temporary technical bed",
+    "loop": false
+  }
+]

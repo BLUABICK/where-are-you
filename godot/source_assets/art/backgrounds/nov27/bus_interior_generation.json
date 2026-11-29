@@ -1,0 +1,11 @@
+{
+  "id": "bus_interior",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nSCENE: Interior of an ordinary modest modern suburban bus in daylight. Camera near rear center aisle facing front, paired navy-blue fabric seats, pale grey walls, restrained yellow handrails, clean broad windows showing soft pine-green countryside. No people or driver painted in. Enough open aisle and clear front/right midground to overlay a knee-up dialogue character. Believable bus geometry, neither luxury coach nor dystopian wreck. Gentle warm reflected daylight, relaxed summer trip. No logos, readable route labels, advertisements.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-2085c930-2ef8-4dea-b1b3-d4bf518cc55b.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/bus_interior.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

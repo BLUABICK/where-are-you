@@ -25,11 +25,12 @@ var next_button: Button
 var dialogue_panel: PanelContainer
 var dialogue_toggle: Button
 var pose_buttons: Array[Button] = []
-var character_buttons: Array[Button] = []
+var character_picker: OptionButton
 var background_picker: OptionButton
+var menu_button: Button
 
 func _ready() -> void:
- texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
  build_ui()
  set_background(0)
  set_character(0)
@@ -123,7 +124,9 @@ func build_ui() -> void:
  var subtitle := label_for("Лаборатория персонажей", 23)
  subtitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
  header.add_child(subtitle)
- header.add_child(label_for("05 героев  /  60 поз  /  без спойлеров", 18, Color("91a3b8")))
+ menu_button=button_for("Главная",func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+ header.add_child(menu_button)
+ header.add_child(label_for("%02d героев  /  %d поз  /  без спойлеров" % [Data.IDS.size(), Data.IDS.size() * Data.POSES.size()], 18, Color("91a3b8")))
  var body := HBoxContainer.new()
  body.size_flags_vertical = Control.SIZE_EXPAND_FILL
  body.add_theme_constant_override("separation", 22)
@@ -140,12 +143,12 @@ func build_ui() -> void:
  controls.add_theme_constant_override("separation", 8)
  scroll.add_child(controls)
  controls.add_child(label_for("ПЕРСОНАЖ", 16, Color("91a3b8")))
- for i: int in Data.IDS.size():
-  var button := button_for(Data.NAMES[i], set_character.bind(i))
-  button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-  button.toggle_mode = true
-  character_buttons.append(button)
-  controls.add_child(button)
+ character_picker = OptionButton.new()
+ character_picker.custom_minimum_size.y = 48
+ for title: String in Data.NAMES:
+  character_picker.add_item(title)
+ character_picker.item_selected.connect(set_character)
+ controls.add_child(character_picker)
  controls.add_child(HSeparator.new())
  controls.add_child(label_for("ОКРУЖЕНИЕ", 16, Color("91a3b8")))
  background_picker = OptionButton.new()
@@ -155,6 +158,7 @@ func build_ui() -> void:
   background_picker.add_item(title)
  for title: String in ["Белая подложка", "Тёмная подложка", "Серая подложка"]:
   background_picker.add_item(title)
+ background_picker.get_popup().max_size = Vector2i(600, 600)
  background_picker.item_selected.connect(set_background)
  controls.add_child(background_picker)
  controls.add_child(label_for("ПОЗА", 16, Color("91a3b8")))
@@ -208,7 +212,7 @@ func build_ui() -> void:
  scenery.mouse_filter = Control.MOUSE_FILTER_IGNORE
  stage.add_child(scenery)
  portrait = TextureRect.new()
- portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+ portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
  portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
  portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
  portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -276,13 +280,14 @@ func build_ui() -> void:
 
 func set_character(index: int) -> void:
  character_index = index
- for i: int in character_buttons.size():
-  character_buttons[i].set_pressed_no_signal(i == index)
+ character_picker.select(index)
  speaker.text = Data.NAMES[index]
  speaker.modulate = Data.COLORS[index]
  restart_dialogue()
 
 func set_background(index: int) -> void:
+ if has_node("/root/Audio"):
+  get_node("/root/Audio").location(Data.BACKGROUNDS[index] if index < Data.BACKGROUNDS.size() else "")
  background_index = index
  background_picker.select(index)
  scenery.visible = index < Data.BACKGROUNDS.size()
@@ -412,8 +417,8 @@ func verify_lab() -> void:
  set_background(0)
  await get_tree().process_frame
  if failures.is_empty():
-  print("SPRITE_LAB_PASS: 60 pose textures, 12 backgrounds, 3 solid backdrops, 10 dialogue branches and restarts")
-  get_tree().quit(0)
+  print("SPRITE_LAB_PASS: %d pose textures, %d backgrounds, 3 solid backdrops, %d dialogue branches and restarts" % [Data.IDS.size() * Data.POSES.size(), Data.BACKGROUNDS.size(), Data.IDS.size() * 2])
+  get_node("/root/Audio").quit_game()
  else:
   for failure: String in failures:
    push_error(failure)

@@ -1,0 +1,11 @@
+{
+  "id": "embankment_evening",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Edit the reference city embankment into a quiet EARLY SUMMER EVENING version of the EXACT SAME LOCATION. Preserve every building, path, railing, river/lake geometry, trees, lamp positions, architecture, camera and composition. Change ONLY illumination and sky: dusk lavender sky, fading warm sunlight, soft warm streetlamp glow and matching water reflections. Ordinary calm city evening, slightly wistful, not horror or abandoned apocalypse. Keep existing background people only if tiny, do not add foreground characters. Same detailed hand-painted 2D VN art, full opaque landscape, same aspect ratio, no artificial coarse pixelation, text, supernatural cues or watermark.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-1fbf0332-1bce-4219-86cd-5daed2baa05f.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/embankment_evening.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

@@ -1,0 +1,11 @@
+{
+  "id": "coastal_pine_path",
+  "date": "2026-11-27",
+  "tool": "built-in image_gen",
+  "prompt": "Production background for a contemporary Russian summer visual novel set around Kaliningrad and the Baltic coast. A fictional location, not a claim about a real address. Widescreen landscape 16:9, target 1920x1080 or highest native detail. Match reference image's rich hand-painted 2D environment art, restrained fine pixel-like texture, careful architecture, soft realistic daylight and natural proportions, no coarse mosaic or artificial pixelation. Clear midground, open lower central third for dialogue sprites and textbox. No foreground people, no characters, no text, brands, legible signs, watermark, UI, supernatural symbols, monsters or blood. Realistic ordinary world, inviting summer with subtle quiet atmosphere. Full scene, opaque background.\nREFERENCE ROLE: same fictional site and environment rendering; derive the requested companion camera view, preserving its anchor objects.\nSCENE: A companion approach view INLAND of the same coastal landing shown in reference. Camera on a broad sandy pine-forest pedestrian trail, looking toward a gentle fork and a bright opening to the sea. Tall Scots pines, moss, dry needles and dune grasses. At the far opening glimpse the EXACT same forked-trunk pine and small old grey-green wooden pavilion with faded turquoise window frames and low rusty-red hipped roof from reference, plus a tiny glimpse of pale blue stair handrail on the right. Landmarks are small distant details, not new buildings. Ordinary welcoming forest with dappled afternoon sunlight, slightly quiet, never horror. Center foreground open.",
+  "original_generated_file": "C:\\Users\\glebz\\.codex\\generated_images\\01a20ece-730a-7710-8b3d-0f6ff137aceb\\exec-915b12bf-74e4-417c-82a4-46072844fb6c.png",
+  "source_file": "godot/source_assets/art/backgrounds/nov27/coastal_pine_path.png",
+  "reference_role": "environment style or related companion site",
+  "status": "Generated, saved in project, visually inspected and loaded in Godot sprite lab",
+  "spoilers": false
+}

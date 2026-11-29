@@ -1,0 +1,7 @@
+{
+  "provider": "built-in imagegen",
+  "created": "2026-11-28",
+  "prompt": "Use case: stylized-concept. Asset: finished 16:9 title-screen background for the original Russian visual novel «Вы где?», a summer friendship mystery in Kaliningrad. Rich detailed painterly pixel art with deliberate crisp pixel clusters, subtle ordered dithering and aged photographic grain; late-1990s atmospheric adventure-game title screen, tasteful and cinematic. Summer blue hour on a fictional Kaliningrad riverside: old brick embankment, leafy trees, distant warm windows, reflected amber lights on deep teal water, a quiet footbridge leading into evening mist on the right. No visible people. The mood is inviting summer nostalgia with a quiet unexplained unease, no horror monsters or story spoilers. Composition: spacious dark navy left third; luminous environment and strongest architectural details on the right two thirds. In the upper left, large beautiful bespoke pale warm ivory PIXEL lettering reading exactly «ВЫ ГДЕ?» (Cyrillic В Ы, space, Г Д Е question mark), integrated as the title, no subtitle. Keep the lower-left area beneath the title calm and dark for four real UI buttons added in engine. Text only ВЫ ГДЕ?, no other text, no menu buttons, no logos, no watermark. Full bleed widescreen landscape, high-resolution clean image with intentional pixel-art texture rather than blur.",
+  "path": "godot/assets/ui/menu/title_evening.png",
+  "source_edits": "none"
+}
