@@ -218,6 +218,20 @@
       "sha256": "9f41166461e1bc622c61e2c4aec62b6d46673dc41449dc22e872a90c8fd9148d",
       "source": "https://opengameart.org/content/forest-bird-sounds",
       "title": "Forest bird sounds"
+    },
+    {
+      "id": "ocean",
+      "title": "Calm ocean waves",
+      "artist": "SamsterBirdies",
+      "layer": "Ambience",
+      "path": "res://assets/audio/ambience/ocean.mp3",
+      "gain_db": -12.0,
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://freesound.org/people/SamsterBirdies/sounds/578524/",
+      "download": "https://cdn.freesound.org/previews/578/578524_5487341-hq.mp3",
+      "modifications": "Unmodified public HQ MP3 preview, quiet gain and loop crossfade at playback",
+      "sha256": "fd505dbd43cb1c3508f884279bf5d3e060bb14f2bc3d9b4cce334eb7a75b5d7f"
     }
   ],
   "version": 1.0

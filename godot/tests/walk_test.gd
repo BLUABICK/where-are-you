@@ -56,6 +56,10 @@ func run() -> void:
      elif hero=="alyona": id=beat.choices[-1].id
      app.game_actions[id].pressed.emit()
     else: app.game_actions.next.pressed.emit()
+    if app.has_meta("story_camera"):
+     var camera = app.get_meta("story_camera")
+     camera.shoot()
+     camera.shutter.pressed.emit()
     await process_frame
    assert(app.model.state.demo.finished)
    assert(app.background.texture.resource_path.ends_with(app.walk.current(app.model.state).background+".png"))

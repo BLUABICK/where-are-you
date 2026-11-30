@@ -5,6 +5,7 @@ var model
 var status: Label
 var caption: Label
 var speaker: Label
+var prompt: Label
 var actions: VBoxContainer
 var signature := ""
 func configure(value, _target: String = "") -> void: model=value
@@ -30,6 +31,8 @@ func _ready() -> void:
  caption.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
  column.add_child(caption)
  actions=VBoxContainer.new()
+ prompt=UI.label("Ваш ответ",23,UI.MUTED)
+ column.add_child(prompt)
  actions.add_theme_constant_override("separation",12)
  column.add_child(actions)
  refresh()
@@ -44,6 +47,9 @@ func refresh() -> void:
  UI.clear(actions)
  caption.text=""
  speaker.text=""
+ prompt.visible=call.status=="active" and node.has("choices")
+ caption.visible=not prompt.visible
+ speaker.visible=not prompt.visible
  if call.status == "incoming": actions.add_child(UI.primary("Принять звонок",func(): model.accept_call(),Color("58ad85")))
  elif call.status == "active":
   if call.definition=="line_busy":
@@ -56,7 +62,7 @@ func refresh() -> void:
   if definition.kind == "free": caption.text="На линии"
   elif definition.kind == "dialogic": caption.text="Разговор продолжается…"
   elif node.has("choices"):
-   caption.text=node.get("text","Что ответить?")
+   caption.text=""
    for choice: Dictionary in node.choices: actions.add_child(UI.primary(choice.text,func(): model.choose_call(choice.id),Color(model.profile().accent)))
   else:
    caption.text=node.get("text","")

@@ -4,6 +4,8 @@ static func render(app) -> void:
  app.page("play")
  app.portraits.clear()
  app.background.texture=app.cached_texture("res://assets/backgrounds/artem_home_morning.png" if app.model.state.hero=="artem" else "res://assets/backgrounds/bedroom_night.png")
+ app.get_node("/root/Audio").music("night" if app.model.state.demo.get("finished",false) else "intimate")
+ app.get_node("/root/Audio").ambience("")
  app._ensure_phone()
  app.phone_view.set_process(true)
  var phone = app.phone_view.model
@@ -71,10 +73,7 @@ static func render(app) -> void:
   column.add_child(button)
   app.game_actions[item[1]]=button
   if not app.game_actions.has("begin"): app.game_actions.begin=button
- var row := HBoxContainer.new()
- row.add_child(UI.button("Телефон",app.show_phone))
- row.add_child(UI.button("Пауза",app.show_pause))
- column.add_child(row)
+ preload("res://scripts/ui/game_hud.gd").mount(app)
  phone.changed.emit()
  app.checkpoint()
 static func act(app, action: String) -> void:
@@ -158,7 +157,10 @@ static func skip(app) -> void:
  black.color=Color.BLACK
  black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  layer.add_child(black)
+ layer.name="TimeSkip"
  var title := UI.label("Несколько часов спустя\n18:00",52)
+ title.add_theme_font_override("font",UI.theme().default_font)
+ title.visible_characters=0
  title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
@@ -168,7 +170,10 @@ static func skip(app) -> void:
  if DisplayServer.get_name()!="headless":
   black.modulate.a=0
   await app.create_tween().tween_property(black,"modulate:a",1.0,.3).finished
-  await app.get_tree().create_timer(1.4).timeout
+  var type_in: Tween = app.create_tween()
+  type_in.tween_property(title,"visible_characters",title.text.length(),1.35)
+  await type_in.finished
+  await app.get_tree().create_timer(.6).timeout
  phone.state.clock="18:00"
  phone.state.flags["walk_started"]=true
  phone.state.threads.meetup.done=true

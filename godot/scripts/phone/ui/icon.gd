@@ -40,6 +40,11 @@ func _draw() -> void:
    for i: int in range(8):
     var direction := Vector2.from_angle(i*TAU/8)
     draw_line(Vector2(16,16)+direction*10,Vector2(16,16)+direction*14,ink,4,true)
+  "camera":
+   box(Rect2(3,8,26,21),3,ink)
+   box(Rect2(10,4,12,5),1,ink)
+   draw_circle(Vector2(16,18),6,Color("31474d"))
+   draw_circle(Vector2(16,18),3,ink)
   "games":
    box(Rect2(2,8,28,18),6,ink)
    draw_line(Vector2(8,17),Vector2(16,17),Color(0,0,0,0.35),2,true)

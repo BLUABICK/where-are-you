@@ -31,8 +31,8 @@ func _ready() -> void:
  grid.add_theme_constant_override("h_separation",22)
  grid.add_theme_constant_override("v_separation",22)
  center.add_child(grid)
- var colors := [Color("58a78e"),Color("6e9b75"),Color("d19a68"),Color("8c9fbd"),Color("7e8f9f"),Color("b39ac4")]
- var apps := [["messages","Чаты"],["calls","Звонки"],["news","Новости"],["notifications","События"],["settings","Настройки"],["games","Игры"]]
+ var colors := [Color("58a78e"),Color("6e9b75"),Color("d19a68"),Color("8c9fbd"),Color("7e8f9f"),Color("b39ac4"),Color("718a9e")]
+ var apps := [["messages","Чаты"],["calls","Звонки"],["news","Новости"],["notifications","События"],["settings","Настройки"],["games","Игры"],["camera","Камера"]]
  for index: int in range(apps.size()):
   var app: Array = apps[index]
   var item := VBoxContainer.new()

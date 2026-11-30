@@ -7,6 +7,7 @@ const State = preload("res://scripts/phone/phone_state.gd")
 const UI = preload("res://scripts/phone/ui/ui.gd")
 const Adapter = preload("res://scripts/phone/dialogic_adapter.gd")
 const PAGES := {
+ "camera":preload("res://scenes/phone/camera.tscn"),
  "games":preload("res://scenes/phone/minigame.tscn"),
  "home":preload("res://scenes/phone/home.tscn"),
  "messages":preload("res://scenes/phone/messenger.tscn"),
@@ -231,7 +232,7 @@ func flip() -> void:
  toast.visible=false
 
 func navigate(destination: String, argument: String = "") -> void:
- if destination not in ["home","messages","chat","news","calls","notifications","settings","games"]: return
+ if destination not in ["home","messages","chat","news","calls","notifications","settings","games","camera"]: return
  if destination == "chat" and not model.state.threads.has(argument): return
  app=destination
  target=argument

@@ -13,7 +13,7 @@ func settle(audio) -> void:
  assert(false,"audio transition did not finish")
 func run() -> void:
  var audio = root.get_node("Audio")
- assert(audio.tracks.size()==14)
+ assert(audio.tracks.size()==15)
  for track: Dictionary in audio.tracks.values():
   var stream: AudioStream = load(track.path)
   assert(stream!=null and stream.get_length()>1)
@@ -80,5 +80,5 @@ func run() -> void:
  await settle(audio)
  for bus: String in audio.layers:
   for player: AudioStreamPlayer in audio.layers[bus]: assert(not player.playing)
- print("AUDIO_PASS: 12 licensed music cues and two CC0 nature layers, safe levels, real end crossfade, screen continuity, explicit moods, pause/mute/phone/stop")
+ print("AUDIO_PASS: 12 licensed music cues and three CC0 nature layers, safe levels, real end crossfade, screen continuity, explicit moods, pause/mute/phone/stop")
  audio.quit_game()

@@ -180,7 +180,8 @@
         "artem": 8,
         "alyona": 2
       },
-      "next": "photo_end"
+      "next": "photo_end",
+      "camera": true
     },
     "photo_joke": {
       "speaker": "self",
@@ -386,7 +387,8 @@
         "artem": 8,
         "alyona": 8
       },
-      "next": "last_plan"
+      "next": "last_plan",
+      "camera": true
     },
     "last_plan": {
       "speaker": "partner",

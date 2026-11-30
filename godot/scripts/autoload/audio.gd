@@ -206,7 +206,7 @@ func ambience(id: String) -> void:
 func location(id: String, mood_override: String = "") -> void:
  music(mood_override if not mood_override.is_empty() else location_music.get(id,"summer"))
  var kind: String = location_cues.get(id,"")
- ambience("water" if kind=="shore" else "birds" if id in ["coastal_pine_path","coastal_village_path","quiet_courtyard_evening"] else "")
+ ambience("ocean" if kind=="shore" else "water" if id in ["embankment_evening","lower_lake","lake_bridge","embankment"] else "birds" if id in ["coastal_pine_path","coastal_village_path","quiet_courtyard_evening"] else "")
 
 func music(id: String) -> void:
  var cue: String = "summer" if id=="quiet" else id

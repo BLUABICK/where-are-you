@@ -1,0 +1,18 @@
+{
+  "provider": "built-in imagegen",
+  "date": "2026-11-30",
+  "references": [
+    "assets/sprites/characters/artem/poses/artem_01_neutral.png",
+    "assets/sprites/characters/alyona/poses/alyona_01_neutral.png"
+  ],
+  "assets": [
+    {
+      "path": "assets/ui/photos/walk_together.png",
+      "prompt": "Create a single finished in-world casual phone photograph for a Russian visual novel, landscape 3:2. Input references are character identity references ONLY, NOT editing targets. The young adult man from reference 1 with curly brown hair, grey black burgundy tracksuit jacket and black jeans and the young adult woman from reference 2 with wavy blond hair, black jacket, light grey embroidered jeans are together on a Kaliningrad canal embankment at warm summer sunset. Preserve their exact faces, hair, outfits and recognizable illustrated identities. Friendly casual pose next to each other, natural slight smiles, no romance implication necessary. Waist-up framing, slightly imperfect casual snapshot composition, water and streetlamps and brick buildings softly behind them. Fine restrained pixel-art/painted visual novel style matches character references, light authentic phone photograph grain, no photorealistic faces, no text, no interface, no watermark, no borders. This is a photo the characters took during a walk."
+    },
+    {
+      "path": "assets/ui/photos/walk_funny.png",
+      "prompt": "One in-world phone photograph for a Russian pixel-art visual novel. Use the attached two character images only as identity references. Friendly young adult curly-haired man in his grey black burgundy tracksuit jacket (reference 1) leaning on canal railing, laughing naturally, blond young adult woman in black jacket and embroidered grey jeans (reference 2) just at edge of frame smiling, as if a timer photo caught them off guard. Preserve faces and clothes. A wider, spontaneous alternative to the previous selfie: sunset Kaliningrad canal with old brick buildings and golden streetlamps, chest-up figures, cozy summer evening. Fine hand-painted pixel-art illustration matching references, slight phone-camera grain. Not photorealistic. No text, watermark, borders or interface. Landscape 3:2."
+    }
+  ]
+}

@@ -108,7 +108,7 @@ func page(id: String, title: String = "") -> void:
 		var backdrops := {"menu":"res://assets/ui/menu/title_evening_v2.png","saves":"res://assets/ui/menu/saves_desk.png","heroes":"res://assets/ui/menu/character_studio.png"}
 		background.texture=cached_texture(backdrops.get(id,"res://assets/backgrounds/embankment_evening.png"))
 		shade.color=Color(0.02,0.04,0.065,0.0 if id=="menu" else 0.12 if id in ["saves","heroes"] else 0.17 if id=="play" else 0.82)
-		get_node("/root/Audio").scene(id)
+		get_node("/root/Audio").scene(id) if id!="play" else null
 	if id in ["menu","play"]: return
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -254,6 +254,7 @@ func show_play() -> void:
 	var beat: Dictionary = walk.current(model.state)
 	background.texture=cached_texture("res://assets/backgrounds/%s.png" % beat.get("background","embankment_evening"))
 	portraits.clear()
+	get_node("/root/Audio").location(beat.get("background","embankment_evening"))
 	var speaking: String = walk.speaker(beat,model.state.hero)
 	for id: String in beat.get("poses",{}):
 		if not Roster.available(id): continue
@@ -270,25 +271,7 @@ func show_play() -> void:
 		sprite.modulate=Color.WHITE if speaking in [id,"narrator"] else Color("a7adb8")
 		page_root.add_child(sprite)
 		portraits[id]=sprite
-	var hud := HBoxContainer.new()
-	hud.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	hud.offset_left=-300
-	hud.offset_right=-48
-	hud.offset_top=32
-	hud.offset_bottom=100
-	hud.add_theme_constant_override("separation",16)
-	page_root.add_child(hud)
-	for item: Array in [["phone","calls","Телефон",show_phone],["journal","news","Записи",show_journal],["pause","pause","Пауза",show_pause]]:
-		var control := UI.button("",func(): navigate_to(item[3]) if item[0]=="journal" else item[3].call())
-		control.custom_minimum_size=Vector2(68,68)
-		control.tooltip_text=item[2]
-		control.disabled=item[0]!="pause" and not feature(item[0])
-		var glyph = preload("res://scripts/phone/ui/ui.gd").icon(item[1],UI.INK if not control.disabled else UI.MUTED,30)
-		glyph.position=Vector2(19,19)
-		glyph.size=Vector2(30,30)
-		control.add_child(glyph)
-		hud.add_child(control)
-		game_actions[item[0]]=control
+	preload("res://scripts/ui/game_hud.gd").mount(self)
 	var panel := PanelContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	panel.offset_left=80
@@ -320,7 +303,7 @@ func show_play() -> void:
 			for option: Dictionary in beat.choices:
 				game_actions[option.id]=add_choice(actions,option.text,option.kind,choose_walk.bind(option.id))
 		else:
-			var next_button := UI.button("Дальше",advance_demo)
+			var next_button := UI.button("Сделать снимок" if beat.get("camera",false) and not model.state.get("phone",{}).get("flags",{}).get("shot_"+walk.scene_id(model.state),false) else "Дальше",advance_demo)
 			next_button.custom_minimum_size.x=300
 			next_button.size_flags_horizontal=Control.SIZE_SHRINK_END
 			actions.add_child(next_button)
@@ -387,6 +370,9 @@ func advance_demo() -> void:
 		return
 	var beat: Dictionary = walk.current(model.state)
 	if beat.has("choices"): return
+	if walk.current(model.state).get("camera",false) and not model.state.get("phone",{}).get("flags",{}).get("shot_"+walk.scene_id(model.state),false):
+		open_story_camera()
+		return
 	if beat.has("next"): move_walk(beat.next)
 	else: finish_demo()
 
@@ -618,6 +604,7 @@ func _phone_notice(item: Dictionary) -> void:
 func show_phone(tab: String = "home") -> void:
 	if model.state.is_empty() or not feature("phone") or screen not in ["play","phone"]: return
 	_ensure_phone()
+	if background.texture!=null: phone_view.model.state.flags["camera_scene"]=background.texture.resource_path
 	if tab == "company": phone_view.open("chat","company")
 	elif tab == "personal":
 		var relative: Array = Phone.private_threads(model)
@@ -709,3 +696,29 @@ func navigate_to(action: Callable) -> void:
 	await fade.finished
 	curtain.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	transition_running=false
+
+func open_story_camera() -> void:
+	if has_meta("story_camera"): return
+	_ensure_phone()
+	var camera = preload("res://scenes/phone/camera.tscn").instantiate()
+	camera.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	var layer := CanvasLayer.new()
+	layer.layer=105
+	add_child(layer)
+	var backdrop := ColorRect.new()
+	backdrop.color=Color(0.02,0.03,0.05,.97)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(backdrop)
+	camera.position=Vector2(700,110)
+	camera.size=Vector2(520,850)
+	camera.theme=preload("res://scripts/phone/ui/ui.gd").theme()
+	camera.configure(phone_view.model,"story")
+	layer.add_child(camera)
+	set_meta("story_camera",camera)
+	camera.navigate.connect(func(_app,_target):
+		if camera.captured:
+			phone_view.model.state.flags["shot_"+walk.scene_id(model.state)]=true
+			phone_view.model.changed.emit()
+		layer.queue_free()
+		remove_meta("story_camera")
+		show_play())

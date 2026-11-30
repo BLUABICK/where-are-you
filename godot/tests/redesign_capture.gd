@@ -88,5 +88,20 @@ func run() -> void:
  await shot("morning_call")
  await preload("res://tests/morning_driver.gd").prepare(app)
  await shot("evening_meeting")
+ app.move_walk("settle")
+ app.words.visible_characters=-1
+ app.game_actions.next.pressed.emit()
+ await shot("story_camera")
+ var camera = app.get_meta("story_camera")
+ camera.shoot()
+ camera.shutter.pressed.emit()
+ app.model.state.demo.node=0
+ app.model.state.demo.route=""
+ app.phone_view.model.state.clock="10:40"
+ preload("res://scripts/novel/home_episode.gd").render(app)
+ preload("res://scripts/novel/home_episode.gd").skip(app)
+ await create_timer(.7).timeout
+ await shot("time_skip_typing")
+ while app.transition_running: await process_frame
  print("REDESIGN_CAPTURE_PASS: menu, four slots, carousel, game, phone, avatars, delete confirmation, settings and collection")
  root.get_node("Audio").quit_game()

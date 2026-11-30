@@ -14,7 +14,7 @@ static func box(color: Color = Color("14262e"), padding: int = 20) -> StyleBoxFl
  return b
 static func theme() -> Theme:
  var t := Theme.new()
- var f: FontFile = load("res://assets/ui/fonts/PixelifySans.ttf")
+ var f: FontFile = load("res://assets/ui/fonts/Unifont.otf")
  f.antialiasing=TextServer.FONT_ANTIALIASING_GRAY
  f.subpixel_positioning=TextServer.SUBPIXEL_POSITIONING_AUTO
  t.default_font=f

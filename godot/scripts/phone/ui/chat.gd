@@ -86,7 +86,13 @@ func add_message(message: Dictionary) -> void:
  bubble.add_child(stack)
  if not own: stack.add_child(UI.label(message.author,16,Color(model.profile().accent).darkened(0.4)))
  stack.add_child(UI.label(message.body,22,UI.INK,true))
- if message.image=="walk_photo": stack.add_child(preload("res://scripts/phone/ui/photo_attachment.gd").new())
+ if message.image=="walk_photo":
+  for index: int in range(2):
+   var photo = preload("res://scripts/phone/ui/photo_attachment.gd").new()
+   photo.photo_index=index
+   photo.framing=Vector2(float(model.state.flags.get("walk_camera_x",.5)),float(model.state.flags.get("walk_camera_y",.5)))
+   photo.zoom=float(model.state.flags.get("walk_camera_zoom",1))
+   stack.add_child(photo)
  if message.image == "meme":
   var picture := TextureRect.new()
   picture.texture=load(Data.MEME)
