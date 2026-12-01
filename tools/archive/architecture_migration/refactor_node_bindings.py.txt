@@ -1,0 +1,76 @@
+"""One-time semantic naming and stable scene-local node bindings."""
+from pathlib import Path
+import re
+
+G=Path(__file__).resolve().parents[1]/"godot"
+
+def rename(scene, scripts, mapping):
+    p=G/scene
+    s=p.read_text(encoding="utf-8")
+    # Rename complete path segments, including all parent paths in the scene.
+    for old,new in mapping.items():
+        s=re.sub(r'(?<=["/])'+re.escape(old)+r'(?=["/])',new,s)
+    p.write_text(s,encoding="utf-8")
+    paths={}
+    for block in re.split(r'(?=\[node )',s):
+        match=re.match(r'\[node name="([^"]+)"[^\n]*?parent="([^"]+)"[^\n]*\]',block)
+        if match:
+            name,parent=match.groups()
+            paths[(parent+"/" if parent!="." else "")+name]=name
+    counts={name:list(paths.values()).count(name) for name in paths.values()}
+    used=set()
+    for script in scripts:
+        p=G/script
+        code=p.read_text(encoding="utf-8")
+        for old,new in mapping.items():
+            code=re.sub(r'(?<=["/])'+re.escape(old)+r'(?=["/])',new,code)
+        # Only absolute-to-this-scene get_node paths; relative lookups stay relative.
+        for path,name in paths.items():
+            if counts[name]==1 and ('/' in path or name in ["Stage","Buttons"]):
+                literal='get_node("'+path+'")'
+                if literal in code:
+                    code=code.replace(literal,'get_node("%'+name+'")')
+                    used.add(name)
+        p.write_text(code,encoding="utf-8")
+    for name in used:
+        s=re.sub(r'(\[node name="'+re.escape(name)+r'"[^\n]*\]\n)(?!unique_name_in_owner)',r'\1unique_name_in_owner = true\n',s)
+    (G/scene).write_text(s,encoding="utf-8")
+
+rename("scenes/ui/components/page_frame.tscn",["scripts/app/navigation_controller.gd"],{"VBoxContainer0":"Column","ScrollContainer1":"Scroll"})
+rename("scenes/ui/character_select.tscn",["scripts/ui/character_carousel.gd"],{"VBoxContainer1":"Details","HBoxContainer2":"Navigation","Button0":"Previous","Button2":"Next"})
+for scene,script in [("home","home"),("messenger","messenger"),("chat","chat"),("calls","calls"),("call","call"),("camera","camera"),("news","news"),("minigame","../minigames/game")]:
+    rename(f"scenes/phone/{scene}.tscn",[f"scripts/phone/ui/{script}.gd"],{"MarginContainer0":"Margin","MarginContainer1":"Margin","VBoxContainer0":"Column","HBoxContainer0":"Header","HBoxContainer1":"Tabs","ScrollContainer1":"ScrollList","ScrollContainer2":"ScrollList"})
+# Utility frame is an instanced child; keep its paths relative to that child.
+rename("scenes/phone/components/utility_frame.tscn",["scripts/phone/ui/utilities.gd"],{"MarginContainer0":"Margin","VBoxContainer0":"Column","HBoxContainer0":"Header","ScrollContainer1":"ScrollList"})
+# Frame/... lookups aren't scene-local unique bindings.
+p=G/"scripts/phone/ui/utilities.gd"
+s=p.read_text(encoding="utf-8").replace('column.get_node("ScrollContainer1/List")','column.get_node("ScrollList/List")')
+p.write_text(s,encoding="utf-8")
+
+# One consistent indentation style; leave bundled plugins and existing tests untouched.
+for p in (G/"scripts").rglob("*.gd"):
+    s=p.read_text(encoding="utf-8")
+    spaces=[len(re.match(r' +',line).group()) for line in s.splitlines() if re.match(r' +\S',line)]
+    if spaces:
+        unit=min(spaces)
+        lines=[]
+        multiline=None
+        for line in s.splitlines():
+            if not multiline:
+                m=re.match(r' +',line)
+                if m:
+                    n=len(m.group())
+                    line='\t'*(n//unit)+' '*(n%unit)+line[n:]
+            for delimiter in ['"""',"'''"]:
+                if line.count(delimiter)%2:
+                    multiline=None if multiline==delimiter else delimiter
+            lines.append(line.rstrip())
+        s='\n'.join(lines)+'\n'
+    # Remove unused imports introduced by the facade extraction.
+    if p.parent.name=="app" or p.name=="app.gd":
+        for name in re.findall(r'^const (\w+) = preload\([^\n]+\)\n',s,re.M):
+            if len(re.findall(r'\b'+name+r'\b',s))==1:
+                s=re.sub(r'^const '+name+r' = preload\([^\n]+\)\n','',s,flags=re.M)
+    s=re.sub(r'\n{4,}', '\n\n\n',s)
+    p.write_text(s,encoding="utf-8")
+print("NODE_BINDINGS_MIGRATED")

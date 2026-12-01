@@ -1,0 +1,26 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
+[node name="PauseMenu" type="CenterContainer"]
+theme = ExtResource("scene_theme")
+custom_minimum_size = Vector2(0,500)
+size_flags_horizontal = 3
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(420,0)
+theme_override_constants/separation = 22
+[node name="Resume" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+text = "Продолжить"
+[node name="Save" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+text = "Сохранить"
+[node name="Settings" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+text = "Настройки"
+[node name="Menu" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+text = "В меню"

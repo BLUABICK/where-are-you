@@ -1,0 +1,5 @@
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]/'godot/scripts/app'
+for path in root.glob('*_controller.gd'):
+ s=path.read_text(encoding='utf-8').replace('var app: Node','var app')
+ path.write_text(s,encoding='utf-8')

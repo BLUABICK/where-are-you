@@ -1,0 +1,68 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
+[ext_resource type="Script" path="res://scripts/app/navigation_controller.gd" id="navigation"]
+[ext_resource type="Script" path="res://scripts/app/session_controller.gd" id="session"]
+[ext_resource type="Script" path="res://scripts/app/gameplay_controller.gd" id="gameplay"]
+[ext_resource type="Script" path="res://scripts/app/phone_controller.gd" id="phone"]
+[ext_resource type="Script" path="res://scripts/app/home_controller.gd" id="home"]
+
+[node name="AppShell" type="Control"]
+theme = ExtResource("scene_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+[node name="PageRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+[node name="Transitions" type="CanvasLayer" parent="."]
+layer = 110
+[node name="Curtain" type="ColorRect" parent="Transitions"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01,0.02,0.03,0)
+
+[node name="Controllers" type="Node" parent="."]
+
+[node name="Navigation" type="Node" parent="Controllers"]
+script = ExtResource("navigation")
+
+[node name="Session" type="Node" parent="Controllers"]
+script = ExtResource("session")
+
+[node name="Gameplay" type="Node" parent="Controllers"]
+script = ExtResource("gameplay")
+
+[node name="Phone" type="Node" parent="Controllers"]
+script = ExtResource("phone")
+
+[node name="Home" type="Node" parent="Controllers"]
+script = ExtResource("home")

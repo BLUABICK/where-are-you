@@ -1,0 +1,68 @@
+"""One-time move of shared themes and static menu styling into Godot resources."""
+from pathlib import Path
+import re
+
+G=Path(__file__).resolve().parents[1]/"godot"
+for path,theme in [("scripts/ui/pixel_style.gd","pixel_theme"),("scripts/phone/ui/ui.gd","phone_theme")]:
+    p=G/path
+    s=p.read_text(encoding="utf-8")
+    a=s.index('static func theme()')
+    b=s.index('\nstatic func ',a+1)
+    s=s[:a]+f'''static func theme() -> Theme:
+\treturn preload("res://resources/themes/{theme}.tres").duplicate(true)
+'''+s[b:]
+    p.write_text(s,encoding="utf-8")
+
+pixel_scenes=["main.tscn","app/app_shell.tscn","ui/main_menu.tscn","ui/character_select.tscn","ui/save_slots.tscn","ui/collection.tscn","ui/settings.tscn","ui/pause_menu.tscn","ui/components/confirmation_body.tscn","novel/dialogue_view.tscn","novel/home_view.tscn","novel/time_skip.tscn"]
+phone_scenes=[f"phone/{name}.tscn" for name in ["phone","home","chat","messenger","calls","call","camera","news","utilities","minigame"]]
+for scene in pixel_scenes+phone_scenes:
+    p=G/"scenes"/scene
+    s=p.read_text(encoding="utf-8")
+    theme="phone_theme" if scene in phone_scenes else "pixel_theme"
+    s=re.sub(r'load_steps=\d+ ', '',s, count=1)
+    line=s.index('\n')
+    s=s[:line+1]+f'[ext_resource type="Theme" path="res://resources/themes/{theme}.tres" id="scene_theme"]\n'+s[line+1:]
+    start=s.index('[node ')
+    end=s.index('\n',start)
+    # CanvasLayer itself has no theme; the time-skip Black control supplies inheritance.
+    if scene.endswith('time_skip.tscn'):
+        start=s.index('[node name="Black"')
+        end=s.index('\n',start)
+    s=s[:end+1]+'theme = ExtResource("scene_theme")\n'+s[end+1:]
+    p.write_text(s,encoding="utf-8")
+
+p=G/"scenes/ui/main_menu.tscn"
+s=p.read_text(encoding="utf-8")
+for i,name in enumerate(["Play","Collection","Settings","Quit"]):
+    s=s.replace(f'name="Button{i}"',f'name="{name}"')
+s=s.replace('theme_override_font_sizes/font_size = 46','''theme_override_colors/font_shadow_color = Color(0.0314,0.0706,0.1059,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 46''')
+p.write_text(s,encoding="utf-8")
+p=G/"scripts/app/navigation_controller.gd"
+s=p.read_text(encoding="utf-8")
+a=s.index('\t\tfor state_name:',s.index('func show_menu'))
+b=s.index('\t\tapp.menu_buttons',a)
+s=s[:a]+s[b:]
+p.write_text(s,encoding="utf-8")
+
+# Consistent whitespace in authored runtime code, with strings/comments left byte-for-byte intact.
+protected=re.compile(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|#[^\n]*)')
+for p in (G/"scripts").rglob("*.gd"):
+    s=p.read_text(encoding="utf-8")
+    if '"""' in s or "'''" in s:
+        continue
+    def format_code(code):
+        code=re.sub(r'[ \t]*(==|!=|<=|>=|:=|\+=|-=|\*=|/=|(?<![=<>!+*/%&|^-])=(?!=))[ \t]*',r' \1 ',code)
+        code=re.sub(r',[ \t]*',', ',code)
+        code=re.sub(r':(?![=])[ \t]*',': ',code)
+        return code
+    chunks=protected.split(s)
+    s=''.join(chunk if i%2 else format_code(chunk) for i,chunk in enumerate(chunks))
+    s='\n'.join(line.rstrip() for line in s.splitlines())+'\n'
+    # Make the entry points easy to scan without changing their control flow.
+    s=re.sub(r'\n(?=(?:static )?func )','\n\n',s)
+    s=re.sub(r'\n{4,}','\n\n\n',s)
+    p.write_text(s,encoding="utf-8")
+print("SCENE_THEMES_MIGRATED")

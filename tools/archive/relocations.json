@@ -1,0 +1,146 @@
+[
+  {
+    "from": "tools/acquire_soundtrack.py",
+    "to": "tools/assets/acquire_soundtrack.py"
+  },
+  {
+    "from": "tools/add_morning_callback.py",
+    "to": "tools/archive/legacy/add_morning_callback.py.txt"
+  },
+  {
+    "from": "tools/build_home_episode.py",
+    "to": "tools/archive/legacy/build_home_episode.py.txt"
+  },
+  {
+    "from": "tools/build_phone_content.py",
+    "to": "tools/archive/legacy/build_phone_content.py.txt"
+  },
+  {
+    "from": "tools/build_walk_demo.py",
+    "to": "tools/archive/legacy/build_walk_demo.py.txt"
+  },
+  {
+    "from": "tools/create_phone_scenes.py",
+    "to": "tools/archive/legacy/create_phone_scenes.py.txt"
+  },
+  {
+    "from": "tools/fetch_readable_pixel_font.py",
+    "to": "tools/archive/legacy/fetch_readable_pixel_font.py.txt"
+  },
+  {
+    "from": "tools/fetch_ui_font.py",
+    "to": "tools/archive/legacy/fetch_ui_font.py.txt"
+  },
+  {
+    "from": "tools/fetch_unifont.py",
+    "to": "tools/assets/fetch_unifont.py"
+  },
+  {
+    "from": "tools/finish_camera_ui.py",
+    "to": "tools/archive/legacy/finish_camera_ui.py.txt"
+  },
+  {
+    "from": "tools/fix_controller_context.py",
+    "to": "tools/archive/architecture_migration/fix_controller_context.py.txt"
+  },
+  {
+    "from": "tools/humanize_phone.py",
+    "to": "tools/archive/legacy/humanize_phone.py.txt"
+  },
+  {
+    "from": "tools/install_artem_test.ps1",
+    "to": "tools/archive/legacy/install_artem_test.ps1.txt"
+  },
+  {
+    "from": "tools/integrate_minigames.py",
+    "to": "tools/archive/legacy/integrate_minigames.py.txt"
+  },
+  {
+    "from": "tools/integrate_scene_ui.py",
+    "to": "tools/archive/legacy/integrate_scene_ui.py.txt"
+  },
+  {
+    "from": "tools/make_feedback_audio.py",
+    "to": "tools/assets/make_feedback_audio.py"
+  },
+  {
+    "from": "tools/make_phone_audio.py",
+    "to": "tools/assets/make_phone_audio.py"
+  },
+  {
+    "from": "tools/make_placeholder_audio.py",
+    "to": "tools/archive/legacy/make_placeholder_audio.py.txt"
+  },
+  {
+    "from": "tools/normalize_app_indent.py",
+    "to": "tools/archive/legacy/normalize_app_indent.py.txt"
+  },
+  {
+    "from": "tools/normalize_dialogic_paths.py",
+    "to": "tools/archive/legacy/normalize_dialogic_paths.py.txt"
+  },
+  {
+    "from": "tools/organize_tooling.py",
+    "to": "tools/archive/architecture_migration/organize_tooling.py.txt"
+  },
+  {
+    "from": "tools/refactor_app_controllers.py",
+    "to": "tools/archive/architecture_migration/refactor_app_controllers.py.txt"
+  },
+  {
+    "from": "tools/refactor_cards_and_modals.py",
+    "to": "tools/archive/architecture_migration/refactor_cards_and_modals.py.txt"
+  },
+  {
+    "from": "tools/refactor_content_components.py",
+    "to": "tools/archive/architecture_migration/refactor_content_components.py.txt"
+  },
+  {
+    "from": "tools/refactor_native_views.py",
+    "to": "tools/archive/architecture_migration/refactor_native_views.py.txt"
+  },
+  {
+    "from": "tools/refactor_node_bindings.py",
+    "to": "tools/archive/architecture_migration/refactor_node_bindings.py.txt"
+  },
+  {
+    "from": "tools/refactor_remaining_views.py",
+    "to": "tools/archive/architecture_migration/refactor_remaining_views.py.txt"
+  },
+  {
+    "from": "tools/refactor_scene_layout.py",
+    "to": "tools/archive/architecture_migration/refactor_scene_layout.py.txt"
+  },
+  {
+    "from": "tools/refactor_scene_themes.py",
+    "to": "tools/archive/architecture_migration/refactor_scene_themes.py.txt"
+  },
+  {
+    "from": "tools/register_ocean.py",
+    "to": "tools/archive/legacy/register_ocean.py.txt"
+  },
+  {
+    "from": "tools/split_artem.ps1",
+    "to": "tools/assets/split_artem.ps1"
+  },
+  {
+    "from": "tools/update_walk_presentation.py",
+    "to": "tools/archive/legacy/update_walk_presentation.py.txt"
+  },
+  {
+    "from": "godot/tests/architecture_capture.gd",
+    "to": "tools/archive/architecture_migration/architecture_capture.gd.txt"
+  },
+  {
+    "from": "godot/tests/architecture_capture.gd.uid",
+    "to": "tools/archive/architecture_migration/architecture_capture.gd.uid.txt"
+  },
+  {
+    "from": "godot/tests/theme_capture.gd",
+    "to": "tools/archive/architecture_migration/theme_capture.gd.txt"
+  },
+  {
+    "from": "godot/tests/theme_capture.gd.uid",
+    "to": "tools/archive/architecture_migration/theme_capture.gd.uid.txt"
+  }
+]

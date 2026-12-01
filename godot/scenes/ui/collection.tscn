@@ -1,7 +1,45 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
+[ext_resource type="Script" path="res://scripts/ui/collection_screen.gd" id="controller"]
 
-[ext_resource type="Script" path="res://scripts/ui/collection_screen.gd" id="1"]
+[node name="Collection" type="VBoxContainer" unique_id=1328968469]
+theme = ExtResource("scene_theme")
+script = ExtResource("controller")
 
-[node name="collection" type="VBoxContainer"]
+[node name="TabContainer0" type="TabContainer" parent="." unique_id=378158274]
+custom_minimum_size = Vector2(0, 680)
 layout_mode = 2
-script = ExtResource("1")
+current_tab = 0
+
+[node name="Ветки" type="ScrollContainer" parent="TabContainer0" unique_id=526157828]
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="VBoxContainer0" type="VBoxContainer" parent="TabContainer0/Ветки" unique_id=70979489]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Label0" type="Label" parent="TabContainer0/Ветки/VBoxContainer0" unique_id=838509736]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.6627451, 0.6784314, 1)
+theme_override_font_sizes/font_size = 40
+text = "Пока пусто"
+
+[node name="Концовки" type="ScrollContainer" parent="TabContainer0" unique_id=1944719509]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="VBoxContainer0" type="VBoxContainer" parent="TabContainer0/Концовки" unique_id=702368482]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Label0" type="Label" parent="TabContainer0/Концовки/VBoxContainer0" unique_id=861762653]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.6627451, 0.6784314, 1)
+theme_override_font_sizes/font_size = 40
+text = "Пока пусто"

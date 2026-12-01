@@ -1,6 +1,6 @@
 extends RefCounted
 
-const POSES: Array[String] = ["neutral", "clasped", "hand_on_hip", "arms_crossed", "thoughtful", "relaxed", "explaining", "hands_behind", "holding_wrist", "neck_touch", "hand_on_stomach", "open_palms"]
+const POSES = preload("res://scripts/ui/character_visuals.gd").POSES
 const POSE_NAMES: Array[String] = ["Спокойно", "Руки вместе", "Рука на поясе", "Скрещённые руки", "Задумчивость", "Расслабленно", "Объясняет", "Руки за спиной", "Держит запястье", "Рука у шеи", "Рука на животе", "Открытые ладони"]
 const IDS: Array[String] = ["artem", "alyona", "oleg", "marina", "denis", "lera", "tamara", "egor"]
 const NAMES: Array[String] = ["Артём", "Алёна", "Олег", "Марина", "Денис", "Лера", "Тамара", "Егор"]

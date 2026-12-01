@@ -1,7 +1,278 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
 
-[ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="controller"]
 
-[node name="settings" type="VBoxContainer"]
+[node name="Settings" type="VBoxContainer" unique_id=1365408926]
+theme = ExtResource("scene_theme")
+script = ExtResource("controller")
+theme_override_constants/separation = 12
+
+[node name="TabContainer0" type="TabContainer" parent="." unique_id=888462725]
+custom_minimum_size = Vector2(0, 590)
 layout_mode = 2
-script = ExtResource("1")
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Звук и текст" type="VBoxContainer" parent="TabContainer0" unique_id=1004111181]
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 0
+
+[node name="HBoxContainer0" type="HBoxContainer" parent="TabContainer0/Звук и текст" unique_id=1168713595]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label0" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer0" unique_id=1312716619]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Общая громкость"
+
+[node name="HSlider1" type="HSlider" parent="TabContainer0/Звук и текст/HBoxContainer0" unique_id=274839172]
+custom_minimum_size = Vector2(550, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="Label2" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer0" unique_id=1068449454]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "80%"
+
+[node name="HBoxContainer1" type="HBoxContainer" parent="TabContainer0/Звук и текст" unique_id=717322593]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label0" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer1" unique_id=102318116]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Музыка"
+
+[node name="HSlider1" type="HSlider" parent="TabContainer0/Звук и текст/HBoxContainer1" unique_id=1441166967]
+custom_minimum_size = Vector2(550, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.6
+
+[node name="Label2" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer1" unique_id=8561971]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "60%"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer0/Звук и текст" unique_id=660350655]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label0" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer2" unique_id=147835263]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Окружение"
+
+[node name="HSlider1" type="HSlider" parent="TabContainer0/Звук и текст/HBoxContainer2" unique_id=1912707396]
+custom_minimum_size = Vector2(550, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.6
+
+[node name="Label2" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer2" unique_id=1452598432]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "60%"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="TabContainer0/Звук и текст" unique_id=1080688998]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label0" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer3" unique_id=358736478]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Звуки"
+
+[node name="HSlider1" type="HSlider" parent="TabContainer0/Звук и текст/HBoxContainer3" unique_id=422635110]
+custom_minimum_size = Vector2(550, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="Label2" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer3" unique_id=1643601779]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "70%"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer0/Звук и текст" unique_id=274667506]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label0" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer4" unique_id=528955114]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Скорость текста"
+
+[node name="HSlider1" type="HSlider" parent="TabContainer0/Звук и текст/HBoxContainer4" unique_id=588038604]
+custom_minimum_size = Vector2(550, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 10.0
+max_value = 120.0
+step = 5.0
+value = 40.0
+
+[node name="Label2" type="Label" parent="TabContainer0/Звук и текст/HBoxContainer4" unique_id=654609610]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "40"
+
+[node name="CheckButton5" type="CheckButton" parent="TabContainer0/Звук и текст" unique_id=2049036735]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Без звука"
+
+[node name="CheckButton6" type="CheckButton" parent="TabContainer0/Звук и текст" unique_id=428487932]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+button_pressed = true
+text = "Звук появления текста"
+
+[node name="Изображение" type="VBoxContainer" parent="TabContainer0" unique_id=1416650050]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 22
+metadata/_tab_index = 1
+
+[node name="CheckButton0" type="CheckButton" parent="TabContainer0/Изображение" unique_id=594587852]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Полный экран"
+
+[node name="HBoxContainer1" type="HBoxContainer" parent="TabContainer0/Изображение" unique_id=657136670]
+layout_mode = 2
+
+[node name="Label0" type="Label" parent="TabContainer0/Изображение/HBoxContainer1" unique_id=1886646079]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Размер окна"
+
+[node name="Sizes" type="OptionButton" parent="TabContainer0/Изображение/HBoxContainer1" unique_id=1598763843]
+custom_minimum_size = Vector2(420, 64)
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "1280x720"
+popup/item_0/id = 0
+popup/item_1/text = "1600x900"
+popup/item_1/id = 1
+popup/item_2/text = "1920x1080"
+popup/item_2/id = 2
+
+[node name="CheckButton2" type="CheckButton" parent="TabContainer0/Изображение" unique_id=996040696]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+button_pressed = true
+text = "Вертикальная синхронизация"
+
+[node name="CheckButton3" type="CheckButton" parent="TabContainer0/Изображение" unique_id=1056938606]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Уменьшить анимацию"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer0/Изображение" unique_id=1216916254]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label0" type="Label" parent="TabContainer0/Изображение/HBoxContainer4" unique_id=574405520]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Лёгкий CRT"
+
+[node name="HSlider1" type="HSlider" parent="TabContainer0/Изображение/HBoxContainer4" unique_id=778047995]
+custom_minimum_size = Vector2(550, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.24
+
+[node name="Label2" type="Label" parent="TabContainer0/Изображение/HBoxContainer4" unique_id=1665059061]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "24%"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="TabContainer0/Изображение" unique_id=1625778034]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label0" type="Label" parent="TabContainer0/Изображение/HBoxContainer5" unique_id=750179972]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "Зерно"
+
+[node name="HSlider1" type="HSlider" parent="TabContainer0/Изображение/HBoxContainer5" unique_id=1341166877]
+custom_minimum_size = Vector2(550, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.18
+
+[node name="Label2" type="Label" parent="TabContainer0/Изображение/HBoxContainer5" unique_id=759715081]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "18%"
+
+[node name="HBoxContainer1" type="HBoxContainer" parent="." unique_id=812960892]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Button0" type="Button" parent="HBoxContainer1" unique_id=670203778]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "По умолчанию"
+
+[node name="Label1" type="Label" parent="HBoxContainer1" unique_id=1353812243]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.6627451, 0.6784314, 1)
+theme_override_font_sizes/font_size = 28
+text = "Esc — назад    Пробел — показать текст"
+
+[node name="Button2" type="Button" parent="HBoxContainer1" unique_id=889189289]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Музыка и авторы"

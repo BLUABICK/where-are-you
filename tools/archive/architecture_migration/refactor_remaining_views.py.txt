@@ -1,0 +1,107 @@
+from pathlib import Path
+import json,re
+ROOT=Path(__file__).resolve().parents[1];G=ROOT/'godot'
+B=json.loads((G/'temp/verification/architecture_bindings.json').read_text(encoding='utf-8'))
+def attach(id,dest,script):
+ s=(G/f'scenes/components/{id}.tscn').read_text(encoding='utf-8')
+ s=s.replace('[gd_scene format=3]','[gd_scene format=3]\n[ext_resource type="Script" path="res://'+script+'" id="controller"]',1)
+ a=s.index('[node ');b=s.index('\n',a);s=s[:b+1]+'script = ExtResource("controller")\n'+s[b+1:]
+ (G/dest).write_text(s,encoding='utf-8')
+def ready(path,body):
+ p=G/path;s=p.read_text(encoding='utf-8');s=re.sub(r'func _ready\(\) -> void:\n.*?(?=\nfunc |\Z)','func _ready() -> void:\n'+body+'\n',s,flags=re.S);p.write_text(s,encoding='utf-8')
+def bind(id):return ''.join(f' {k}=get_node("{v}")\n' for k,v in B[id].items())
+attach('carousel','scenes/ui/character_select.tscn','scripts/ui/character_carousel.gd')
+ready('scripts/ui/character_carousel.gd',bind('carousel')+''' for item: Dictionary in Story.new().catalog.characters:
+  if item.playable: heroes.append(item)
+ get_node("VBoxContainer1/HBoxContainer2/Button0").pressed.connect(func(): move(-1))
+ get_node("VBoxContainer1/HBoxContainer2/Button2").pressed.connect(func(): move(1))
+ start_button.pressed.connect(begin)
+ _build_cards()
+ resized.connect(func(): render(false))
+ render(false)
+''')
+attach('phone_home','scenes/phone/home.tscn','scripts/phone/ui/home.gd')
+ready('scripts/phone/ui/home.gd',bind('phone_home')+''' var apps: Array[String] = ["messages","calls","news","notifications","settings","games","camera"]
+ var grid=get_node("MarginContainer0/VBoxContainer0/CenterContainer6/GridContainer0")
+ for i: int in range(apps.size()):
+  var button: Button = grid.get_child(i).get_child(0).get_child(0)
+  var destination: String = apps[i]
+  button.pressed.connect(func(): navigate.emit(destination,""))
+ refresh()
+''')
+p=G/'scripts/phone/ui/home.gd';s=p.read_text(encoding='utf-8');s=s.replace(' var count: int = model.unread_count()',' get_node("MarginContainer0/VBoxContainer0/Label1").text=model.state.clock\n get_node("MarginContainer0/VBoxContainer0/PanelContainer4/VBoxContainer0/Label0").text=model.profile().name\n var count: int = model.unread_count()');p.write_text(s,encoding='utf-8')
+attach('phone_camera','scenes/phone/camera.tscn','scripts/phone/ui/camera.gd')
+ready('scripts/phone/ui/camera.gd',bind('phone_camera')+''' get_node("MarginContainer1/VBoxContainer0/HBoxContainer0/Button0").pressed.connect(func(): navigate.emit("home",""))
+ view.texture=load("res://assets/ui/photos/walk_together.png" if story else model.state.flags.get("camera_scene",model.profile().wallpaper))
+ material_camera=view.material.duplicate()
+ view.material=material_camera
+ view.gui_input.connect(func(event):
+  if event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_LEFT and not captured:
+   framing=(framing-event.relative/view.size/zoom).clamp(Vector2(.1,.1),Vector2(.9,.9))
+   update_frame())
+ var slider: HSlider = get_node("MarginContainer1/VBoxContainer0/HSlider4")
+ slider.value_changed.connect(func(value):
+  if not captured:
+   zoom=value
+   update_frame())
+ shutter.pressed.connect(shoot)
+ update_frame()
+''')
+# Add an editor-visible second control group for the toast variant.
+p=G/'scenes/components/phone_games.tscn';s=p.read_text(encoding='utf-8')
+s+='''
+[node name="ToastControls" type="VBoxContainer" parent="MarginContainer0/VBoxContainer0"]
+visible = false
+layout_mode = 2
+[node name="Buttons" type="HBoxContainer" parent="MarginContainer0/VBoxContainer0/ToastControls"]
+layout_mode = 2
+[node name="Left" type="Button" parent="MarginContainer0/VBoxContainer0/ToastControls/Buttons"]
+custom_minimum_size = Vector2(0,48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Левый"
+[node name="Right" type="Button" parent="MarginContainer0/VBoxContainer0/ToastControls/Buttons"]
+custom_minimum_size = Vector2(0,48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Правый"
+''';p.write_text(s,encoding='utf-8')
+attach('phone_games','scenes/phone/minigame.tscn','scripts/phone/minigames/game.gd')
+ready('scripts/phone/minigames/game.gd',bind('phone_games')+''' var column=get_node("MarginContainer0/VBoxContainer0")
+ column.get_node("HBoxContainer0/Button0").pressed.connect(func(): navigate.emit("home",""))
+ column.get_node("HBoxContainer0/Label1").text=model.profile().minigame.title
+ if model.state.hero not in ["artem","alyona"]:
+  for node in [board,controls,meter,start_button]: node.hide()
+  hint.text="Пока не установлено"
+  return
+ rules.hero=model.state.hero
+ board.rules=rules
+ board.touched.connect(touch)
+ var photo_controls=controls
+ if rules.hero=="artem":
+  photo_controls.hide()
+  controls=column.get_node("ToastControls")
+  meter.hide()
+  column.get_node("Label4").hide()
+  hint.text="Два тоста, по две стороны. Нажимай на тост, когда полоска в золотой зоне. Собери 3 завтрака."
+  for i: int in range(2): controls.get_child(0).get_child(i).pressed.connect(act.bind(i))
+ else:
+  for i: int in range(4):
+   var shift: Vector2 = [Vector2(-.05,0),Vector2(0,-.05),Vector2(0,.05),Vector2(.05,0)][i]
+   controls.get_child(0).get_child(i).pressed.connect(func(): rules.move_frame(rules.frame+shift))
+  controls.get_child(1).pressed.connect(act.bind(0))
+ instructions=hint.text
+ controls.hide()
+ start_button.pressed.connect(start)
+ refresh()
+''')
+# Collection native tab tree; content cards are populated from profile data.
+attach('collection','scenes/ui/collection.tscn','scripts/ui/collection_screen.gd')
+p=G/'scripts/ui/collection_screen.gd';s=p.read_text(encoding='utf-8')
+a=s.index(' var tabs :=');b=s.index('  var items: Array',a)
+s=s[:a]+''' var tabs=get_node("TabContainer0")
+ for kind: String in ["Ветки","Концовки"]:
+  var list: VBoxContainer = tabs.get_node(kind).get_child(0)
+  UI.clear(list)
+'''+s[b:];p.write_text(s,encoding='utf-8')
+print('REMAINING_NATIVE_VIEWS_MIGRATED')

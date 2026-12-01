@@ -1,0 +1,29 @@
+[gd_scene format=3]
+[node name="SaveCard" type="PanelContainer"]
+custom_minimum_size = Vector2(760,310)
+size_flags_horizontal = 3
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Number" type="Label" parent="Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.843,0.667,0.404,1)
+[node name="Title" type="Label" parent="Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+[node name="Summary" type="Label" parent="Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+[node name="Actions" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 20
+[node name="Select" type="Button" parent="Column/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+size_flags_horizontal = 3
+text = "Начать"
+[node name="Delete" type="Button" parent="Column/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+text = "Удалить"

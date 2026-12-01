@@ -9,7 +9,7 @@ def main():
         subprocess.run(args,check=True)
     fixtures()
     run('import',['--editor','--import','--quit'],'Godot Engine')
-    modes=['systems','heroes','saves','menu','presentation','walk','morning','consistency','minigames','journal','phone','phone_model','phone_ui','phone_dialogic','outcomes','corruption','flow','navigation','audio','graphics']
+    modes=['architecture','systems','heroes','saves','menu','presentation','walk','morning','consistency','minigames','journal','phone','phone_model','phone_ui','phone_dialogic','outcomes','corruption','flow','navigation','audio','graphics']
     run_id=str(time.time_ns())
     for mode in modes:
         run(mode,(['--quit-after','1200'] if mode=='audio' else [])+['--script',f'res://tests/{mode}_test.gd','--',f'--data-dir={TEMP/(mode+"_data_"+run_id)}'],f'{mode.upper()}_PASS')

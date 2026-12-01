@@ -1,0 +1,70 @@
+"""Split the compatibility facade into native controller nodes, without changing its API."""
+from pathlib import Path
+import re,json
+ROOT=Path(__file__).resolve().parents[1];G=ROOT/'godot'
+p=G/'scripts/ui/app.gd';source=p.read_text(encoding='utf-8')
+starts=list(re.finditer(r'^func (\w+)\((.*?)\)([^\n]*):\n',source,re.M))
+blocks={m[1]:source[m.start():starts[i+1].start() if i+1<len(starts) else len(source)] for i,m in enumerate(starts)}
+fields=set(re.findall(r'^var (\w+)',source,re.M))
+methods=set(blocks)
+constants='\n'.join(line for line in source.splitlines() if line.startswith('const '))+'\n'
+groups={
+ 'navigation':['page','show_menu','show_slots','show_picker','show_gallery','show_pause','open_settings_from_pause','show_settings','go_back','restore_overlay','drop_overlays','navigate_to'],
+ 'session':['select_slot','start_game','feature','unlock_feature','checkpoint','show_story_result','update_setting','apply_settings','open_lab'],
+ 'gameplay':['show_play','choose_demo','choose_walk','advance_demo','move_walk','finish_demo','show_demo_result','show_journal','share_journal','speaker_color','set_dialogue','open_story_camera'],
+ 'phone':['discard_phone','_ensure_phone','_store_phone_snapshot','_phone_opened','_phone_closed','_phone_notice','show_phone','deliver_phone_event']}
+context_methods={'add_child','remove_child','set_meta','get_meta','has_meta','remove_meta','get_viewport'}
+tokens=re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|#[^\n]*|\b[A-Za-z_]\w*\b')
+def qualify(body):
+ def replace(m):
+  t=m[0]
+  if t[0] in '\"\'#':return t
+  if t=='self':return 'app'
+  if t in fields|methods|context_methods and (m.start()==0 or body[m.start()-1]!='.'):return 'app.'+t
+  return t
+ return tokens.sub(replace,body).replace(':=','=')
+(G/'scripts/app').mkdir(exist_ok=True)
+for group,names in groups.items():
+ out='extends Node\n## '+group.capitalize()+' controller; injected facade owns session state.\nvar app: Node\n'+constants+'\n'
+ for name in names:
+  block=blocks[name];header,body=block.split('\n',1)
+  out+=header+'\n'+qualify(body)+'\n'
+  match=re.match(r'func (\w+)\((.*?)\)([^:]*):',header)
+  args=[]
+  for param in match[2].split(','):
+   if param.strip():args.append(param.strip().split(':')[0].split('=')[0].strip())
+  call='_'+group+'.'+name+'('+','.join(args)+')'
+  wrapper=header+'\n\t'+('return ' if '-> void' not in header else '')+call+'\n\n'
+  source=source.replace(block,wrapper)
+ (G/f'scripts/app/{group}_controller.gd').write_text(out,encoding='utf-8')
+source=source.replace('var model = Story.new()','var _navigation: Node\nvar _session: Node\nvar _gameplay: Node\nvar _phone: Node\nvar home_controller: Node\nvar model = Story.new()')
+injection=''
+for group in groups:injection+=f'\t_{group}=shell.get_node("Controllers/{group.capitalize()}")\n\t_{group}.app=self\n'
+injection+='\thome_controller=shell.get_node("Controllers/Home")\n'
+source=source.replace('\tbackground=shell.get_node("Background")',injection+'\tbackground=shell.get_node("Background")')
+p.write_text(source,encoding='utf-8')
+# Episode content is a canonical JSON document, not a string table in a controller.
+p=G/'scripts/novel/home_episode.gd';home=p.read_text(encoding='utf-8')
+a=home.index(' var texts := {');b=home.index('\n var panel',a)
+data={}
+for line in home[a:b].splitlines()[1:]:
+ parts=re.findall(r'"((?:\\.|[^"\\])*)"',line)
+ if len(parts)>=2:
+  key=parts[0];values=[json.loads('"'+v+'"') for v in parts[1:]]
+  data[key]={'artem':values[0],'alyona':values[1] if len(values)>1 else values[0]}
+(G/'resources/story/home_episode.json').write_text(json.dumps({'version':1,'lines':data},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+home=home[:a]+''' var texts: Dictionary = {}
+ for id: String in content.lines: texts[id]=content.lines[id][app.model.state.hero]
+'''+home[b:]
+home=home.replace('static func ','func ')
+home=home.replace('extends RefCounted','extends Node\nvar content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://resources/story/home_episode.json"))',1)
+(G/'scripts/app/home_controller.gd').write_text(home,encoding='utf-8')
+p.write_text('extends RefCounted\n## Compatibility API; production logic lives on AppShell/Controllers/Home.\n'+''.join('static func '+name+'(app'+(', action: String' if name=='act' else '')+'):\n app.home_controller.'+name+'(app'+(', action' if name=='act' else '')+')\n' for name in ['render','act','sync','after_walk','skip']),encoding='utf-8')
+p=G/'scenes/app/app_shell.tscn';s=p.read_text(encoding='utf-8');s=s.replace('[gd_scene format=3]','[gd_scene format=3]\n'+''.join(f'[ext_resource type="Script" path="res://scripts/app/{group}_controller.gd" id="{group}"]\n' for group in [*groups,'home']))
+s+='\n[node name="Controllers" type="Node" parent="."]\n'
+for group in [*groups,'home']:s+=f'\n[node name="{group.capitalize()}" type="Node" parent="Controllers"]\nscript = ExtResource("{group}")\n'
+p.write_text(s,encoding='utf-8')
+# Expose the actual shell and its controller nodes in the main editor scene.
+p=G/'scenes/main.tscn';s=p.read_text(encoding='utf-8');s=s.replace('[gd_scene load_steps=2 format=3]','[gd_scene load_steps=3 format=3]\n\n[ext_resource type="PackedScene" path="res://scenes/app/app_shell.tscn" id="shell"]')
+s+='\n[node name="AppShell" parent="." instance=ExtResource("shell")]\n';p.write_text(s,encoding='utf-8')
+print('APP_CONTROLLERS_SPLIT: navigation, session, gameplay, phone, home; facade API preserved')

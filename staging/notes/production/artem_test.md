@@ -11,7 +11,7 @@
 
 Скрипт сцены: `scripts/novel/artem_test.gd`. Сценарий Dialogic: `dialogue/timelines/prologue/artem_test.dtl`. Сам Dialogic не изменён. Персонаж отображается сценой, тестовый таймлайн проверяет вывод текста без отдельного `.dch`.
 
-Актуальный лист: `assets/sprites/characters/artem/artem_12_poses_tracksuit_black_jeans.png`. Олимпийка серая с красными и чёрными панелями по новым фото, чёрные джинсы свободного кроя, более широкие плечи и крепкий торс. Предыдущий исходный лист `artem_12_poses.png` сохранён отдельно. Повторная нарезка: `tools/split_artem.ps1` (PowerShell, System.Drawing). Рисовка создана встроенным imagegen по предоставленным пользователем фотографиям и фону `lower_lake.png`; полный промпт хранится рядом с листом.
+Актуальный лист: `assets/sprites/characters/artem/artem_12_poses_tracksuit_black_jeans.png`. Олимпийка серая с красными и чёрными панелями по новым фото, чёрные джинсы свободного кроя, более широкие плечи и крепкий торс. Предыдущий исходный лист `artem_12_poses.png` сохранён отдельно. Повторная нарезка: `tools/assets/split_artem.ps1` (PowerShell, System.Drawing). Рисовка создана встроенным imagegen по предоставленным пользователем фотографиям и фону `lower_lake.png`; полный промпт хранится рядом с листом.
 
 Проверка загрузки ресурсов: Godot `--headless --path PROJECT -- --artem-verify`.
 Проверка диалога: Godot `--headless --path PROJECT -- --artem-dialogue-check`.

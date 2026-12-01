@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[node name="PageFrame" type="MarginContainer" unique_id=181409997]
+offset_left = 168.0
+offset_top = 108.0
+offset_right = 1752.0
+offset_bottom = 972.0
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=2146113410]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="Column" unique_id=301633845]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Back" type="Button" parent="Column/Header" unique_id=1483623522]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "< Назад"
+
+[node name="Title" type="Label" parent="Column/Header" unique_id=1266266527]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 48
+text = "Настройки"
+
+[node name="Scroll" type="ScrollContainer" parent="Column" unique_id=1036970167]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Column/Scroll" unique_id=375403138]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20

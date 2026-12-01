@@ -1,7 +1,7 @@
 """Original quiet UI tones; no recordings or third-party samples."""
 import math,struct,wave
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]/'godot/assets/audio/feedback'
+root=Path(__file__).resolve().parents[2]/'godot/assets/audio/feedback'
 root.mkdir(parents=True,exist_ok=True)
 for name,duration,tones in [('type',.028,[510,890]),('hover',.04,[690]),('success',.22,[523.25,659.25,783.99])]:
     samples=[]

@@ -1,0 +1,160 @@
+from pathlib import Path
+import re
+ROOT=Path(__file__).resolve().parents[1];G=ROOT/'godot'
+def write(path,s): (G/path).write_text(s,encoding='utf-8')
+write('scenes/components/save_card.tscn','''[gd_scene format=3]
+[node name="SaveCard" type="PanelContainer"]
+custom_minimum_size = Vector2(760,310)
+size_flags_horizontal = 3
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Number" type="Label" parent="Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.843,0.667,0.404,1)
+[node name="Title" type="Label" parent="Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+[node name="Summary" type="Label" parent="Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+[node name="Actions" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 20
+[node name="Select" type="Button" parent="Column/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+size_flags_horizontal = 3
+text = "Начать"
+[node name="Delete" type="Button" parent="Column/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+text = "Удалить"
+''')
+s='''[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/ui/slots_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/components/save_card.tscn" id="card"]
+[node name="SaveSlots" type="VBoxContainer"]
+script = ExtResource("script")
+custom_minimum_size = Vector2(0,790)
+theme_override_constants/separation = 26
+[node name="Center" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(0,790)
+layout_mode = 2
+size_flags_horizontal = 3
+[node name="Grid" type="GridContainer" parent="Center"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+'''
+for i in range(1,5):s+=f'[node name="Slot{i}" parent="Center/Grid" instance=ExtResource("card")]\nlayout_mode = 2\n'
+write('scenes/ui/save_slots.tscn',s)
+p=G/'scripts/ui/slots_screen.gd';s=p.read_text(encoding='utf-8');a=s.index(' add_theme_constant');b=s.index(' confirmation=preload',a)
+s=s[:a]+''' for slot: int in range(1,5):
+  var info: Dictionary = app.store.slot_info(slot)
+  var card=get_node("Center/Grid/Slot%d" % slot)
+  card.get_node("Column/Number").text="%02d" % slot
+  card.get_node("Column/Title").text="Пусто" if info.empty else info.name if info.valid else "Не удалось прочитать"
+  card.get_node("Column/Summary").text="" if info.empty else "Акт %d" % info.act if info.valid else "Можно удалить эту ячейку"
+  var select: Button = card.get_node("Column/Actions/Select")
+  select.text="Начать" if info.empty else "Продолжить"
+  select.disabled=not info.empty and not info.valid
+  select.pressed.connect(func(): app.navigate_to(func(): app.select_slot(slot)))
+  UI.animate_button(select)
+  slot_buttons[slot]=select
+  var erase: Button = card.get_node("Column/Actions/Delete")
+  erase.visible=not info.empty
+  erase.pressed.connect(func(): request_delete(slot))
+  UI.animate_button(erase)
+  if not info.empty: delete_buttons[slot]=erase
+'''+s[b:];p.write_text(s,encoding='utf-8')
+# A confirmation is a real scene even for legacy callers that construct its script.
+write('scenes/components/confirmation_body.tscn','''[gd_scene format=3]
+[node name="ConfirmationBody" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01,0.025,0.04,0.8)
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(650,330)
+layout_mode = 2
+[node name="Column" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 28
+[node name="Title" type="Label" parent="Center/Panel/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.843,0.667,0.404,1)
+[node name="Body" type="Label" parent="Center/Panel/Column"]
+custom_minimum_size = Vector2(570,0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+[node name="Actions" type="HBoxContainer" parent="Center/Panel/Column"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 24
+[node name="Cancel" type="Button" parent="Center/Panel/Column/Actions"]
+custom_minimum_size = Vector2(0,64)
+layout_mode = 2
+[node name="Confirm" type="Button" parent="Center/Panel/Column/Actions"]
+custom_minimum_size = Vector2(0,64)
+layout_mode = 2
+''')
+p=G/'scripts/ui/confirm_overlay.gd';s=p.read_text(encoding='utf-8');a=s.index(' var dim :=');b=s.index('\nfunc ',a)
+old=s[a:b];tail='\n'.join(line for line in old.splitlines() if line.strip() in ['hide()'])
+s=s[:a]+''' var view=preload("res://scenes/components/confirmation_body.tscn").instantiate()
+ add_child(view)
+ view.get_node("Center/Panel").add_theme_stylebox_override("panel",UI.box(Color("14262e"),36))
+ view.get_node("Center/Panel/Column/Title").text=title
+ body=view.get_node("Center/Panel/Column/Body")
+ body.text=dialog_text
+ cancel_button=view.get_node("Center/Panel/Column/Actions/Cancel")
+ cancel_button.text=cancel_button_text
+ cancel_button.visible=cancel_visible
+ cancel_button.pressed.connect(func(): hide(); canceled.emit())
+ var accept: Button = view.get_node("Center/Panel/Column/Actions/Confirm")
+ accept.text=ok_button_text
+ accept.pressed.connect(func(): hide(); confirmed.emit())
+ UI.animate_button(cancel_button)
+ UI.animate_button(accept)
+ hide()
+'''+s[b:];p.write_text(s,encoding='utf-8')
+# Utilities share the same native header/list view; only notification rows are dynamic.
+p=G/'scenes/phone/utilities.tscn';p.write_text('''[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/phone/ui/utilities.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/components/phone_notifications.tscn" id="frame"]
+[node name="Utilities" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+[node name="Frame" parent="." instance=ExtResource("frame")]
+''',encoding='utf-8')
+p=G/'scripts/phone/ui/utilities.gd';s=p.read_text(encoding='utf-8');a=s.index(' var column :=');b=s.index(' refresh()',a)
+s=s[:a]+''' var column=get_node("Frame/MarginContainer0/VBoxContainer0")
+ var header=column.get_node("HBoxContainer0")
+ header.get_child(0).pressed.connect(func(): navigate.emit("home",""))
+ header.get_child(1).text={"notifications":"События","settings":"Настройки","games":"Игры","off":""}.get(app,"")
+ list=column.get_node("ScrollContainer1/List")
+'''+s[b:]
+s=s.replace(' if app == "settings":',' if app=="off":\n  list.add_child(UI.label("Батарея разряжена" if int(model.state.battery)==0 else "Экран выключен",24,UI.MUTED,true))\n elif app == "settings":');p.write_text(s,encoding='utf-8')
+print('CARDS_AND_MODALS_NATIVE')

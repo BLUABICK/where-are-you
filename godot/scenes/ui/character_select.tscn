@@ -1,7 +1,67 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
+[ext_resource type="Script" path="res://scripts/ui/character_carousel.gd" id="controller"]
 
-[ext_resource type="Script" path="res://scripts/ui/hero_picker.gd" id="1"]
+[node name="Carousel" type="Control" unique_id=352290506]
+theme = ExtResource("scene_theme")
+script = ExtResource("controller")
+custom_minimum_size = Vector2(0, 820)
+layout_mode = 3
+anchors_preset = 0
 
-[node name="character_select" type="Control"]
+[node name="Stage" type="Control" parent="." unique_id=1131263902]
+unique_name_in_owner = true
+clip_contents = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -210.0
+
+[node name="Details" type="VBoxContainer" parent="." unique_id=207485793]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -210.0
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Details" unique_id=1782306013]
+unique_name_in_owner = true
 layout_mode = 2
-script = ExtResource("1")
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 52
+text = "Артём"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Details" unique_id=950147275]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9254902, 0.8745098, 0.7411765, 1)
+theme_override_font_sizes/font_size = 32
+text = "Любит готовить для друзей. Шутит, заботится и всегда готов составить компанию."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Navigation" type="HBoxContainer" parent="Details" unique_id=310985642]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Previous" type="Button" parent="Details/Navigation" unique_id=1471020100]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "<"
+
+[node name="StartButton" type="Button" parent="Details/Navigation" unique_id=761167297]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "Начать"
+
+[node name="Next" type="Button" parent="Details/Navigation" unique_id=899134698]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = ">"

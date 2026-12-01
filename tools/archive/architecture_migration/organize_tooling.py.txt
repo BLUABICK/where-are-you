@@ -1,0 +1,49 @@
+"""One-time relocation; source and destination are checked against the workspace."""
+from pathlib import Path
+import json
+
+ROOT=Path(__file__).resolve().parents[1]
+TOOLS=ROOT/"tools"
+keep={"audit_branch_design.py","build_story_catalog.py","build_windows.py","capture_game.py","capture_phone.py","capture_redesign.py","lint_phone_content.py","verify_all.py","verify_game.py","write_playtest_report.py"}
+asset_tools={"acquire_soundtrack.py","make_phone_audio.py","make_feedback_audio.py","fetch_unifont.py","split_artem.ps1"}
+manifest=[]
+
+def move(source,target):
+    source=source.resolve()
+    target=target.resolve()
+    assert source.is_relative_to(ROOT) and target.is_relative_to(ROOT)
+    assert not target.exists(),target
+    target.parent.mkdir(parents=True,exist_ok=True)
+    source.rename(target)
+    manifest.append({"from":source.relative_to(ROOT).as_posix(),"to":target.relative_to(ROOT).as_posix()})
+
+for path in list(TOOLS.iterdir()):
+    if path.suffix not in [".py",".ps1"] or path.name in keep:
+        continue
+    if path.name in asset_tools:
+        destination=TOOLS/"assets"/path.name
+        move(path,destination)
+        s=destination.read_text(encoding="utf-8-sig")
+        s=s.replace('Path(__file__).resolve().parents[1]','Path(__file__).resolve().parents[2]')
+        if destination.suffix==".ps1":
+            s=s.replace('$root = Split-Path $PSScriptRoot -Parent','$root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent')
+        destination.write_text(s,encoding="utf-8-sig" if destination.suffix==".ps1" else "utf-8")
+    else:
+        group="architecture_migration" if path.name.startswith(('refactor_','fix_controller_','organize_tooling')) else "legacy"
+        move(path,TOOLS/"archive"/group/(path.name+".txt"))
+
+for name in ["architecture_capture.gd","theme_capture.gd"]:
+    for suffix in ["", ".uid"]:
+        path=ROOT/"godot/tests"/(name+suffix)
+        if path.exists(): move(path,TOOLS/"archive/architecture_migration"/(name+suffix+".txt"))
+
+# Keep published source references accurate after moving the preparation tools.
+for path in list(ROOT.rglob("*.md"))+[TOOLS/"build_windows.py"]:
+    if any(part in path.parts for part in ["addons","temp","builds","archive",".git","dialogic-2.0-alpha-20"]):
+        continue
+    s=path.read_text(encoding="utf-8")
+    for name in asset_tools:
+        s=s.replace('tools/'+name,'tools/assets/'+name)
+    path.write_text(s,encoding="utf-8")
+(TOOLS/"archive/relocations.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding="utf-8")
+print(f"TOOLING_ORGANIZED: {len(manifest)} preserved files")

@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/phone/ui/icon.gd" id="1_r0sv7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1180"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9098039, 0.93333334, 0.92156863, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjaq3"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.80062747, 0.82133335, 0.8109804, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vvak"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.8643137, 0.88666666, 0.8754902, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="PhoneNotifications" type="Control" unique_id=820046259]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1038797694]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Column" type="VBoxContainer" parent="Margin" unique_id=288862142]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Margin/Column" unique_id=493729456]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button0" type="Button" parent="Margin/Column/Header" unique_id=46836019]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+tooltip_text = "Назад"
+theme_override_colors/font_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_focus_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_o1180")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fjaq3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1vvak")
+
+[node name="Control0" type="Control" parent="Margin/Column/Header/Button0" unique_id=1915770253]
+custom_minimum_size = Vector2(27, 27)
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -13.5
+offset_right = 13.5
+offset_bottom = 13.5
+mouse_filter = 2
+script = ExtResource("1_r0sv7")
+kind = "back"
+ink = Color(0.12941177, 0.20392157, 0.2, 1)
+
+[node name="Label1" type="Label" parent="Margin/Column/Header" unique_id=777706316]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_font_sizes/font_size = 28
+text = "События"
+text_overrun_behavior = 3
+
+[node name="ScrollList" type="ScrollContainer" parent="Margin/Column" unique_id=1736364887]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Margin/Column/ScrollList" unique_id=1118369519]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12

@@ -1,4 +1,4 @@
-param([string]$SheetFile = 'artem_12_poses_eyes_v2.png', [string]$CharacterId = 'artem')
+﻿param([string]$SheetFile = 'artem_12_poses_eyes_v2.png', [string]$CharacterId = 'artem')
 Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies 'System.Drawing.Common','System.Drawing.Primitives' -TypeDefinition @'
 using System.Drawing;
@@ -61,7 +61,7 @@ public static class ArtemAlphaCleanup {
     }
 }
 '@
-$root = Split-Path $PSScriptRoot -Parent
+$root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $inputPath = Join-Path (Join-Path $root ('assets/sprites/characters/'+$CharacterId)) $SheetFile
 $outputPath = Join-Path $root ('assets/sprites/characters/'+$CharacterId+'/poses')
 New-Item -ItemType Directory -Force -Path $outputPath | Out-Null

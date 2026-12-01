@@ -1,0 +1,147 @@
+"""One-time migration of captured layouts into their owned scene directories."""
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+GODOT = ROOT / "godot"
+
+def write(path, text):
+    target = GODOT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+full = '''anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+'''
+write("scenes/novel/character_portrait.tscn", '''[gd_scene format=3]
+[node name="Portrait" type="TextureRect"]
+offset_right = 620.0
+offset_bottom = 930.0
+pivot_offset = Vector2(310,930)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+''')
+write("scenes/novel/character_stage.tscn", '''[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/novel/character_portrait.tscn" id="portrait"]
+[node name="CharacterStage" type="Control"]
+''' + full + '''mouse_filter = 2
+[node name="Left" parent="." instance=ExtResource("portrait")]
+visible = false
+offset_left = 210.0
+offset_top = 50.0
+offset_right = 830.0
+offset_bottom = 980.0
+[node name="Right" parent="." instance=ExtResource("portrait")]
+visible = false
+offset_left = 1050.0
+offset_top = 50.0
+offset_right = 1670.0
+offset_bottom = 980.0
+''')
+for name, extent, origin in [("pause",(720,760),(600,160)),("settings",(1640,920),(140,80))]:
+    x,y=origin
+    w,h=extent
+    write(f"scenes/ui/{name}_overlay.tscn", '''[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/components/page_frame.tscn" id="frame"]
+[node name="Overlay" type="Control"]
+''' + full + '''[node name="Dim" type="ColorRect" parent="."]
+''' + full + '''color = Color(0.01,0.02,0.03,0.62)
+[node name="Shell" type="Panel" parent="."]
+''' + f'''offset_left = {x}.0
+offset_top = {y}.0
+offset_right = {x+w}.0
+offset_bottom = {y+h}.0
+[node name="Frame" parent="." instance=ExtResource("frame")]
+offset_left = {x+28}.0
+offset_top = {y+28}.0
+offset_right = {x+w-28}.0
+offset_bottom = {y+h-28}.0
+''')
+write("scenes/ui/pause_menu.tscn", '''[gd_scene format=3]
+[node name="PauseMenu" type="CenterContainer"]
+custom_minimum_size = Vector2(0,500)
+size_flags_horizontal = 3
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(420,0)
+theme_override_constants/separation = 22
+''' + ''.join(f'''[node name="{name}" type="Button" parent="Buttons"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,64)
+text = "{title}"
+''' for name,title in [("Resume","Продолжить"),("Save","Сохранить"),("Settings","Настройки"),("Menu","В меню")]))
+
+p=GODOT/"scripts/app/navigation_controller.gd"
+s=p.read_text(encoding="utf-8")
+a=s.index('\t\tapp.page_root=Control.new()')
+b=s.index('\n\telse:',a)
+s=s[:a]+'''\t\tapp.page_root=(preload("res://scenes/ui/pause_overlay.tscn") if id=="pause" else preload("res://scenes/ui/settings_overlay.tscn")).instantiate()
+\t\tapp.add_child(app.page_root)'''+s[b:]
+a=s.index('\tvar margin = preload(')
+b=s.index('\n\tvar header =',a)
+s=s[:a]+'''\tvar margin: MarginContainer
+\tvar shell: Panel
+\tif overlay_mode:
+\t\tmargin=app.page_root.get_node("Frame")
+\t\tshell=app.page_root.get_node("Shell")
+\t\tshell.add_theme_stylebox_override("panel",UI.box(Color("14262e"),0))
+\telse:
+\t\tmargin=preload("res://scenes/components/page_frame.tscn").instantiate()
+\t\tmargin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+\t\tfor side: String in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+side,64)
+\t\tapp.page_root.add_child(margin)'''+s[b:]
+a=s.index('\tvar center = CenterContainer.new()',s.index('func show_pause'))
+b=s.index('\n\n\nfunc open_settings',a)
+s=s[:a]+'''\tvar view=preload("res://scenes/ui/pause_menu.tscn").instantiate()
+\tapp.content.add_child(view)
+\tvar buttons = view.get_node("Buttons")
+\tvar callbacks: Array[Callable] = [app.show_play,func():
+\t\tapp.notification.text="Сохранено" if app.checkpoint() else app.store.last_error,app.open_settings_from_pause,app.show_menu]
+\tfor index: int in range(callbacks.size()):
+\t\tvar button: Button = buttons.get_child(index)
+\t\tUI.animate_button(button)
+\t\tbutton.pressed.connect(func(): app.navigate_to(callbacks[index]))
+\t\tbutton.pressed.connect(func(): get_node("/root/Audio").tap())'''+s[b:]
+p.write_text(s,encoding="utf-8")
+
+p=GODOT/"scripts/app/gameplay_controller.gd"
+s=p.read_text(encoding="utf-8").replace('\tfor id: String in beat.get("poses",{}):','\tvar stage_view = preload("res://scenes/novel/character_stage.tscn").instantiate()\n\tapp.page_root.add_child(stage_view)\n\tfor id: String in beat.get("poses",{}):',1)
+s=s.replace('\t\tvar sprite = TextureRect.new()','\t\tvar sprite: TextureRect = stage_view.get_node("Left" if id=="artem" else "Right")\n\t\tsprite.show()')
+s=s.replace('preload("res://tests/sprite_lab_data.gd").POSES','preload("res://scripts/ui/character_visuals.gd").POSES')
+a=s.index('\t\tsprite.position=')
+b=s.index('\t\tsprite.modulate=',a)
+s=s[:a]+s[b:]
+s=s.replace('\t\tapp.page_root.add_child(sprite)\n','')
+p.write_text(s,encoding="utf-8")
+
+# Runtime sprite metadata belongs to the game, rather than a testing fixture.
+p=GODOT/"tests/sprite_lab_data.gd"
+s=p.read_text(encoding="utf-8")
+poses=re.search(r'const POSES:.*',s).group()
+write("scripts/ui/character_visuals.gd",'extends RefCounted\n## Shared pose order used by runtime, authoring and the sprite lab.\n'+poses+'\n')
+s=s.replace(poses,'const POSES = preload("res://scripts/ui/character_visuals.gd").POSES')
+p.write_text(s,encoding="utf-8")
+
+# Only generated duplicate snapshots from this migration are removed.
+components=GODOT/"scenes/components"
+destinations={"page_frame":"scenes/ui/components/page_frame.tscn","main_menu":"scenes/ui/main_menu.tscn","game_hud":"scenes/ui/components/game_hud.tscn","confirmation_body":"scenes/ui/components/confirmation_body.tscn","save_card":"scenes/ui/components/save_card.tscn","dialogue_view":"scenes/novel/dialogue_view.tscn","home_view":"scenes/novel/home_view.tscn","phone_frame":"scenes/phone/components/phone_frame.tscn","phone_notifications":"scenes/phone/components/utility_frame.tscn"}
+replacements={f'res://scenes/components/{name}.tscn':f'res://{dest}' for name,dest in destinations.items()}
+for name,dest in destinations.items():
+    source=components/(name+".tscn")
+    target=GODOT/dest
+    assert source.resolve().is_relative_to(ROOT) and target.resolve().is_relative_to(ROOT)
+    target.parent.mkdir(parents=True,exist_ok=True)
+    source.rename(target)
+for path in list((GODOT/"scripts").rglob("*.gd"))+list((GODOT/"scenes").rglob("*.tscn")):
+    s=path.read_text(encoding="utf-8")
+    for old,new in replacements.items(): s=s.replace(old,new)
+    path.write_text(s,encoding="utf-8")
+for path in components.glob("*.tscn"):
+    # These are intermediate copies; their final versions live in scenes/ui and scenes/phone.
+    assert path.stem in {"carousel","slots","collection","settings","phone_home","phone_messages","phone_chat","phone_calls","phone_call","phone_news","phone_settings","phone_games","phone_camera"},path
+    path.unlink()
+print("SCENE_LAYOUT_MIGRATED")

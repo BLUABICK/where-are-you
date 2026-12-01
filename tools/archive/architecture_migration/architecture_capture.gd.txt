@@ -1,0 +1,107 @@
+extends SceneTree
+const App = preload("res://scripts/ui/app.gd")
+var bindings: Dictionary = {}
+func _initialize() -> void: call_deferred("run")
+func rename_tree(node: Node) -> void:
+ for i: int in range(node.get_child_count()):
+  var child: Node = node.get_child(i)
+  if str(child.name).begins_with("@") or str(child.name)==child.get_class(): child.name=child.get_class()+str(i)
+  rename_tree(child)
+func own_tree(node: Node, owner_node: Node) -> void:
+ for child: Node in node.get_children():
+  child.owner=owner_node
+  own_tree(child,owner_node)
+func save_view(id: String, source: Node, fields: Dictionary = {}) -> void:
+ for key: String in fields:
+  var node: Node = fields[key]
+  if node!=source: node.name=key.to_pascal_case()
+ rename_tree(source)
+ var paths: Dictionary = {}
+ for key: String in fields: paths[key]=str(source.get_path_to(fields[key]))
+ bindings[id]=paths
+ var copy: Node = source.duplicate(Node.DUPLICATE_SCRIPTS)
+ copy.set_script(null)
+ copy.name=id.to_pascal_case()
+ var empty_fields: Array = []
+ if id=="page_frame": empty_fields=["content"]
+ elif id=="phone_frame": empty_fields=["page_holder","status_bar"]
+ elif id=="carousel": empty_fields=["stage"]
+ elif id=="phone_chat": empty_fields=["messages","options"]
+ elif id in ["phone_calls","phone_messages","phone_news","phone_notifications","phone_settings"]: empty_fields=["list"]
+ elif id=="phone_call": empty_fields=["actions"]
+ for key: String in empty_fields:
+  var container: Node = copy.get_node(paths[key])
+  for child: Node in container.get_children(): child.free()
+ own_tree(copy,copy)
+ var packed := PackedScene.new()
+ assert(packed.pack(copy)==OK)
+ assert(ResourceSaver.save(packed,"res://scenes/components/"+id+".tscn")==OK)
+ copy.free()
+func script_nodes(node: Node) -> Dictionary:
+ var fields: Dictionary = {}
+ for property: Dictionary in node.get_property_list():
+  if property.usage&PROPERTY_USAGE_SCRIPT_VARIABLE:
+   var value: Variant = node.get(property.name)
+   if value is Node and (value==node or node.is_ancestor_of(value)): fields[str(property.name)]=value
+ return fields
+func run() -> void:
+ DirAccess.make_dir_recursive_absolute("res://scenes/components")
+ var app = App.new()
+ root.add_child(app)
+ for slot: int in range(1,5): app.store.delete_slot(slot)
+ save_view("main_menu",app.page_root,{"buttons":app.page_root.get_child(0)})
+ app.start_game("artem",false)
+ save_view("game_hud",app.page_root.get_node("GameHUD"))
+ var dialogue: Node = app.dialogue_panel
+ var column: Node = dialogue.get_child(0)
+ var choices: Node = column.get_child(column.get_child_count()-1)
+ for child: Node in choices.get_children(): choices.remove_child(child); child.queue_free()
+ save_view("dialogue_view",dialogue,{"column":column,"speaker":app.speaker_label,"text":app.words,"choices":choices})
+ app.start_game("alyona")
+ var panel: Node
+ for child: Node in app.page_root.get_children():
+  if child is PanelContainer: panel=child
+ column=panel.get_child(0)
+ for i: int in range(column.get_child_count()-1,1,-1):
+  var child := column.get_child(i)
+  column.remove_child(child)
+  child.queue_free()
+ choices=VBoxContainer.new()
+ choices.name="Choices"
+ choices.add_theme_constant_override("separation",16)
+ column.add_child(choices)
+ save_view("home_view",panel,{"column":column,"title":column.get_child(0),"text":app.words,"choices":choices})
+ var phone = app.phone_view
+ phone.open()
+ for child: Node in phone.page_holder.get_children(): phone.page_holder.remove_child(child); child.queue_free()
+ var phone_fields: Dictionary = {}
+ for key: String in ["root","front","page_holder","page_background","back_sprite","status_bar","toast","home_line"]: phone_fields[key]=phone.get(key)
+ phone_fields["close_button"]=phone.root.get_child(3)
+ phone_fields["flip_button"]=phone.root.get_child(4)
+ phone_fields["power_button"]=phone.root.get_child(5)
+ save_view("phone_frame",phone.root,phone_fields)
+ for page: String in ["home","messages","chat","calls","call","news","notifications","settings","games","camera"]:
+  phone.model.end_call() if phone.model.state.call.status!="idle" else false
+  if page=="call": phone.model.incoming_call()
+  else: phone.navigate(page,"meetup" if page=="chat" else "")
+  var view: Node = phone.page_node
+  save_view("phone_"+page,view,script_nodes(view))
+ phone.close()
+ app.show_picker()
+ save_view("carousel",app.content.get_child(0),script_nodes(app.content.get_child(0)))
+ app.show_slots(false)
+ save_view("slots",app.content.get_child(0))
+ app.show_gallery()
+ save_view("collection",app.content.get_child(0))
+ app.show_settings()
+ var margin: Node = app.page_root.get_child(1)
+ # Overlay ordering: dim, shell, margin, notice.
+ for child: Node in app.page_root.get_children():
+  if child is MarginContainer: margin=child
+ var header: Node = margin.get_child(0).get_child(0)
+ save_view("page_frame",margin,{"header":header,"back":header.get_child(0),"title":app.heading,"content":app.content})
+ save_view("settings",app.content.get_child(0),script_nodes(app.content.get_child(0)))
+ var file := FileAccess.open("res://temp/verification/architecture_bindings.json",FileAccess.WRITE)
+ file.store_string(JSON.stringify(bindings,"  "))
+ print("ARCHITECTURE_CAPTURE_PASS")
+ root.get_node("Audio").quit_game()

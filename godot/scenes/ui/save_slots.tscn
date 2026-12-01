@@ -1,7 +1,26 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/ui/slots_screen.gd" id="1"]
-
-[node name="save_slots" type="VBoxContainer"]
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
+[ext_resource type="Script" path="res://scripts/ui/slots_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/save_card.tscn" id="card"]
+[node name="SaveSlots" type="VBoxContainer"]
+theme = ExtResource("scene_theme")
+script = ExtResource("script")
+custom_minimum_size = Vector2(0,790)
+theme_override_constants/separation = 26
+[node name="Center" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(0,790)
 layout_mode = 2
-script = ExtResource("1")
+size_flags_horizontal = 3
+[node name="Grid" type="GridContainer" parent="Center"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+[node name="Slot1" parent="Center/Grid" instance=ExtResource("card")]
+layout_mode = 2
+[node name="Slot2" parent="Center/Grid" instance=ExtResource("card")]
+layout_mode = 2
+[node name="Slot3" parent="Center/Grid" instance=ExtResource("card")]
+layout_mode = 2
+[node name="Slot4" parent="Center/Grid" instance=ExtResource("card")]
+layout_mode = 2

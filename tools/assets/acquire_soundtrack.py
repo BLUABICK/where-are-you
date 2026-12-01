@@ -4,7 +4,7 @@ from urllib.request import urlopen,Request
 from urllib.parse import urljoin,quote
 import re,json,sys,hashlib
 from concurrent.futures import ThreadPoolExecutor
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'godot/source_assets/audio/incompetech'
 SOURCE.mkdir(parents=True,exist_ok=True)
 def get(url):

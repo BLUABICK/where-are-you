@@ -1,0 +1,35 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
+
+[node name="HomeView" type="PanelContainer" unique_id=605225276]
+theme = ExtResource("scene_theme")
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -475.0
+offset_right = -80.0
+offset_bottom = -35.0
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=1990774538]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Column" unique_id=1042833649]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_font_sizes/font_size = 30
+text = "Утро · 10:00"
+
+[node name="Text" type="RichTextLabel" parent="Column" unique_id=831115805]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Солнечный свет пробивается через занавески. Где-то за стеной шумит вода. Ещё немного полежать — или всё-таки вставать?"
+fit_content = true
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Choices" type="VBoxContainer" parent="Column" unique_id=1768759256]
+layout_mode = 2
+theme_override_constants/separation = 16

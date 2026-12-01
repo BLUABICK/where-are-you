@@ -1,0 +1,54 @@
+"""One-time extraction of repeated phone rows and home presentation data."""
+from pathlib import Path
+import json
+
+GODOT=Path(__file__).resolve().parents[1]/"godot"
+p=GODOT/"scripts/phone/ui/messenger.gd"
+s=p.read_text(encoding="utf-8")
+a=s.index('  var thread: Dictionary =',s.index('func refresh'))
+s=s[:a]+'''  var card=preload("res://scenes/phone/components/thread_card.tscn").instantiate()
+  card.configure(model,id)
+  card.pressed.connect(func(): navigate.emit("chat",id))
+  list.add_child(card)
+'''
+p.write_text(s,encoding="utf-8")
+p=GODOT/"scripts/phone/ui/chat.gd"
+s=p.read_text(encoding="utf-8")
+a=s.index(' var row := HBoxContainer.new()',s.index('func add_message'))
+b=s.index('\nfunc restore_scroll',a)
+s=s[:a]+''' var row=preload("res://scenes/phone/components/message_bubble.tscn").instantiate()
+ row.configure(model,message,stamp(message))
+ messages.add_child(row)
+'''+s[b:]
+s=s.replace('const Data = preload("res://scripts/phone/phone_data.gd")\n','')
+p.write_text(s,encoding="utf-8")
+
+p=GODOT/"resources/story/home_episode.json"
+data=json.loads(p.read_text(encoding="utf-8"))
+choices={
+"wake":[["Пойти умыться","bath"],["Полежать ещё десять минут","bed"]],
+"chat":[["Открыть переписку","chat"]],
+"eat_after":[["Позавтракать","eat"]],
+"ready":[["Пойти заниматься делами","skip"]],
+"photos_done":[["Посмотреть переписку","chat"],["Завершить вечер","end"]],
+}
+data["choices"]={step:{hero:options for hero in ["artem","alyona"]} for step,options in choices.items()}
+for step in ["bath","bed","call"]:
+    data["choices"][step]={"artem":[["Посмотреть, кто звонит","call"]],"alyona":[["Позвонить Артёму","call"]]}
+data["choices"]["breakfast"]={"artem":[["Позавтракать","eat"]],"alyona":[["Сначала позавтракать","eat"],["Сначала написать Артёму","write"]]}
+data["choices"]["home"]={"artem":[["Позвонить Алёне и попросить фотографии","photos"]],"alyona":[["Написать Артёму про фотографии","photos"]]}
+p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding="utf-8")
+p=GODOT/"scripts/app/home_controller.gd"
+s=p.read_text(encoding="utf-8").replace(' var alyona: bool = app.model.state.hero=="alyona"\n','')
+a=s.index(' var choices: Array = []')
+b=s.index(' for item: Array in choices:',a)
+s=s[:a]+' var choices: Array = content.choices.get(step,{}).get(app.model.state.hero,[])\n'+s[b:]
+a=s.index(' var layer := CanvasLayer.new()',s.index('func skip'))
+b=s.index(' app.add_child(layer)',a)
+s=s[:a]+''' var layer=preload("res://scenes/novel/time_skip.tscn").instantiate()
+ var black: ColorRect = layer.get_node("Black")
+ var title: Label = layer.get_node("Black/Title")
+ title.add_theme_font_override("font",UI.theme().default_font)
+'''+s[b:]
+p.write_text(s,encoding="utf-8")
+print("CONTENT_COMPONENTS_MIGRATED")

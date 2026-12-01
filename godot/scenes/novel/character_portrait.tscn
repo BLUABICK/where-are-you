@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[node name="Portrait" type="TextureRect"]
+offset_right = 620.0
+offset_bottom = 930.0
+pivot_offset = Vector2(310,930)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

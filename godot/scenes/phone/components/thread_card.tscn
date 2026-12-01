@@ -1,0 +1,85 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/phone/ui/thread_card.gd" id="controller"]
+
+[node name="ThreadCard" type="Button"]
+custom_minimum_size = Vector2(0,92)
+script = ExtResource("controller")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Avatar" type="CenterContainer" parent="Margin/Row"]
+custom_minimum_size = Vector2(54,54)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Circle" type="Panel" parent="Margin/Row/Avatar"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(54,54)
+mouse_filter = 2
+
+[node name="Initial" type="Label" parent="Margin/Row/Avatar/Circle"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1,1,1,1)
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Summary" type="VBoxContainer" parent="Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Margin/Row/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text_overrun_behavior = 3
+mouse_filter = 2
+
+[node name="Preview" type="Label" parent="Margin/Row/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.443,0.522,0.506,1)
+text_overrun_behavior = 3
+mouse_filter = 2
+
+[node name="Details" type="VBoxContainer" parent="Margin/Row"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Clock" type="Label" parent="Margin/Row/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.443,0.522,0.506,1)
+mouse_filter = 2
+
+[node name="Unread" type="Label" parent="Margin/Row/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+mouse_filter = 2

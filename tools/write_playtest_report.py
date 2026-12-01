@@ -4,14 +4,15 @@ from pathlib import Path
 from verify_game import ROOT,TEMP
 BUILD=ROOT/'godot/builds/windows'
 summary=json.loads((TEMP/'regression_summary.json').read_text(encoding='utf-8'))
-assert summary['result']=='PASS' and len(summary['checks'])==26
+assert summary['result']=='PASS' and len(summary['checks'])==27
+assert 'LEGACY_SAVE_COMPAT_PASS' in (TEMP/'legacy_save_compat.stdout.txt').read_text(encoding='utf-8')
 markers={'windows_export':'[ DONE ] savepack','windows_smoke':'BUILD_SMOKE_PASS','windows_resume':'BUILD_RESUME_PASS','windows_graphical':'BUILD_SMOKE_PASS','portable_copy':'BUILD_SMOKE_PASS','portable_resume':'BUILD_RESUME_PASS'}
 for name,marker in markers.items():
     path=TEMP/f'{name}.stdout.txt'
     text=path.read_text(encoding='utf-8')
     assert marker in text and 'SCRIPT ERROR' not in text and '\nERROR:' not in text,name
     assert path.stat().st_mtime >= (BUILD/'WhereAreYou.pck').stat().st_mtime,name+' is stale'
-for name in ['systems','heroes','saves','menu','presentation','walk','minigames','journal','phone','phone_model','phone_ui','phone_dialogic','outcomes','corruption','flow','navigation','audio','graphics','lab','dialogic','capture','phone_capture','redesign_capture']:
+for name in ['architecture','systems','heroes','saves','menu','presentation','walk','morning','consistency','minigames','journal','phone','phone_model','phone_ui','phone_dialogic','outcomes','corruption','flow','navigation','audio','graphics','lab','dialogic','capture','phone_capture','redesign_capture']:
     text=(TEMP/f'{name}.stdout.txt').read_text(encoding='utf-8')
     assert 'SCRIPT ERROR' not in text and '\nERROR:' not in text and 'instances were leaked' not in text,name
 manifest=json.loads((BUILD/'manifest.json').read_text(encoding='utf-8'))
@@ -28,7 +29,9 @@ with zipfile.ZipFile(archive) as bundle:
         assert hashlib.sha256(bundle.read('where-are-you/'+name)).hexdigest()==manifest['files'][name]['sha256']
 result=subprocess.run(['git','diff','--check'],cwd=ROOT,capture_output=True,text=True)
 assert result.returncode==0,result.stdout
-report='''# Техническая проверка — обновлено 29 ноября 2026
+report='''# Техническая проверка — архитектурный рефакторинг
+
+Обновлён общий прогон после переноса интерфейса в нативные сцены, разделения контроллеров и выноса домашнего контента в JSON. Описание границ модулей — `godot/ARCHITECTURE.md`; добавление контента — `godot/CONTENT_AUTHORING.md`.
 
 После прежних 12 технических пунктов добавлена отдельная система телефонов и выполнена общая регрессия. Текущая версия — основа новеллы с короткой нейтральной прогулкой и полноценным тестовым телефоном. Пять сюжетных актов и эпилог остаются авторской схемой; готовые сцены и финальные диалоги не заявляются.
 
@@ -74,7 +77,9 @@ report='''# Техническая проверка — обновлено 29 н
 
 | Проверка | Результат | Доказательство |
 |---|---|---|
-| 26 проверок исходного проекта | PASS | `godot/temp/verification/regression_summary.json` |
+| 27 проверок исходного проекта | PASS | `godot/temp/verification/regression_summary.json` |
+| Нативные ноды до запуска скриптов, темы, контент дома, контроллеры и старые способы создания экранов | PASS | `architecture.stdout.txt` |
+| Сохранение до рефакторинга: возвращение домой, полученные фотографии и доступное продолжение | PASS | `legacy_save_compat.stdout.txt` |
 | Русские символы, общий HUD, музыка мест, камера, вкладки звонков и отдельный выбор ответа | PASS | `consistency.stdout.txt` |
 | Утренний звонок за обоих героев, место в чате, переход к вечеру и сообщения после прогулки | PASS | `morning.stdout.txt` |
 | Две миниигры: полный цикл, рекорды, сохранения, пауза; дыхание и настройки эффектов | PASS | `minigames.stdout.txt`, `redesign_minigame_artem.png`, `redesign_minigame_alyona.png` |

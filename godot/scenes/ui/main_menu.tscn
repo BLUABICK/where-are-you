@@ -1,0 +1,126 @@
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/pixel_theme.tres" id="scene_theme"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_56882"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r50e8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gahy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_30km6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sbfv0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1atfm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k0isq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kwpba"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xcvc6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1efp8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hwh6v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_est0a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qpfgd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_huokf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cwdlf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjquq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_683dk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tin54"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iuwfv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k3hxo"]
+
+[node name="MainMenu" type="Control" unique_id=1300405651]
+theme = ExtResource("scene_theme")
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1016224500]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 0
+offset_left = 185.0
+offset_top = 490.0
+offset_right = 185.0
+offset_bottom = 490.0
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="Buttons" unique_id=1568357327]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_hover_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_shadow_color = Color(0.0314,0.0706,0.1059,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxEmpty_56882")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_r50e8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7gahy")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_30km6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sbfv0")
+text = "Играть"
+alignment = 0
+
+[node name="Collection" type="Button" parent="Buttons" unique_id=51944484]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_hover_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_shadow_color = Color(0.0314,0.0706,0.1059,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1atfm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k0isq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kwpba")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_xcvc6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1efp8")
+text = "Коллекция"
+alignment = 0
+
+[node name="Settings" type="Button" parent="Buttons" unique_id=1181740507]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_hover_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_shadow_color = Color(0.0314,0.0706,0.1059,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hwh6v")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_est0a")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qpfgd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_huokf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cwdlf")
+text = "Настройки"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=525413752]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_hover_color = Color(0.84313726, 0.6666667, 0.40392157, 1)
+theme_override_colors/font_shadow_color = Color(0.0314,0.0706,0.1059,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gjquq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_683dk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_tin54")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_iuwfv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k3hxo")
+text = "Выйти"
+alignment = 0

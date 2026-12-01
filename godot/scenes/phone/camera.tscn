@@ -1,10 +1,209 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://scripts/phone/ui/camera.gd" id="1"]
-[node name="Camera" type="Control"]
+[gd_scene format=3]
+[ext_resource type="Theme" path="res://resources/themes/phone_theme.tres" id="scene_theme"]
+[ext_resource type="Script" path="res://scripts/phone/ui/camera.gd" id="controller"]
+
+[ext_resource type="Script" path="res://scripts/phone/ui/icon.gd" id="1_pjcck"]
+[ext_resource type="Shader" path="res://assets/shaders/camera_frame.gdshader" id="2_03gf2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/lower_lake.png" id="3_q2s6g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r3bvj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.95686275, 0.96862745, 0.9607843, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4ve2"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9098039, 0.93333334, 0.92156863, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxmnv"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.80062747, 0.82133335, 0.8109804, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6w2i"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.8643137, 0.88666666, 0.8754902, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5owd5"]
+shader = ExtResource("2_03gf2")
+shader_parameter/centre = Vector2(0.5, 0.5)
+shader_parameter/zoom = 1.15
+shader_parameter/grid_amount = null
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_le1x7"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.5407843, 0.4584314, 0.6560784, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lwgbw"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.4758902, 0.4034196, 0.577349, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kq4w7"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.51374507, 0.43550983, 0.62327445, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="PhoneCamera" type="Control" unique_id=143074909]
+theme = ExtResource("scene_theme")
+script = ExtResource("controller")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1")
+
+[node name="Panel0" type="Panel" parent="." unique_id=1349204905]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r3bvj")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1176215373]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Column" type="VBoxContainer" parent="Margin" unique_id=919415771]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Margin/Column" unique_id=1961079296]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button0" type="Button" parent="Margin/Column/Header" unique_id=778107250]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+tooltip_text = "Назад"
+theme_override_colors/font_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_focus_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_m4ve2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wxmnv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m6w2i")
+
+[node name="Control0" type="Control" parent="Margin/Column/Header/Button0" unique_id=152208844]
+custom_minimum_size = Vector2(27, 27)
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -13.5
+offset_right = 13.5
+offset_bottom = 13.5
+mouse_filter = 2
+script = ExtResource("1_pjcck")
+kind = "back"
+ink = Color(0.12941177, 0.20392157, 0.2, 1)
+
+[node name="Label1" type="Label" parent="Margin/Column/Header" unique_id=1909106446]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_font_sizes/font_size = 28
+text = "Камера"
+text_overrun_behavior = 3
+
+[node name="Hint" type="Label" parent="Margin/Column" unique_id=769888902]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12941177, 0.20392157, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "Подбери кадр: перетаскивай изображение и меняй масштаб."
+autowrap_mode = 3
+
+[node name="View" type="TextureRect" parent="Margin/Column" unique_id=504178798]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_5owd5")
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+texture = ExtResource("3_q2s6g")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label3" type="Label" parent="Margin/Column" unique_id=1665223643]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44313726, 0.52156866, 0.5058824, 1)
+theme_override_font_sizes/font_size = 18
+text = "Масштаб"
+
+[node name="HSlider4" type="HSlider" parent="Margin/Column" unique_id=1186154989]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+min_value = 1.0
+max_value = 1.65
+step = 0.01
+value = 1.15
+
+[node name="Shutter" type="Button" parent="Margin/Column" unique_id=274928888]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_le1x7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lwgbw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kq4w7")
+text = "Снять"
+autowrap_mode = 3

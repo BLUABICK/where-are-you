@@ -1,0 +1,9 @@
+extends SceneTree
+
+func _initialize() -> void:
+	var pixel = preload("res://scripts/ui/pixel_style.gd").theme()
+	var phone = preload("res://scripts/phone/ui/ui.gd").theme()
+	assert(ResourceSaver.save(pixel, "res://resources/themes/pixel_theme.tres") == OK)
+	assert(ResourceSaver.save(phone, "res://resources/themes/phone_theme.tres") == OK)
+	print("THEME_CAPTURE_PASS")
+	quit()

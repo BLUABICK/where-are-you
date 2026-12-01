@@ -1,0 +1,46 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/phone/ui/message_bubble.gd" id="controller"]
+[node name="MessageBubble" type="HBoxContainer"]
+size_flags_horizontal = 3
+script = ExtResource("controller")
+
+[node name="Before" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Bubble" type="PanelContainer" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(292,0)
+
+[node name="Stack" type="VBoxContainer" parent="Bubble"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Author" type="Label" parent="Bubble/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Bubble/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Attachments" type="VBoxContainer" parent="Bubble/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Stamp" type="Label" parent="Bubble/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.443,0.522,0.506,1)
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="After" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3

@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/phone/ui/icon.gd" id="1_onb3k"]
+
+[node name="GameHud" type="HBoxContainer" unique_id=749039891]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 32.0
+offset_right = -48.0
+offset_bottom = 100.0
+theme_override_constants/separation = 16
+
+[node name="Button0" type="Button" parent="." unique_id=916594621]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+tooltip_text = "Телефон"
+disabled = true
+
+[node name="Control0" type="Control" parent="Button0" unique_id=91696934]
+custom_minimum_size = Vector2(30, 30)
+anchors_preset = 0
+offset_left = 19.0
+offset_top = 19.0
+offset_right = 49.0
+offset_bottom = 49.0
+mouse_filter = 2
+script = ExtResource("1_onb3k")
+kind = "calls"
+ink = Color(0.39215687, 0.46666667, 0.48235294, 1)
+
+[node name="Button1" type="Button" parent="." unique_id=708155413]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+tooltip_text = "Записи"
+disabled = true
+
+[node name="Control0" type="Control" parent="Button1" unique_id=918612985]
+custom_minimum_size = Vector2(30, 30)
+anchors_preset = 0
+offset_left = 19.0
+offset_top = 19.0
+offset_right = 49.0
+offset_bottom = 49.0
+mouse_filter = 2
+script = ExtResource("1_onb3k")
+kind = "news"
+ink = Color(0.39215687, 0.46666667, 0.48235294, 1)
+
+[node name="Button2" type="Button" parent="." unique_id=1045671314]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+tooltip_text = "Пауза"
+
+[node name="Control0" type="Control" parent="Button2" unique_id=617347762]
+custom_minimum_size = Vector2(30, 30)
+anchors_preset = 0
+offset_left = 19.0
+offset_top = 19.0
+offset_right = 49.0
+offset_bottom = 49.0
+mouse_filter = 2
+script = ExtResource("1_onb3k")
+kind = "pause"
+ink = Color(0.9254902, 0.8745098, 0.7411765, 1)

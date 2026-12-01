@@ -1,0 +1,185 @@
+"""One-time migration from verified live layouts to editable native Godot scenes."""
+from pathlib import Path
+import json,re
+ROOT=Path(__file__).resolve().parents[1]
+G=ROOT/'godot'
+B=json.loads((G/'temp/verification/architecture_bindings.json').read_text(encoding='utf-8'))
+def edit(path,fn):
+ p=G/path;p.write_text(fn(p.read_text(encoding='utf-8')),encoding='utf-8')
+def attach(source,dest,script):
+ s=(G/f'scenes/components/{source}.tscn').read_text(encoding='utf-8')
+ s=s.replace('[gd_scene format=3]','[gd_scene format=3]\n\n[ext_resource type="Script" path="res://'+script+'" id="controller"]',1)
+ start=s.index('[node ');end=s.index('\n',start)
+ s=s[:end+1]+'script = ExtResource("controller")\n'+s[end+1:]
+ (G/dest).write_text(s,encoding='utf-8')
+def bind(id):return '\n'.join(f' {key}=get_node("{path}")' for key,path in B[id].items())+'\n'
+def ready(path,body):
+ edit(path,lambda s:re.sub(r'func _ready\(\) -> void:\n.*?(?=\nfunc |\Z)','func _ready() -> void:\n'+body+'\n',s,flags=re.S))
+# Scene shells are authored once; runtime only binds state and signals.
+(G/'scenes/app').mkdir(exist_ok=True)
+(G/'scenes/app/app_shell.tscn').write_text('''[gd_scene format=3]
+[node name="AppShell" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+[node name="PageRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+[node name="Transitions" type="CanvasLayer" parent="."]
+layer = 110
+[node name="Curtain" type="ColorRect" parent="Transitions"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01,0.02,0.03,0)
+''',encoding='utf-8')
+p=G/'scripts/ui/app.gd';s=p.read_text(encoding='utf-8')
+a=s.index('\tbackground=TextureRect.new()');b=s.index('\tapply_settings()',a)
+s=s[:a]+'''\tvar shell = get_node_or_null("AppShell")
+\tif shell==null:
+\t\tshell=preload("res://scenes/app/app_shell.tscn").instantiate()
+\t\tadd_child(shell)
+\tbackground=shell.get_node("Background")
+\tshade=shell.get_node("Shade")
+\tpage_root=shell.get_node("PageRoot")
+\ttransition_layer=shell.get_node("Transitions")
+\tcurtain=shell.get_node("Transitions/Curtain")
+'''+s[b:]
+a=s.index('\tvar column := VBoxContainer.new()',s.index('func show_menu'));b=s.index('\tfor item: Array',a)
+s=s[:a]+'''\tvar view = preload("res://scenes/components/main_menu.tscn").instantiate()
+\tpage_root.add_child(view)
+\tvar column = view.get_node("Buttons")
+'''+s[b:]
+s=s.replace('var b := UI.button(item[0],func(): navigate_to(item[1]))','var b: Button = column.get_child(menu_buttons.size())\n\t\tUI.animate_button(b)\n\t\tb.pressed.connect(func(): navigate_to(item[1]))')
+s=s.replace('\t\tcolumn.add_child(b)\n\t\tmenu_buttons','\t\tmenu_buttons')
+a=s.index('\tvar panel := PanelContainer.new()',s.index('func show_play'));b=s.index('\tif stage==0:',a)
+s=s[:a]+'''\tvar panel = preload("res://scenes/components/dialogue_view.tscn").instantiate()
+\tpage_root.add_child(panel)
+\tcontent=panel.get_node("Column")
+\tdialogue_panel=panel
+\tspeaker_label=panel.get_node("Column/Speaker")
+\twords=panel.get_node("Column/Text")
+\tvar actions = panel.get_node("Column/Choices")
+'''+s[b:]
+a=s.index('\tvar column := VBoxContainer.new()',s.index('func page('));b=s.index('\tnotification=UI.label',a)
+s=s[:a]+'''\tvar header = margin.get_node("VBoxContainer0/Header")
+\tvar back: Button = header.get_node("Back")
+\tUI.animate_button(back)
+\tback.pressed.connect(func(): navigate_to(go_back))
+\tif overlay_mode: back.grab_focus()
+\theading=header.get_node("Title")
+\theading.text=title
+\tcontent=margin.get_node("VBoxContainer0/ScrollContainer1/Content")
+'''+s[b:]
+s=s.replace('var margin := MarginContainer.new()','var margin = preload("res://scenes/components/page_frame.tscn").instantiate()',1)
+p.write_text(s,encoding='utf-8')
+# Home scene: text is content; its panel and children are editor-owned.
+p=G/'scripts/novel/home_episode.gd';s=p.read_text(encoding='utf-8')
+a=s.index(' var panel := PanelContainer.new()');b=s.index(' var choices: Array',a)
+s=s[:a]+''' var panel = preload("res://scenes/components/home_view.tscn").instantiate()
+ app.page_root.add_child(panel)
+ var column: VBoxContainer = panel.get_node("Column/Choices")
+ panel.get_node("Column/Title").text=("Дома · " if returned else "Утро · ")+phone.state.clock
+ app.words=panel.get_node("Column/Text")
+ app.words.text=texts.get(step,texts.call)
+ app.words.visible_characters=0
+ app.reveal=0
+ app.game_actions={}
+'''+s[b:]
+p.write_text(s,encoding='utf-8')
+# Shared HUD uses one native scene.
+p=G/'scripts/ui/game_hud.gd';s=p.read_text(encoding='utf-8');a=s.index(' var hud :=');b=s.index(' for item: Array',a)
+s=s[:a]+''' var hud = preload("res://scenes/components/game_hud.tscn").instantiate()
+ hud.name="GameHUD"
+ app.page_root.add_child(hud)
+ var index := 0
+'''+s[b:]
+a=s.index('  var button :=');s=s[:a]+'''  var button: Button = hud.get_child(index)
+  index+=1
+  preload("res://scripts/ui/pixel_style.gd").animate_button(button)
+  button.pressed.connect(func(): app.navigate_to(item[3]) if item[0]=="journal" else item[3].call())
+  button.disabled=item[0]!="pause" and not app.feature(item[0])
+  var icon = button.get_child(0)
+  icon.kind=item[1]
+  icon.ink=Color("ecdfbd") if not button.disabled else Color("64777b")
+  app.game_actions[item[0]]=button
+''';p.write_text(s,encoding='utf-8')
+# Phone chassis is a native node hierarchy with named anchors and buttons.
+p=G/'scripts/phone/phone_view.gd';s=p.read_text(encoding='utf-8');a=s.index(' root=Control.new()');b=s.index(' adapter=Adapter.new()',a)
+s=s[:a]+''' root=preload("res://scenes/components/phone_frame.tscn").instantiate()
+ add_child(root)
+'''+''.join(f' {key}=root.get_node("{path}")\n' for key,path in B['phone_frame'].items() if key not in ['root','close_button','flip_button','power_button'])+''' root.get_node("CloseButton").pressed.connect(close)
+ root.get_node("FlipButton").pressed.connect(flip)
+ root.get_node("PowerButton").pressed.connect(func():
+  if not model.power(not model.state.powered): show_toast("Телефон разряжен","Нужно зарядить батарею"))
+ front.get_node("Button9").pressed.connect(func(): navigate("home"))
+ toast.pressed.connect(_toast_clicked)
+ for button in [root.get_node("CloseButton"),root.get_node("FlipButton"),toast]: preload("res://scripts/ui/pixel_style.gd").animate_button(button)
+'''+s[b:];p.write_text(s,encoding='utf-8')
+# Simple phone applications bind native fields; variable rows remain data driven.
+for scene,script,title,destination in [('phone_messages','messenger','Диалоги','home'),('phone_news','news','Город рядом','home'),('phone_calls','calls','Звонки','home'),('phone_chat','chat','','messages'),('phone_call','call','','home')]:
+ attach(scene,f'scenes/phone/{script if script!="messenger" else "messenger"}.tscn',f'scripts/phone/ui/{script}.gd')
+ body=bind(scene)
+ if scene!='phone_call':
+  body+=' get_node("MarginContainer0/VBoxContainer0/HBoxContainer0").get_child(0).pressed.connect(func(): navigate.emit("'+destination+'",""))\n'
+ if scene=='phone_messages':body+=' get_node("MarginContainer0/VBoxContainer0/HBoxContainer0").get_child(2).pressed.connect(func(): navigate.emit("calls",""))\n'
+ if scene=='phone_calls':body+=' contacts_tab.pressed.connect(func(): select_section("contacts"))\n history_tab.pressed.connect(func(): select_section("history"))\n'
+ if scene=='phone_chat':body+=' var header = get_node("MarginContainer0/VBoxContainer0/HBoxContainer0")\n header.get_child(1).text=model.state.threads[thread_id].title\n header.get_child(2).visible=model.can_call(model.state.threads[thread_id].contact)\n header.get_child(2).pressed.connect(func(): call_requested.emit(model.state.threads[thread_id].contact))\n'
+ if scene=='phone_call':body+=' var column=get_node("MarginContainer0/VBoxContainer0")\n column.get_child(2).text=model.contact(model.state.call.contact).name\n'
+ body+=' refresh()\n'
+ ready(f'scripts/phone/ui/{script}.gd',body)
+# Native settings with named binding rows.
+attach('settings','scenes/ui/settings.tscn','scripts/ui/settings_screen.gd')
+body=' sizes=get_node("'+B['settings']['sizes']+'")\n'
+for i,key in enumerate(['master','music','ambience','sfx','text_speed']):
+ path=f'TabContainer0/Звук и текст/HBoxContainer{i}'
+ body+=f' bind_slider(get_node("{path}"),"{key}")\n'
+for i,key in [(5,'muted'),(6,'typing_sound')]:body+=f' bind_toggle(get_node("TabContainer0/Звук и текст/CheckButton{i}"),"{key}")\n'
+for i,key in [(0,'fullscreen'),(2,'vsync'),(3,'reduced_motion')]:body+=f' bind_toggle(get_node("TabContainer0/Изображение/CheckButton{i}"),"{key}")\n'
+for i,key in [(4,'crt'),(5,'grain')]:body+=f' bind_slider(get_node("TabContainer0/Изображение/HBoxContainer{i}"),"{key}")\n'
+body+=' sizes.select(["1280x720","1600x900","1920x1080"].find(app.profile.settings.resolution))\n sizes.item_selected.connect(func(index): app.update_setting("resolution",sizes.get_item_text(index)))\n get_node("HBoxContainer1/Button0").pressed.connect(reset_defaults)\n get_node("HBoxContainer1/Button2").pressed.connect(show_music_credits)\n'
+ready('scripts/ui/settings_screen.gd',body)
+edit('scripts/ui/settings_screen.gd',lambda s:s[:s.index('func add_slider(')]+'''func bind_slider(row: HBoxContainer, key: String) -> void:
+ var slider: HSlider = row.get_child(1)
+ var number: Label = row.get_child(2)
+ slider.set_value_no_signal(app.profile.settings[key])
+ number.text=str(int(slider.value)) if key=="text_speed" else "%d%%" % roundi(slider.value*100)
+ slider.value_changed.connect(func(value):
+  number.text=str(int(value)) if key=="text_speed" else "%d%%" % roundi(value*100)
+  app.update_setting(key,value))
+ sliders[key]=slider
+ values[key]=number
+func bind_toggle(toggle: CheckButton, key: String) -> void:
+ toggle.set_pressed_no_signal(app.profile.settings[key])
+ toggle.toggled.connect(func(value): app.update_setting(key,value))
+ switches[key]=toggle
+''')
+print('NATIVE_VIEWS_MIGRATED')
